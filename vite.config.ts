@@ -24,11 +24,16 @@ export default defineConfig({
     open: true, // 在服务器启动时自动在浏览器中打开应用程序
     port: 5173,
     proxy: {
-      '^/api': {
-        target: 'http://127.0.0.1:8080/',
+      '^/sso-service': {
+        target: 'http://sso.qmwallet.vip',
         changeOrigin: true,
-        rewrite: (path) => path.replace(/^\/api/, '')
+        rewrite: (path) => path.replace(/^\/sso-service/, '/sso-service')
       },
+      '^/machine-learning-admin': {
+        target: 'http://learning.qmwallet.vip/',
+        changeOrigin: true,
+        rewrite: (path) => path.replace(/^\/machine-learning-admin/, '/machine-learning-admin')
+      }
     }
   }
 })

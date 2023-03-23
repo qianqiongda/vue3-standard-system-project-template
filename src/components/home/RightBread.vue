@@ -39,11 +39,11 @@ export default {
   display: inline-block;
   vertical-align: middle;
   margin-left: 25px;
-  ::v-deep .el-breadcrumb__separator {
+ :deep(.el-breadcrumb__separator) {
     margin: 0 5px;
   }
 
-  ::v-deep .el-breadcrumb__item + .el-breadcrumb__item {
+ :deep(.el-breadcrumb__item + .el-breadcrumb__item) {
     .el-breadcrumb__inner {
       color: #97a8be;
     }

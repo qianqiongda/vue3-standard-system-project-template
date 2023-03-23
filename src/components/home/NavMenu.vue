@@ -1,23 +1,23 @@
 <template>
-  <div class="nav-left" :class="{ 'hide-nav-left': isCollapse }" v-loading="menuLoading">
+  <div class="nav-left" :class="{ 'hide-nav-left': state.isCollapse }" v-loading="state.menuLoading">
     <el-scrollbar wrap-class="nav-left-scroll">
-      <div class="logo_box" v-if="!isCollapse">
+      <div class="logo_box" v-if="!state.isCollapse">
         <a v-on:click="linkHome()" class="logo">
           <img src="../../assets/img/logo.png" alt="logo" />
         </a>
       </div>
       <el-menu
         class="nav-menu"
-        :default-active="currentPath"
+        :default-active="state.currentPath"
         background-color="#00243c"
         text-color="#bfcbd9"
         active-text-color="#409EFF"
-        :collapse="isCollapse"
+        :collapse="state.isCollapse"
         router
         unique-opened
         :collapse-transition="false"
       >
-        <template v-for="(item, index) in menuList">
+        <template v-for="(item, index) in state.menuList">
           <!-- 一级带url可跳转 -->
           <el-menu-item
             :key="item.id"
@@ -55,118 +55,110 @@
   </div>
 </template>
 
-<script>
+<script setup lang="ts">
 // import User from '@/api/User'
 // import SystemSetApi from '@/api/SystemSet'
 // import * as menuListJson from '../../../static/data/menuList.json'
-import { mapState, mapMutations } from 'vuex'
-export default {
-  data() {
-    return {
-      menuLoading: false,
-      currentPath: '',
-      menuList: '',
-      routesList: [],
-      // 数组转字符串的权限树
-      menuPaths: '',
-      iconRightNameMap: {
-        '/yonghu': 'yonghu',
-        '/biaoqian': 'biaoqian',
-        '/liaotianduihua': 'liaotianduihua',
-        '/fabusekuai': 'fabusekuai',
-        '/xitong': 'xitong'
-      }
-    }
+import { menuStore } from '@/stores/menuStore'
+import { reactive, onMounted, ref, computed, nextTick } from 'vue'
+import { useRouter, onBeforeRouteUpdate } from 'vue-router'
+import utils from '@/assets/js/utils'
+const router = useRouter()
+// 菜单状态管理
+const MenuStoreId = menuStore()
+// 状态管理工具
+const state = reactive({
+  menuLoading: false,
+  currentPath: '',
+  menuList: '',
+  routesList: [],
+  // 数组转字符串的权限树
+  menuPaths: '',
+  iconRightNameMap: {
+    '/yonghu': 'yonghu',
+    '/biaoqian': 'biaoqian',
+    '/liaotianduihua': 'liaotianduihua',
+    '/fabusekuai': 'fabusekuai',
+    '/xitong': 'xitong'
   },
-  computed: {
-    ...mapState(['navMenu']),
-    isCollapse() {
-      return this.navMenu.isHideFullNavMenu
-    }
-  },
-  created() {
-    this.initNavMenu()
-    this.getMenuData()
-  },
-  methods: {
-    ...mapMutations(['initNavMenu']),
-    getMenuData() {
-      this.menuList = this.$Utils.getLocalStorage('UserPowerTreeData')
-      this.menuPaths = this.MenuPathInit(this.menuList)
-      this.$Utils.setLocalStorage('UserPermissions', this.menuPaths) // 登记用户权限
-      // if (this.$route.path === '/home') {
-      //   this.$router.push(this.menuPaths.split(',')[0]) // 跳转到第一个菜单
-      // } else {
-      //   this.currentPath = this.$route.path
-      // }
-      this.currentPath = this.$route.path
-    },
-    MenuPathInit(_data) {
-      const _menu = _data
-      let menuPath = []
+  isCollapse: computed(() => {
+    return MenuStoreId.isHideFullNavMenu
+  })
+})
 
-      // 储存权限树存在的前端路由
-      const rightUrls = []
-      // 广度遍历权限树
-      function BFS(tree) {
-        const arr = []
-        tree.forEach((data, i) => {
-          if (data.rightUrl) {
-            rightUrls.push(data.rightUrl)
-          }
-          // 将数组拆分成元素Push进新数组
-          if (data.treeData) {
-            arr.push(...data.treeData)
-          }
-          // 当前数组遍历完毕
-          if (i === tree.length - 1) {
-            // 如果没有子类，则跳出循环
-            if (!arr.length) return rightUrls
-            // 循环递归
-            BFS(arr, rightUrls)
-          }
-        })
-        return rightUrls
-      }
+// 隐藏不需要显示的左端菜单
+// const getHideLeftNav = (path: string) => {
+//   if (!path) {
+//     return true
+//   }
+//   const _routes = state.routesList
+//   for (let i = 0; i < _routes.length; i++) {
+//     if (path === _routes[i].path) {
+//       return !_routes[i].meta.hideLeftNav
+//     }
+//   }
+// }
 
-      menuPath = BFS(_menu)
-
-      return String(menuPath)
-    },
-    // 隐藏不需要显示的左端菜单
-    getHideLeftNav(path) {
-      if (!path) {
-        return true
-      }
-      const _routes = this.routesList
-      for (let i = 0; i < _routes.length; i++) {
-        if (path === _routes[i].path) {
-          return !_routes[i].meta.hideLeftNav
-        }
-      }
-    },
-    linkHome() {
-      // this.activeIndex = '0'
-      // this.$bus.$emit('checkLeftNav', this.path, this.menuList[0].treeData)
-      // this.$router.push(this.menuPaths.split(',')[0])
-      this.$router.push('/home')
-    },
-    getMenuIcon(routePath) {
-      const iconName = this.iconRightNameMap[routePath]
-      if (iconName) {
-        return 'iconfont iconFontMenu icon-' + iconName
-      } else {
-        return 'el-icon-question'
-      }
-    }
-  },
-  watch: {
-    $route(to, from) {
-      // 监听路由改变
-      this.currentPath = to.path
-    }
-  }
+// 跳转到首页
+const linkHome = () => {
+    router.push('/home')
 }
+
+const getMenuIcon = (routePath: string|number) => {
+    const iconName = state.iconRightNameMap[routePath]
+    if (iconName) {
+      return 'iconfont iconFontMenu icon-' + iconName
+    } else {
+      return 'el-icon-question'
+    }
+}
+
+const MenuPathInit = (_data: any) => {
+  const _menu = _data
+  let menuPath = []
+  // 储存权限树存在的前端路由
+  const rightUrls: any[] = []
+  // 广度遍历权限树
+  function BFS(tree: any[]) {
+    const arr: any[] = []
+    tree.forEach((item: { rightUrl: any; treeData: any }, i: number) => {
+      if (item.rightUrl) {
+        rightUrls.push(item.rightUrl)
+      }
+      // 将数组拆分成元素Push进新数组
+      if (item.treeData) {
+        arr.push(...item.treeData)
+      }
+      // 当前数组遍历完毕
+      if (i === tree.length - 1) {
+        // 如果没有子类，则跳出循环
+        if (!arr.length) return rightUrls
+        // 循环递归
+        BFS(arr)
+      }
+    })
+    return rightUrls
+  }
+  menuPath = BFS(_menu)
+  return String(menuPath)
+}
+
+const getMenuData = () => {
+  state.menuList = utils.getLocalStorage('UserPowerTreeData')
+  state.menuPaths = MenuPathInit(state.menuList)
+  utils.setLocalStorage('UserPermissions', state.menuPaths) // 登记用户权限
+  state.currentPath = router.currentRoute.value.path
+}
+
+onMounted(() => {
+  MenuStoreId.initNavMenu()
+  getMenuData()
+})
+
+// 路由钩子监听路由变化
+onBeforeRouteUpdate((to) => {
+  state.currentPath = to.path
+})
 </script>
 
 <style lang="scss" scoped>
@@ -210,17 +202,17 @@ export default {
   &.hide-nav-left {
     width: 64px;
   }
-  ::v-deep .el-menu {
+ :deep(.el-menu) {
     border-right: none;
   }
-  ::v-deep .el-scrollbar {
+ :deep(.el-scrollbar) {
     height: 100%;
   }
-  ::v-deep .el-scrollbar__wrap {
+ :deep(.el-scrollbar__wrap) {
     height: 100%;
     overflow-x: hidden;
   }
-  ::v-deep .el-icon-question {
+ :deep(.el-icon-question) {
     font-style: normal;
     vertical-align: middle;
     margin-right: 0;
@@ -230,7 +222,7 @@ export default {
   }
 }
 .nav-left.hide-nav-left {
-  ::v-deep .el-icon-question:before {
+ :deep(.el-icon-question:before) {
     margin-right: 6px !important;
   }
 }

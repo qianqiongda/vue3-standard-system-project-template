@@ -398,7 +398,7 @@ export default {
   font-size: 14px;
   color: #606266;
 }
-/deep/ .no_start.el-form-item.is-required:not(.is-no-asterisk) > .el-form-item__label:before {
+:deep(.no_start.el-form-item.is-required:not(.is-no-asterisk) > .el-form-item__label:before) {
   display: none;
 }
 .start {
@@ -407,7 +407,7 @@ export default {
   left: -105px;
   color: #f56c6c;
 }
-/deep/ .radio .el-radio {
+:deep(.radio .el-radio) {
   margin-right: 0;
 }
 .input {

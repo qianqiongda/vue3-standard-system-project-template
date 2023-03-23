@@ -156,10 +156,10 @@ export default {
   flex-direction: row;
   align-items: center;
 }
-/deep/ .el-form-item--mini.el-form-item {
+:deep(.el-form-item--mini.el-form-item ){
   margin-bottom: 0;
 }
-/deep/ .el-input--mini .el-input__inner {
+:deep(.el-input--mini .el-input__inner) {
   width: 130px;
 }
 </style>

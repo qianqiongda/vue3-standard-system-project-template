@@ -5,7 +5,7 @@
       <el-button
         class="btn-menu-visible"
         type="text"
-        :icon="`el-icon-s-${navMenu.isHideFullNavMenu === true ? 'unfold' : 'fold'}`"
+        :icon="`el-icon-s-${MenuStoreId.isHideFullNavMenu === true ? 'unfold' : 'fold'}`"
         @click="toggleFullMenu"
       ></el-button>
       <right-bread></right-bread>
@@ -15,9 +15,9 @@
       <el-dropdown placement="bottom-start" size="small" split-button>
         {{ name }}
         <el-dropdown-menu slot="dropdown">
-          <el-dropdown-item @click.native="configureAccessAddress">配置访问地址</el-dropdown-item>
-          <el-dropdown-item @click.native="resetPwd">修改密码</el-dropdown-item>
-          <el-dropdown-item @click.native="logout">退出登录</el-dropdown-item>
+          <el-dropdown-item @click="configureAccessAddress">配置访问地址</el-dropdown-item>
+          <el-dropdown-item @click="resetPwd">修改密码</el-dropdown-item>
+          <el-dropdown-item @click="logout">退出登录</el-dropdown-item>
         </el-dropdown-menu>
       </el-dropdown>
     </div>
@@ -29,7 +29,7 @@
       :close-on-press-escape="canCloseDialog"
       :show-close="canCloseDialog"
       width="450px"
-      @close="resetPwdFormData"
+      @close="resetPwdFormData(formData)"
       append-to-body
     >
       <el-form :model="formData" label-position="left" :rules="rules" ref="formData">
@@ -82,30 +82,33 @@
     </el-dialog>
     <!-- 修改密码 -->
     <!--配置访问地址-->
-    <configure-access-address-dialog
-      :dialogVisible.sync="addressDialogVisible"
-    ></configure-access-address-dialog>
+    <configure-access-address-dialog :dialogVisible.sync="addressDialogVisible"></configure-access-address-dialog>
   </div>
 </template>
 
-<script>
-import { mapState, mapMutations } from 'vuex'
+<script setup lang="ts">
+import { reactive, onMounted, ref, computed, nextTick } from 'vue'
+import { ElMessage, ElMessageBox, type FormInstance } from 'element-plus'
+import { useRouter } from 'vue-router'
+import { menuStore } from '@/stores/menuStore'
 import RightBread from '@/components/home/RightBread.vue'
-import User from '../../api/User'
+import User from '@/api/User'
 import ConfigureAccessAddressDialog from '@/components/ConfigureAccessAddressDialog.vue'
-export default {
-  components: { RightBread, ConfigureAccessAddressDialog },
-  data() {
-    const validatePassword = (rule, value, callback) => {
+const router = useRouter()
+// 菜单状态管理
+const MenuStoreId = menuStore()
+
+const validatePassword = (rule:string, value: string, callback: (arg0: Error|undefined) => void) => {
       if (value === '') {
         callback(new Error('请再次输入新密码'))
-      } else if (value !== this.formData.newPassword) {
+      } else if (value !== state.formData.newPassword) {
         callback(new Error('两次新密码不一致'))
       } else {
         callback()
       }
     }
-    return {
+// 状态管理
+const state = reactive({
       userInfo: '',
       name: '',
       menuList: '',
@@ -131,106 +134,92 @@ export default {
         cnewPassword: [{ required: true, validator: validatePassword, trigger: 'blur' }]
       },
       canCloseDialog: true
-    }
-  },
-  computed: {
-    ...mapState(['navMenu'])
-  },
-  watch: {},
-  mounted() {
-    this.init()
-  },
-  methods: {
-    ...mapMutations(['updateIsShowFullNavMenu']),
-    init() {
-      this.path = this.$route.path
-      const userInfo = User.getInfo()
-      this.name = userInfo.userName
-      this.userInfo = userInfo
-      // this.needToChangePwdFn() // 检验是否需要修改密码
-    },
-    linkHome() {
-      this.activeIndex = '0'
-      this.$bus.$emit('checkLeftNav', this.path, this.menuList[0].treeData)
-      this.$router.push(this.menuPaths.split(',')[0])
+})
+
+// 跳转到首页
+const linkHome = () => {
+      state.activeIndex = '0'
+      // this.$bus.$emit('checkLeftNav', state.path, state.menuList[0].treeData)
+      router.push(state.menuPaths.split(',')[0])
       // this.$router.push('/home')
-    },
-    // 退出登录
-    logout() {
-      this.$confirm('确认退出吗?', '提示', {
-        type: 'warning'
+}
+
+
+// 初始化
+const init = () => {
+      state.path = router.currentRoute.value.path
+      const userInfo = User.getInfo()
+      state.name = userInfo.userName
+      state.userInfo = userInfo
+}
+
+// 退出登录
+const logout = () => {
+  ElMessageBox.confirm('确认退出吗?', '提示', {type: 'warning'})
+  .then(() => {
+        User.delInfo()
+        router.replace('/login')
       })
-        .then(() => {
-          User.delInfo()
-          this.$router.replace('/login')
-        })
-        .catch(() => {
-          return false
-        })
-    },
-    resetPwdFormData() {
-      this.$refs.formData.resetFields()
-    },
-    resetPwd() {
-      this.dialogVisible = true
-    },
-    submitForm(formName) {
-      this.$refs[formName].validate((valid) => {
-        if (valid) {
-          const params = {
-            oldPassword: this.formData.oldPassword,
-            newPassword: this.formData.newPassword
+  .catch(() => {
+        return false
+      })
+}
+// 重置表单
+const resetPwdFormData = (formEl: FormInstance | undefined) => {
+  if (!formEl) return
+  formEl.resetFields()
+}
+// 修改密码
+const resetPwd = () => {
+      state.dialogVisible = true
+}
+// 修改密码表单提交
+const submitForm = (formName: FormInstance | undefined) => {
+  if (!formName) return
+  formName.validate((valid) => {
+    if (valid) {
+      const params = {
+            oldPassword: state.formData.oldPassword,
+            newPassword: state.formData.newPassword
           }
-          this.btnDisabled = true
+          state.btnDisabled = true
           User.resetPassWord(params).then((data) => {
-            this.btnDisabled = false
+            state.btnDisabled = false
             if (data.code === 0) {
-              this.$confirm('用户密码修改成功, 是否退出重新登录?', '提示', {
+              ElMessageBox.confirm('用户密码修改成功, 是否退出重新登录?', '提示', {
                 type: 'success'
-              })
-                .then(() => {
+              }).then(() => {
                   User.delInfo()
-                  this.$router.replace('/login')
-                })
-                .catch(() => {
+                  router.replace('/login')
+                }).catch(() => {
                   return false
                 })
-              // this.dialogVisible = false
             } else {
-              this.$message({ message: data.msg, type: 'error' })
+              ElMessage({ message: data.msg, type: 'error' })
             }
           })
-        } else {
-          return false
-        }
-      })
-    },
-    // 展开收起导航
-    toggleFullMenu() {
-      if (this.navMenu.isHideFullNavMenu === true) {
-        this.updateIsShowFullNavMenu(false)
-      } else {
-        this.updateIsShowFullNavMenu(true)
-      }
-    },
-    // 配置访问地址
-    configureAccessAddress() {
-      this.addressDialogVisible = true
+    } else {
+      console.log('error submit!')
+      return false
     }
-    // needToChangePwdFn () {
-    //   User.needToChangePwd().then(data => {
-    //     if (data.code === 0) {
-    //       if (data.result.needToChange === true) {
-    //         this.dialogVisible = true
-    //         this.canCloseDialog = false
-    //       }
-    //     } else {
-    //       this.$message({ message: data.msg, type: 'error' })
-    //     }
-    //   })
-    // }
-  }
+  })
 }
+// 展开收起导航
+const toggleFullMenu = () => {
+    if (MenuStoreId.isHideFullNavMenu === true) {
+      MenuStoreId.updateIsShowFullNavMenu(false)
+    } else {
+      MenuStoreId.updateIsShowFullNavMenu(true)
+    }
+}
+// 配置访问地址
+const configureAccessAddress =() => {
+      state.addressDialogVisible = true
+}
+
+onMounted(() => {
+  init()
+})
 </script>
 
 <style lang="scss" scoped>

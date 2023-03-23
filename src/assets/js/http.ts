@@ -1,6 +1,6 @@
 import axios from 'axios'
 import { ElMessage } from 'element-plus'
-import utils from './../../assets/js/Utils'
+import utils from './utils'
 import router from '../../router'
 
 // 设置请求头token
@@ -59,15 +59,15 @@ axios.interceptors.response.use(
 
 const baseUrl = ''
 export default {
-  get: function (url, params) {
+  get: function (url: string, params: object) {
     ajaxToken()
     return axios.get(baseUrl + url, { params: params }).then((res) => res.data)
   },
-  post: function (url, params, config) {
+  post: function (url: string, params: object, config: object = {}) {
     ajaxToken()
     return axios.post(baseUrl + url, params, config).then((res) => res.data)
   },
-  postForm: function (url, params) {
+  postForm: function (url: string, params: object) {
     ajaxToken()
     return axios({
       url: baseUrl + url,
@@ -87,11 +87,11 @@ export default {
       }
     }).then((res) => res.data)
   },
-  put: function (url, params) {
+  put: function (url: string, params: object) {
     ajaxToken()
     return axios.put(baseUrl + url, params).then((res) => res.data)
   },
-  putForm: function (url, params) {
+  putForm: function (url: string, params: object) {
     ajaxToken()
     return axios({
       url: baseUrl + url,
@@ -111,11 +111,11 @@ export default {
       }
     }).then((res) => res.data)
   },
-  delete: function (url, params) {
+  delete: function (url: string, params: object) {
     ajaxToken()
     return axios.delete(baseUrl + url, params).then((res) => res.data)
   },
-  deleteForm: function (url, params) {
+  deleteForm: function (url: string, params: object) {
     ajaxToken()
     return axios({
       url: url,

@@ -129,7 +129,7 @@ const submitForm = (formName: FormInstance | undefined) => {
 onMounted(() => {
   const _name = globalProxy.$Utils.getCookie('UserLoginName')
   if (_name) {
-    this.ruleForm.account = _name
+    ruleForm.account = _name
   }
 })
 </script>

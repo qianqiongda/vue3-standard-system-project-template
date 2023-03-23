@@ -1,6 +1,6 @@
 <template>
   <div class="box rel" v-if="showTags">
-    <!--    <div>{{getterKeepAliveInclude}}</div>-->
+    <!--    <div>{{TagsStoreId.keepAliveInclude}}</div>-->
     <div class="tags-box">
       <div class="scroll-wrapper" ref="personWrap">
         <!-- BScroll构造函数传入的盒子元素 -->
@@ -8,7 +8,7 @@
           <!-- 内层盒子元素，必须为inline-block -->
           <li
             class="tags-li rel"
-            v-for="(item, index) in getterTagsList"
+            v-for="(item, index) in TagsStoreId.tagsList"
             :class="{ active: isActive(item.fullPath), 'tags-li-right': isNoClose(item.fullPath) }"
             :key="index"
           >
@@ -37,176 +37,173 @@
     </div>
   </div>
 </template>
-<script>
+<script setup lang="ts">
+import { reactive, onMounted, provide, inject, ref, computed, nextTick, watch } from 'vue'
 import BScroll from '@better-scroll/core'
-import { mapGetters } from 'vuex'
-export default {
-  inject: ['reloadRouter'],
-  data() {
-    return {
-      scroll: '',
-      showTags: true // 显示标签菜单栏
+import { tagsStore } from '@/stores/tags'
+import { useRouter, onBeforeRouteUpdate } from 'vue-router'
+import { ElMessage } from "element-plus";
+const router = useRouter()
+
+// 状态管理
+const reloadRouter = inject('reloadRouter')
+const state = reactive({
+  scroll: '' as any,
+  showTags: true // 显示标签菜单栏
+})
+//标签状态管理
+const TagsStoreId = tagsStore()
+
+// 初始化滚动
+const personWrap = ref('personWrap')
+const scrollInit = () => {
+  nextTick(() => {
+      if (!state.scroll) {
+        state.scroll = new BScroll(personWrap.value, {
+          // probeType: 3,
+          scrollX: true,
+          scrollY: false,
+          useTransition: false,
+          click: true,
+          taps: false,
+          swipeTime: 1000,
+          bounce: {
+            bottom: false,
+            left: false,
+            right: false,
+            top: false
+          }
+        })
+      } else {
+        // refresh better-scroll API
+        // 有个时候，滚动区域的内容并不是写死的，会发生变化，
+        // 当DOM结构发生改变时应重新计算 BetterScroll 以确保滚动正常工作。
+        state.scroll.refresh()
+        // 滚动到最右端
+        // this.scroll.scrollTo(this.scroll.maxScrollX, 0)
+      }
+    })
+}
+
+// 设置标签
+const setTags = (path:string, fullPath:string) => {
+  // some() 方法会依次执行数组的每个元素
+  // 如果有一个元素满足条件，则表达式返回true , 剩余的元素不会再执行检测
+  // 如果没有满足条件的元素，则返回false
+  const isExist = TagsStoreId.tagsList.some((item) => {
+    return item.fullPath === fullPath
+  })
+  if (!isExist) {
+    if (TagsStoreId.tagsList.length >= 50) {
+      TagsStoreId.delTagsItem( {index: 0} )
     }
-  },
-  computed: {
-    ...mapGetters(['getterTagsList', 'getterKeepAliveInclude'])
-  },
-  watch: {
-    $route(to, from) {
-      this.setTags(to.path, to.fullPath)
-      this.toKeepAlive(to, from)
-    }
-  },
-  mounted() {
-    this.init()
-    // 关闭当前页面的标签页-跳转到指定页
-    // this.$store.commit('closeCurrentTag', {
-    //   $router: this.$router,
-    //   fromPath: this.$route.path,
-    //   toPath: '/propList' // 传就跳转到自定页， 不传就跳转到上一页
-    // })
-  },
-  methods: {
-    // 初始化
-    init() {
-      this.setTags(this.$route.path, this.$route.fullPath)
-      this.toKeepAlive(this.$route)
-    },
-    // 滚动初始化
-    scrollInit() {
-      this.$nextTick(() => {
-        if (!this.scroll) {
-          this.scroll = new BScroll(this.$refs.personWrap, {
-            // probeType: 3,
-            scrollX: true,
-            scrollY: false,
-            useTransition: false,
-            click: true,
-            taps: false,
-            swipeTime: 1000,
-            bounce: {
-              bottom: false,
-              left: false,
-              right: false,
-              top: false
-            }
-          })
-        } else {
-          // refresh better-scroll API
-          // 有个时候，滚动区域的内容并不是写死的，会发生变化，
-          // 当DOM结构发生改变时应重新计算 BetterScroll 以确保滚动正常工作。
-          this.scroll.refresh()
-          // 滚动到最右端
-          // this.scroll.scrollTo(this.scroll.maxScrollX, 0)
-        }
-      })
-    },
-    // 判断是否是首页
-    isNoClose(fullPath) {
-      return fullPath !== '/home'
-    },
-    // 判断当前路由
-    isActive(fullPath) {
-      return fullPath === this.$route.fullPath
-    },
-    // 关闭当前标签
-    closeTags(index) {
-      const delItem = this.getterTagsList[index]
-      this.$store.commit('delTagsItem', { index }) // 删除对应标签
-      this.$store.commit('clearKeepAlive', { name: this.$route.name }) // 清空对应缓存
+    TagsStoreId.setTagsItem(
+      {
+        path: path,
+        fullPath: fullPath,
+        title: router.currentRoute.value.meta.title,
+        name: router.currentRoute.value.name
+      }
+    )
+    scrollInit()
+  } else {
+    reloadRouter()
+  }
+}
+
+// 设置加入缓存
+const toKeepAlive = (to: object) => {
+  TagsStoreId.setKeepAlive({to})
+}
+// 路由钩子监听路由变化
+onBeforeRouteUpdate((to) => {
+  setTags(to.path, to.fullPath)
+  toKeepAlive(to)
+})
+
+// 判断是否是首页
+const isNoClose = (fullPath:string) => {
+  return fullPath !== '/home'
+}
+
+// 判断当前路由
+const isActive = (fullPath: string) => {
+  return fullPath === router.currentRoute.value.fullPath
+}
+
+// 关闭当前标签
+const closeTags = (index: number) => {
+      const delItem = TagsStoreId.tagsList[index]
+      TagsStoreId.delTagsItem({ index }) // 删除对应标签
+      TagsStoreId.clearKeepAlive({ name: router.currentRoute.value.name }) // 清空对应缓存
       // 关闭当前标签-跳转到上一个标签或者首页
-      const item = this.getterTagsList[index]
-        ? this.getterTagsList[index]
-        : this.getterTagsList[index - 1]
+      const item = TagsStoreId.tagsList[index]
+        ? TagsStoreId.tagsList[index]
+        : TagsStoreId.tagsList[index - 1]
       if (item) {
         // delItem.path === this.$route.fullPath && this.$router.push(item.path)
-        delItem.path === this.$route.path && this.$router.push(item.fullPath)
+        delItem.path === router.currentRoute.value.path && router.push(item.fullPath)
       } else {
-        this.$router.push('/home')
+        router.push('/home')
       }
-      this.scrollInit()
-    },
-    // 操作菜单关闭
-    handleTags(command) {
+      scrollInit()
+}
+
+// 操作菜单关闭
+const handleTags = (command: string) => {
       // 刷新当前页面
       if (command === 'refresh') {
-        this.$store.commit('clearKeepAlive', { name: this.$route.name }) // 清空对应缓存
-        this.reloadRouter() // 刷新
-        this.$nextTick(() => {
-          this.toKeepAlive(this.$route) // 加入缓存
+        TagsStoreId.clearKeepAlive({ name: router.currentRoute.value.name }) // 清空对应缓存
+        reloadRouter() // 刷新
+        nextTick(() => {
+          toKeepAlive(router.currentRoute.value) // 加入缓存
         })
       }
       // 关闭当前页面
       if (command === 'close') {
         let _index = -1
-        const _isExist = this.getterTagsList.some((item, index) => {
-          if (item.path === this.$route.path) {
+        const _isExist = TagsStoreId.tagsList.some((item, index) => {
+          if (item.path === router.currentRoute.value.path) {
             _index = index
           }
-          return item.path === this.$route.path
+          return item.path === router.currentRoute.value.path
         })
-        if (this.$route.path === '/home') {
-          this.$message({ message: '不能关闭首页' })
+        if (router.currentRoute.value.path === '/home') {
+          ElMessage({ message: '不能关闭首页' })
           return
         }
         if (_isExist) {
-          this.closeTags(_index)
+          closeTags(_index)
         }
       }
       // 关闭所有-回到首页
       if (command === 'all') {
-        this.$store.commit('clearTags')
-        if (this.$route.path !== '/home') {
-          this.$router.push('/home')
+        TagsStoreId.clearTags()
+        if (router.currentRoute.value.path !== '/home') {
+          router.push('/home')
         }
-        this.scrollInit()
+        scrollInit()
       }
       // 关闭其他-保留首页
       if (command === 'other') {
-        let curItem = this.getterTagsList.filter((item) => {
-          return item.fullPath === this.$route.fullPath
+        let curItem = TagsStoreId.tagsList.filter((item) => {
+          return item.fullPath === router.currentRoute.value.fullPath
         })
         if (curItem[0].fullPath === '/home') {
           curItem = []
         }
-        this.$store.commit('closeTagsOther', curItem)
-        const _route = this.$route
-        this.$store.commit('clearOtherKeepAlive', _route)
-        this.scrollInit()
+        TagsStoreId.closeTagsOther(curItem)
+        const _route = router.currentRoute.value
+        TagsStoreId.clearOtherKeepAlive(_route)
+        scrollInit()
       }
-    },
-    // 设置标签
-    setTags(path, fullPath) {
-      // some() 方法会依次执行数组的每个元素
-      // 如果有一个元素满足条件，则表达式返回true , 剩余的元素不会再执行检测
-      // 如果没有满足条件的元素，则返回false
-      const isExist = this.getterTagsList.some((item) => {
-        return item.fullPath === fullPath
-      })
-      if (!isExist) {
-        if (this.getterTagsList.length >= 50) {
-          this.$store.commit('delTagsItem', { index: 0 })
-        }
-        this.$store.commit('setTagsItem', {
-          path: path,
-          fullPath: fullPath,
-          title: this.$route.meta.title,
-          name: this.$route.name
-        })
-        this.scrollInit()
-      } else {
-        this.reloadRouter()
-      }
-    },
-    // 设置进入的路由加入缓存
-    toKeepAlive(to) {
-      const _data = {
-        to
-      }
-      this.$store.commit('setKeepAlive', _data)
     }
-  }
-}
+
+// vue组件初始化之后-执行
+onMounted(() => {
+  setTags(router.currentRoute.value.path, router.currentRoute.value.fullPath)
+  toKeepAlive(router.currentRoute.value)
+})
 </script>
 <style lang="scss" scoped>
 .box {
