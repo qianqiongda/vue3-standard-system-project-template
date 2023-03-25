@@ -19,18 +19,21 @@
         </el-form-item>
       </el-form>
       <div class="tc">
-        <el-button type="primary" size="default"
-            @click="submitForm(formDataRef)" 
-            :disabled="state.ruleForm.userAccessUrl === ''">
-            确认</el-button>
+        <el-button
+          type="primary"
+          size="default"
+          @click="submitForm(formDataRef)"
+          :disabled="state.ruleForm.userAccessUrl === ''"
+        >
+          确认</el-button
+        >
       </div>
-      
     </el-dialog>
   </div>
 </template>
 
 <script setup lang="ts">
-import { reactive, watch, ref, onMounted} from 'vue'
+import { reactive, watch, ref, onMounted } from 'vue'
 import { ElMessage, type FormInstance } from 'element-plus'
 import Api from '@/api/UserCenter'
 // 参数管理
@@ -68,7 +71,7 @@ const submitForm = (formName: FormInstance | undefined) => {
       const params = {
         userAccessUrl: state.ruleForm.userAccessUrl
       }
-      Api.saveUserAccessConf(params).then((res:any) => {
+      Api.saveUserAccessConf(params).then((res: any) => {
         if (res.code === 0) {
           ElMessage.success({ message: res.msg })
         } else {
@@ -86,7 +89,8 @@ const submitForm = (formName: FormInstance | undefined) => {
 //   set: value => emits('update:addressDialogVisible', value),
 // });
 
-watch(() => props.addressDialogVisible,
+watch(
+  () => props.addressDialogVisible,
   (newVal, oldVal) => {
     state.visible = newVal
     console.log('new', newVal)

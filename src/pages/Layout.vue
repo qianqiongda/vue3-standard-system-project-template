@@ -9,7 +9,6 @@
             <Tags></Tags>
             <div class="panel-r-c clearfix">
               <el-col :span="24">
-   
                 <router-view v-slot="{ Component }" v-if="state.isRouterViewAlive">
                   <transition name="fade-transform" mode="out-in">
                     <keep-alive :include="TagsStoreId.keepAliveInclude">
@@ -91,8 +90,9 @@ const initLogin = async () => {
 }
 // 获取菜单权限
 const getMenu = async () => {
-  const params = { domainCode: sysDomainCode}
-  await User.getUserMenuList(params).then((data) => {
+  const params = { domainCode: sysDomainCode }
+  await User.getUserMenuList(params)
+    .then((data) => {
       const { code, result, msg } = data
       if (code === 0) {
         utils.setLocalStorage('UserPowerTreeData', result) // 存储当前登录用户的权限到localhost

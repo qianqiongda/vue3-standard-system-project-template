@@ -1,5 +1,9 @@
 <template>
-  <div class="nav-left" :class="{ 'hide-nav-left': state.isCollapse }" v-loading="state.menuLoading">
+  <div
+    class="nav-left"
+    :class="{ 'hide-nav-left': state.isCollapse }"
+    v-loading="state.menuLoading"
+  >
     <el-scrollbar wrap-class="nav-left-scroll">
       <div class="logo_box" v-if="!state.isCollapse">
         <a v-on:click="linkHome()" class="logo">
@@ -19,28 +23,34 @@
       >
         <template v-for="(item, index) in state.menuList">
           <!-- 一级带url可跳转 -->
-          <template v-if="item.rightType === 2 && item.rightUrl">
+          <template v-if="item.rightType === 2 && item?.rightUrl">
             <el-menu-item :key="item.id" :index="item.rightUrl">
-            <i :class="`${getMenuIcon(item.rightUrl)}`"></i>
-            <template #title>{{ item.rightName }}</template>
-          </el-menu-item>
+              <i :class="`${getMenuIcon(item.rightUrl)}`"></i>
+              <template #title>{{ item.rightName }}</template>
+            </el-menu-item>
           </template>
-          
+
           <template v-else>
             <el-sub-menu :index="index + ''" :key="index + ''" popper-class="nav-menu_popper">
-                <template #title>
-                  <i :class="`${getMenuIcon(item.rightUrl)}`"></i>
-                  <span class="ml10 menu-name-1" :title="item.rightName">{{item.rightName}}</span>
-                </template>
-                <!-- <el-menu-item-group> -->
-                  <el-menu-item v-for="itemChild in item.treeData" :key="itemChild.id" :index="itemChild.rightUrl">
-                    <span class="menu-name-1-1" :title="itemChild.rightName">{{itemChild.rightName}}</span>
-                  </el-menu-item>
-                  <!-- <template #title><span>Group One</span></template>
+              <template #title>
+                <i :class="`${getMenuIcon(item.rightUrl)}`"></i>
+                <span class="ml10 menu-name-1" :title="item.rightName">{{ item.rightName }}</span>
+              </template>
+              <!-- <el-menu-item-group> -->
+              <el-menu-item
+                v-for="itemChild in item.treeData"
+                :key="itemChild.id"
+                :index="itemChild.rightUrl"
+              >
+                <span class="menu-name-1-1" :title="itemChild.rightName">{{
+                  itemChild.rightName
+                }}</span>
+              </el-menu-item>
+              <!-- <template #title><span>Group One</span></template>
                   <el-menu-item index="1-1">item one</el-menu-item>
                   <el-menu-item index="1-2">item two</el-menu-item> -->
-                <!-- </el-menu-item-group> -->
-              </el-sub-menu>
+              <!-- </el-menu-item-group> -->
+            </el-sub-menu>
           </template>
         </template>
       </el-menu>
@@ -59,21 +69,32 @@ import utils from '@/assets/js/utils'
 const router = useRouter()
 // 菜单状态管理
 const MenuStoreId = menuStore()
+
+// 声明初始对象类型
+interface Menu {
+  id: string
+  rightType: number
+  rightUrl: string
+  rightName: string
+  treeData?: Menu[]
+}
+
+interface iconRightNameMap {
+  [key: string]: string
+}
 // 状态管理工具
 const state = reactive({
   menuLoading: false,
   currentPath: '',
-  menuList: '',
+  menuList: [] as Menu[],
   routesList: [],
   // 数组转字符串的权限树
   menuPaths: '',
   iconRightNameMap: {
-    '/yonghu': 'yonghu',
-    '/biaoqian': 'biaoqian',
-    '/liaotianduihua': 'liaotianduihua',
-    '/fabusekuai': 'fabusekuai',
-    '/xitong': 'xitong'
-  },
+    '/DataCenter': 'caidan',
+    '/FeatureFilterCenter': 'shuju',
+    '/ModelingCenter': 'yewujianmogongcheng'
+  } as iconRightNameMap,
   isCollapse: computed(() => {
     return MenuStoreId.isHideFullNavMenu
   })
@@ -94,20 +115,19 @@ const state = reactive({
 
 // 跳转到首页
 const linkHome = () => {
-    router.push('/home')
+  router.push('/home')
 }
 
-const getMenuIcon = (routePath: string|number) => {
-    console.log('getMenuIcon:', routePath)
-    const iconName = state.iconRightNameMap[routePath]
-    console.log('iconName:', iconName)
-    if (iconName) {
-      return 'iconfont iconFontMenu icon-' + iconName
-    } else {
-      // return 'el-icon-question'
-      return 'iconfont iconFontMenu icon-yonghu'
-
-    }
+const getMenuIcon = (routePath: string) => {
+  if (!routePath) {
+    return ''
+  }
+  const iconName = state.iconRightNameMap[String(routePath)]
+  if (iconName) {
+    return 'iconfont iconFontMenu icon-' + iconName
+  } else {
+    return 'el-icon-question'
+  }
 }
 
 const MenuPathInit = (_data: any) => {
@@ -199,17 +219,17 @@ onBeforeRouteUpdate((to) => {
   &.hide-nav-left {
     width: 64px;
   }
- :deep(.el-menu) {
+  :deep(.el-menu) {
     border-right: none;
   }
- :deep(.el-scrollbar) {
+  :deep(.el-scrollbar) {
     height: 100%;
   }
- :deep(.el-scrollbar__wrap) {
+  :deep(.el-scrollbar__wrap) {
     height: 100%;
     overflow-x: hidden;
   }
- :deep(.el-icon-question) {
+  :deep(.el-icon-question) {
     font-style: normal;
     vertical-align: middle;
     margin-right: 0;
@@ -219,7 +239,7 @@ onBeforeRouteUpdate((to) => {
   }
 }
 .nav-left.hide-nav-left {
- :deep(.el-icon-question:before) {
+  :deep(.el-icon-question:before) {
     margin-right: 6px !important;
   }
 }

@@ -16,12 +16,11 @@
         {{ state.name }}
         <template #dropdown>
           <el-dropdown-menu>
-          <el-dropdown-item @click="configureAccessAddress">配置访问地址</el-dropdown-item>
-          <el-dropdown-item @click="resetPwd">修改密码</el-dropdown-item>
-          <el-dropdown-item @click="logout">退出登录</el-dropdown-item>
-        </el-dropdown-menu>
+            <el-dropdown-item @click="configureAccessAddress">配置访问地址</el-dropdown-item>
+            <el-dropdown-item @click="resetPwd">修改密码</el-dropdown-item>
+            <el-dropdown-item @click="logout">退出登录</el-dropdown-item>
+          </el-dropdown-menu>
         </template>
-        
       </el-dropdown>
     </div>
     <!-- 修改密码 -->
@@ -75,20 +74,21 @@
       </el-form>
       <template #footer>
         <div class="dialog-footer" style="text-align: center">
-        <el-button
-          type="primary"
-          @click="submitForm(formDataRef)"
-          :disabled="state.btnDisabled"
-          :loading="state.btnDisabled"
-          >确认</el-button
-        >
-      </div>
+          <el-button
+            type="primary"
+            @click="submitForm(formDataRef)"
+            :disabled="state.btnDisabled"
+            :loading="state.btnDisabled"
+            >确认</el-button
+          >
+        </div>
       </template>
-      
     </el-dialog>
     <!-- 修改密码 -->
     <!--配置访问地址-->
-    <configure-access-address-dialog v-model:addressDialogVisible="state.addressDialogVisible"></configure-access-address-dialog>
+    <configure-access-address-dialog
+      v-model:addressDialogVisible="state.addressDialogVisible"
+    ></configure-access-address-dialog>
   </div>
 </template>
 
@@ -105,15 +105,15 @@ const router = useRouter()
 // 菜单状态管理
 const MenuStoreId = menuStore()
 
-const validatePassword = (rule:any, value: any, callback: any) => {
-      if (value === '') {
-        callback(new Error('请再次输入新密码'))
-      } else if (value !== state.formData.newPassword) {
-        callback(new Error('两次新密码不一致'))
-      } else {
-        callback()
-      }
-    }
+const validatePassword = (rule: any, value: any, callback: any) => {
+  if (value === '') {
+    callback(new Error('请再次输入新密码'))
+  } else if (value !== state.formData.newPassword) {
+    callback(new Error('两次新密码不一致'))
+  } else {
+    callback()
+  }
+}
 const formDataRef = ref<FormInstance>()
 const rules = reactive<FormRules>({
   oldPassword: [{ required: true, message: '请输入原密码', trigger: 'blur' }],
@@ -125,22 +125,22 @@ const rules = reactive<FormRules>({
 })
 // 状态管理
 const state = reactive({
-      userInfo: '',
-      name: '',
-      menuList: '',
-      menuPaths: '',
-      activeIndex: '0',
-      path: '',
-      dialogVisible: false, // 修改密码弹窗
-      addressDialogVisible: false, // 配置访问地址弹窗
-      btnDisabled: false, // 修改密码按钮
-      formData: {
-        oldPassword: '', // 旧密码
-        newPassword: '', // 新密码
-        cnewPassword: '', // 确认密码
-        phone: '' // 坐席电话
-      },
-      canCloseDialog: true
+  userInfo: '',
+  name: '',
+  menuList: '',
+  menuPaths: '',
+  activeIndex: '0',
+  path: '',
+  dialogVisible: false, // 修改密码弹窗
+  addressDialogVisible: false, // 配置访问地址弹窗
+  btnDisabled: false, // 修改密码按钮
+  formData: {
+    oldPassword: '', // 旧密码
+    newPassword: '', // 新密码
+    cnewPassword: '', // 确认密码
+    phone: '' // 坐席电话
+  },
+  canCloseDialog: true
 })
 
 // 跳转到首页
@@ -157,13 +157,14 @@ const logout = () => {
     type: 'warning',
     confirmButtonText: '确定',
     cancelButtonText: '取消'
-  }).then(() => {
-        User.delInfo()
-        router.replace('/login')
   })
-  .catch(() => {
-        return false
-  })
+    .then(() => {
+      User.delInfo()
+      router.replace('/login')
+    })
+    .catch(() => {
+      return false
+    })
 }
 // 重置表单
 const resetPwdFormData = (formEl: FormInstance | undefined) => {
@@ -172,7 +173,7 @@ const resetPwdFormData = (formEl: FormInstance | undefined) => {
 }
 // 修改密码
 const resetPwd = () => {
-      state.dialogVisible = true
+  state.dialogVisible = true
 }
 // 修改密码表单提交
 const submitForm = (formName: FormInstance | undefined) => {
@@ -180,27 +181,29 @@ const submitForm = (formName: FormInstance | undefined) => {
   formName.validate((valid) => {
     if (valid) {
       const params = {
-            oldPassword: state.formData.oldPassword,
-            newPassword: state.formData.newPassword
-          }
-          state.btnDisabled = true
-          User.resetPassWord(params).then((data) => {
-            state.btnDisabled = false
-            if (data.code === 0) {
-              ElMessageBox.confirm('用户密码修改成功, 是否退出重新登录?', '提示', {
-                type: 'success',
-                confirmButtonText: '确定',
-                cancelButtonText: '取消'
-              }).then(() => {
-                  User.delInfo()
-                  router.replace('/login')
-                }).catch(() => {
-                  return false
-                })
-            } else {
-              ElMessage({ message: data.msg, type: 'error' })
-            }
+        oldPassword: state.formData.oldPassword,
+        newPassword: state.formData.newPassword
+      }
+      state.btnDisabled = true
+      User.resetPassWord(params).then((data) => {
+        state.btnDisabled = false
+        if (data.code === 0) {
+          ElMessageBox.confirm('用户密码修改成功, 是否退出重新登录?', '提示', {
+            type: 'success',
+            confirmButtonText: '确定',
+            cancelButtonText: '取消'
           })
+            .then(() => {
+              User.delInfo()
+              router.replace('/login')
+            })
+            .catch(() => {
+              return false
+            })
+        } else {
+          ElMessage({ message: data.msg, type: 'error' })
+        }
+      })
     } else {
       console.log('error submit!')
       return false
@@ -209,23 +212,23 @@ const submitForm = (formName: FormInstance | undefined) => {
 }
 // 展开收起导航
 const toggleFullMenu = () => {
-    if (MenuStoreId.isHideFullNavMenu === true) {
-      MenuStoreId.updateIsShowFullNavMenu(false)
-    } else {
-      MenuStoreId.updateIsShowFullNavMenu(true)
-    }
+  if (MenuStoreId.isHideFullNavMenu === true) {
+    MenuStoreId.updateIsShowFullNavMenu(false)
+  } else {
+    MenuStoreId.updateIsShowFullNavMenu(true)
+  }
 }
 // 配置访问地址
-const configureAccessAddress =() => {
+const configureAccessAddress = () => {
   state.addressDialogVisible = true
 }
 
 // 初始化
 const init = () => {
-      state.path = router.currentRoute.value.path
-      const userInfo = User.getInfo()
-      state.name = userInfo.userName
-      state.userInfo = userInfo
+  state.path = router.currentRoute.value.path
+  const userInfo = User.getInfo()
+  state.name = userInfo.userName
+  state.userInfo = userInfo
 }
 
 onMounted(() => {

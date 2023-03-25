@@ -6,13 +6,15 @@
     >
       {{ state.currentPathNameParentParent }}
     </el-breadcrumb-item>
-    <el-breadcrumb-item v-if="state.currentPathName != ''">{{ state.currentPathName }}</el-breadcrumb-item>
+    <el-breadcrumb-item v-if="state.currentPathName != ''">{{
+      state.currentPathName
+    }}</el-breadcrumb-item>
   </el-breadcrumb>
 </template>
 
 <script setup lang="ts">
 import { reactive, onMounted, ref, computed, nextTick } from 'vue'
-import {useRoute, onBeforeRouteUpdate} from 'vue-router'
+import { useRoute, onBeforeRouteUpdate } from 'vue-router'
 const route = useRoute()
 const state = reactive({
   currentPathName: '',
@@ -36,11 +38,11 @@ onBeforeRouteUpdate((to: any) => {
   display: inline-block;
   vertical-align: middle;
   margin-left: 15px;
- :deep(.el-breadcrumb__separator) {
+  :deep(.el-breadcrumb__separator) {
     margin: 0 5px;
   }
 
- :deep(.el-breadcrumb__item + .el-breadcrumb__item) {
+  :deep(.el-breadcrumb__item + .el-breadcrumb__item) {
     .el-breadcrumb__inner {
       color: #97a8be;
     }

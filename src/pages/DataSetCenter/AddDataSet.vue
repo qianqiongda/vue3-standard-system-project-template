@@ -1,19 +1,10 @@
+<!--添加数据集-->
 <template>
   <div>
-    <add-or-view-data-set></add-or-view-data-set>
+    <p>添加数据集</p>
   </div>
 </template>
 
-<script>
-import AddOrViewDataSet from './components/AddOrViewDataSet'
-export default {
-  name: 'AddDataSet',
-  components: { AddOrViewDataSet },
-  data() {
-    return {}
-  },
-  methods: {}
-}
-</script>
+<script setup lang="ts"></script>
 
 <style scoped></style>
