@@ -1,5 +1,5 @@
 <template>
-  <el-dropdown trigger="click" class="international" size="default" @command="handleSetLanguage">
+  <el-dropdown trigger="click" class="international" size="small" @command="handleSetLanguage">
     <div>
       <span class="el-dropdown-link" :style="{ color: textColor }"
         >{{ language }}<i class="el-icon-arrow-down el-icon--right"></i

@@ -1,5 +1,5 @@
 <template>
-  <div class="box rel" v-if="showTags">
+  <div class="box rel" v-if="state.showTags">
     <!--    <div>{{TagsStoreId.keepAliveInclude}}</div>-->
     <div class="tags-box">
       <div class="scroll-wrapper" ref="personWrap">
@@ -22,15 +22,13 @@
     </div>
     <div class="tags-close-box">
       <el-dropdown @command="handleTags">
-        <el-button size="mini" icon="el-icon-menu"></el-button>
+        <el-button size="default" :icon="Menu"></el-button>
         <template #dropdown>
-          <el-dropdown-menu size="small">
-            <el-dropdown-item command="refresh" icon="el-icon-refresh">刷新当前</el-dropdown-item>
-            <el-dropdown-item command="close" icon="el-icon-switch-button"
-              >关闭当前</el-dropdown-item
-            >
-            <el-dropdown-item command="other" icon="el-icon-delete">关闭其他</el-dropdown-item>
-            <el-dropdown-item command="all" icon="el-icon-folder-delete">关闭所有</el-dropdown-item>
+          <el-dropdown-menu size="default">
+            <el-dropdown-item command="refresh" :icon="Refresh">刷新当前</el-dropdown-item>
+            <el-dropdown-item command="close" :icon="SwitchButton">关闭当前</el-dropdown-item>
+            <el-dropdown-item command="other" :icon="DocumentDelete">关闭其他</el-dropdown-item>
+            <el-dropdown-item command="all" :icon="FolderDelete">关闭所有</el-dropdown-item>
           </el-dropdown-menu>
         </template>
       </el-dropdown>
@@ -39,6 +37,7 @@
 </template>
 <script setup lang="ts">
 import { reactive, onMounted, provide, inject, ref, computed, nextTick, watch } from 'vue'
+import { Menu, Refresh, SwitchButton, DocumentDelete, FolderDelete } from '@element-plus/icons-vue'
 import BScroll from '@better-scroll/core'
 import { tagsStore } from '@/stores/tags'
 import { useRouter, onBeforeRouteUpdate } from 'vue-router'

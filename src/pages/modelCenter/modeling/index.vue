@@ -27,7 +27,7 @@
       <el-table-column type="index" width="50" label="序号" />
       <el-table-column label="数据集编号" align="center" width="230">
         <template slot-scope="scope">
-          <el-button type="text" @click="viewDataset(scope.row)">{{
+          <el-button text @click="viewDataset(scope.row)">{{
             scope.row.datasetNo
           }}</el-button>
         </template>
@@ -35,7 +35,7 @@
       <el-table-column label="数据集名称" align="center" prop="datasetName" />
       <el-table-column label="筛选任务编号" align="center" width="200">
         <template slot-scope="scope">
-          <el-button type="text" @click="viewFeatureTask(scope.row)">{{
+          <el-button text @click="viewFeatureTask(scope.row)">{{
             scope.row.featureTaskNo
           }}</el-button>
         </template>
@@ -47,7 +47,7 @@
       <el-table-column label="筛选任务完成时间" align="center" prop="finishTime" />
       <el-table-column label="操作" align="center" class-name="small-padding fixed-width">
         <template slot-scope="scope">
-          <el-button type="text" @click="handleAdd(scope.row)" v-hasPermi="['建模']"
+          <el-button text @click="handleAdd(scope.row)" v-hasPermi="['建模']"
             >建模</el-button
           >
         </template>

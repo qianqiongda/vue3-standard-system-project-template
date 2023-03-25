@@ -21,7 +21,7 @@ export default defineConfig({
   server: {
     host: '0.0.0.0', // IP可访问
     cors: true, // 默认启用并允许任何源
-    open: true, // 在服务器启动时自动在浏览器中打开应用程序
+    open: false, // 在服务器启动时自动在浏览器中打开应用程序
     port: 5173,
     proxy: {
       '^/sso-service': {

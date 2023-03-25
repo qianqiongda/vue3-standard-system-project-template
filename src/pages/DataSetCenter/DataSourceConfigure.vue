@@ -7,7 +7,6 @@
       :data="tableData"
       class="mt20"
       tooltip-effect="dark"
-      size="mini"
       border
       stripe
       :header-cell-style="tableHeaderStyle"

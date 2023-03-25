@@ -82,7 +82,7 @@ export default {
    *key：对象
    * */
   getLocalStorage(key: string) {
-    return JSON.parse(localStorage.getItem(key) || '')
+    return JSON.parse(localStorage.getItem(key))
   },
   /*
    *说明：localStorage删除对象

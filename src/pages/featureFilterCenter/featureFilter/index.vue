@@ -35,7 +35,7 @@
         <el-table-column label="数据集完成时间" align="center" prop="finishTime" />
         <el-table-column label="操作" align="center" class-name="small-padding fixed-width">
           <template slot-scope="scope">
-            <el-button type="text" @click="handleView(scope.row)" v-hasPermi="['特征筛选']"
+            <el-button text @click="handleView(scope.row)" v-hasPermi="['特征筛选']"
               >特征筛选</el-button
             >
           </template>

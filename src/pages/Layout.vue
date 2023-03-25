@@ -9,13 +9,20 @@
             <Tags></Tags>
             <div class="panel-r-c clearfix">
               <el-col :span="24">
-                <!--                <router-view v-if="isRouterViewAlive"></router-view>-->
-                <transition name="fade-transform" mode="out-in">
+   
+                <router-view v-slot="{ Component }" v-if="state.isRouterViewAlive">
+                  <transition name="fade-transform" mode="out-in">
+                    <keep-alive :include="TagsStoreId.keepAliveInclude">
+                      <component :is="Component" />
+                    </keep-alive>
+                  </transition>
+                </router-view>
+
+                <!-- <transition name="fade-transform" mode="out-in">
                   <keep-alive :include="TagsStoreId.keepAliveInclude">
                     <router-view v-if="state.isRouterViewAlive"></router-view>
                   </keep-alive>
-                </transition>
-                <!--                <router-view v-if="!$route.meta.keepAlive"></router-view>-->
+                </transition> -->
               </el-col>
             </div>
           </section>
@@ -31,13 +38,17 @@
 
 <script setup lang="ts">
 import { reactive, onMounted, provide, inject, ref, computed, nextTick } from 'vue'
+import { ElMessage, ElMessageBox, type FormInstance } from 'element-plus'
 import { sysDomainCode } from '@/globalSettings'
+import { useRoute, useRouter } from 'vue-router'
+import utils from '@/assets/js/utils'
 import User from '@/api/User'
 import TopNav from '../components/home/TopNav.vue'
 import NavMenu from '../components/home/NavMenu.vue'
 import Tags from '../components/home/Tags.vue'
 import { menuStore } from '@/stores/menuStore'
 import { tagsStore } from '@/stores/tags'
+const router = useRoute()
 // 状态管理
 const state = reactive({
   isRouterViewAlive: true,
@@ -56,46 +67,43 @@ const reloadRouter = async () => {
 provide('reloadRouter', reloadRouter)
 // URL携带UserLoginToken-直接登录
 const initLogin = async () => {
-  console.log('initLogin')
-  // const token = this.$route.query.UserLoginToken
-  //     if (token) {
-  //       this.$Utils.setCookie('UserLoginToken', token, '720') // 设置登录token过期时间一个月，相当于交给后端去判断token是否过期
-  //       const params = {
-  //         token: token
-  //       }
-  //       await User.currentUser(params).then((data) => {
-  //         const { code, result, msg } = data
-  //         if (code === 0) {
-  //           User.saveInfo(JSON.stringify(result.user)) // 保存用户信息
-  //         } else {
-  //           this.$message({ message: msg, type: 'error' })
-  //         }
-  //       })
-  //     } else {
-  //       // cookie中是否存储用户token
-  //       const token = this.$Utils.getCookie('UserLoginToken')
-  //       if (!token) {
-  //         this.$router.replace('/login')
-  //       }
-  //     }
+  const token = router.params.UserLoginToken as string
+  if (token) {
+    utils.setCookie('UserLoginToken', token, '720') // 设置登录token过期时间一个月，相当于交给后端去判断token是否过期
+    const params = {
+      token: token
+    }
+    await User.currentUser(params).then((data) => {
+      const { code, result, msg } = data
+      if (code === 0) {
+        User.saveInfo(JSON.stringify(result.user)) // 保存用户信息
+      } else {
+        ElMessage({ message: msg, type: 'error' })
+      }
+    })
+  } else {
+    // cookie中是否存储用户token
+    const token = utils.getCookie('UserLoginToken')
+    if (!token) {
+      useRouter().replace('/login')
+    }
+  }
 }
-
+// 获取菜单权限
 const getMenu = async () => {
-  console.log('getMenu')
-  // const params = { domainCode: sysDomainCode}
-  // await User.getUserMenuList(params)
-  //   .then((data) => {
-  //     const { code, result, msg } = data
-  //     if (code === 0) {
-  //       this.$Utils.setLocalStorage('UserPowerTreeData', result) // 存储当前登录用户的权限到localhost
-  //       this.showRouterPages = true // 显示页面
-  //     } else {
-  //       this.$message({ message: msg, type: 'error' })
-  //     }
-  //   })
-  //   .catch((err) => {
-  //     console.error(err)
-  //   })
+  const params = { domainCode: sysDomainCode}
+  await User.getUserMenuList(params).then((data) => {
+      const { code, result, msg } = data
+      if (code === 0) {
+        utils.setLocalStorage('UserPowerTreeData', result) // 存储当前登录用户的权限到localhost
+        state.showRouterPages = true // 显示页面
+      } else {
+        ElMessage({ message: msg, type: 'error' })
+      }
+    })
+    .catch((err) => {
+      console.error(err)
+    })
 }
 
 // 获取用户权限菜单
@@ -103,38 +111,6 @@ onMounted(async () => {
   await initLogin()
   await getMenu()
 })
-// export default {
-//   components: {
-//     TopNav,
-//     Tags,
-//     NavMenu
-//   },
-
-//   data() {
-//     return {
-//       isRouterViewAlive: true,
-//       showRouterPages: false
-//     }
-//   },
-//   computed: {
-//     ...mapState(['navMenu']),
-//     ...mapGetters(['getterKeepAliveInclude'])
-//   },
-//   created() {},
-//   async mounted() {
-
-//   },
-//   methods: {
-
-//     async initLogin() {
-
-//     },
-
-//     async getMenu() {
-
-//     }
-//   }
-// }
 </script>
 
 <style lang="scss" scoped>
@@ -154,10 +130,10 @@ onMounted(async () => {
 }
 .panel-center {
   background: #fff;
-  position: absolute;
-  top: 0px;
-  bottom: 0px;
-  overflow: hidden;
+  // position: absolute;
+  // top: 0px;
+  // bottom: 0px;
+  // overflow: hidden;
 }
 
 .panel-r {

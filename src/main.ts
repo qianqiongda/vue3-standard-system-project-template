@@ -8,11 +8,13 @@ import ElementPlus from 'element-plus'
 import 'element-plus/dist/index.css'
 
 import './assets/css/base.scss'
-import Utils from '@/assets/js/Utils'
+import './assets/css/transition.scss'
+import './assets/font/iconfont.css'
+import utils from './assets/js/utils'
 
 const app = createApp(App)
 //挂载全局方法；
-app.config.globalProperties.$Utils = Utils
+app.config.globalProperties.$Utils = utils
 
 app.use(createPinia())
 app.use(router)

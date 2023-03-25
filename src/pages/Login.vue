@@ -15,12 +15,11 @@
         </h3>
         <el-form-item prop="account">
           <el-input
-            type="text"
             name="account"
             v-model="ruleForm.account"
             auto-complete="off"
             placeholder="请输入账号"
-            @keyup.enter.native="submitForm(ruleFormRef)"
+            @keyup.enter="submitForm(ruleFormRef)"
           ></el-input>
         </el-form-item>
         <el-form-item prop="password">
@@ -30,7 +29,7 @@
             v-model="ruleForm.password"
             auto-complete="off"
             placeholder="请输入密码"
-            @keyup.enter.native="submitForm(ruleFormRef)"
+            @keyup.enter="submitForm(ruleFormRef)"
           ></el-input>
         </el-form-item>
         <el-checkbox
@@ -56,7 +55,7 @@
   </div>
 </template>
 
-<script setup lang="ts">
+<script setup lang="ts" name="Login">
 import { reactive, onMounted, getCurrentInstance, ref, computed } from 'vue'
 import { ElMessage, type FormInstance, type FormRules } from 'element-plus'
 import { useRouter } from 'vue-router'
@@ -126,6 +125,7 @@ const submitForm = (formName: FormInstance | undefined) => {
     }
   })
 }
+// 页面加载后执行
 onMounted(() => {
   const _name = globalProxy.$Utils.getCookie('UserLoginName')
   if (_name) {

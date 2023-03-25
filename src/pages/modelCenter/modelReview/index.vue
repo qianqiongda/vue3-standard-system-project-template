@@ -46,7 +46,7 @@
       <el-table-column type="index" width="50" label="序号" />
       <el-table-column label="数据集编号" align="center" width="230">
         <template slot-scope="scope">
-          <el-button type="text" @click="viewDataset(scope.row)">{{
+          <el-button text @click="viewDataset(scope.row)">{{
             scope.row.datasetNo
           }}</el-button>
         </template>
@@ -54,7 +54,7 @@
       <el-table-column label="数据集名称" align="center" prop="datasetName" />
       <el-table-column label="筛选任务编号" align="center" width="200">
         <template slot-scope="scope">
-          <el-button type="text" @click="viewFeatureTask(scope.row)">{{
+          <el-button text @click="viewFeatureTask(scope.row)">{{
             scope.row.featureTaskNo
           }}</el-button>
         </template>
@@ -69,7 +69,7 @@
       <el-table-column label="操作" align="center" fixed="right" width="180">
         <template slot-scope="scope">
           <el-button
-            type="text"
+            text
             v-if="
               scope.row.auditStatus === 2 ||
               scope.row.auditStatus === 3 ||
@@ -80,14 +80,14 @@
             >查看</el-button
           >
           <el-button
-            type="text"
+            text
             v-if="scope.row.auditStatus === 2"
             @click="handleAdopt(scope.row, 3)"
             v-hasPermi="['通过']"
             >通过</el-button
           >
           <el-button
-            type="text"
+            text
             v-if="scope.row.auditStatus === 2"
             @click="handleAdopt(scope.row, 4)"
             v-hasPermi="['拒绝']"

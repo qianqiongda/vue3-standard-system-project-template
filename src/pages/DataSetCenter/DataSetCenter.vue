@@ -42,7 +42,6 @@
       :data="tableData"
       class="mt20"
       tooltip-effect="dark"
-      size="mini"
       border
       stripe
       :header-cell-style="tableHeaderStyle"
@@ -61,7 +60,7 @@
       <el-table-column prop="finishTime" label="完成时间" width="200"></el-table-column>
       <el-table-column label="操作" width="120">
         <template slot-scope="scope">
-          <el-button type="text" v-if="isHaveView" @click="view(scope.row.datasetNo)"
+          <el-button text v-if="isHaveView" @click="view(scope.row.datasetNo)"
             >查看</el-button
           >
         </template>
