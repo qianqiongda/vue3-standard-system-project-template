@@ -10,18 +10,12 @@
             <div class="panel-r-c clearfix">
               <el-col :span="24">
                 <router-view v-slot="{ Component }" v-if="state.isRouterViewAlive">
-                  <transition name="fade-transform" mode="out-in">
-                    <keep-alive :include="TagsStoreId.keepAliveInclude">
-                      <component :is="Component" />
-                    </keep-alive>
-                  </transition>
-                </router-view>
-
-                <!-- <transition name="fade-transform" mode="out-in">
+                  <!-- <transition name="fade-transform" mode="out-in"> -->
                   <keep-alive :include="TagsStoreId.keepAliveInclude">
-                    <router-view v-if="state.isRouterViewAlive"></router-view>
+                    <component :is="Component" />
                   </keep-alive>
-                </transition> -->
+                  <!-- </transition> -->
+                </router-view>
               </el-col>
             </div>
           </section>
@@ -58,7 +52,7 @@ const MenuStoreId = menuStore()
 //标签状态管理
 const TagsStoreId = tagsStore()
 // 刷新二级路由页面
-const reloadRouter = async ():Promise<void>  => {
+const reloadRouter = async (): Promise<void> => {
   state.isRouterViewAlive = false
   await nextTick()
   state.isRouterViewAlive = true

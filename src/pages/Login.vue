@@ -56,14 +56,13 @@
 </template>
 
 <script setup lang="ts" name="Login">
-import { reactive, onMounted, getCurrentInstance, ref, computed } from 'vue'
+import { reactive, onMounted, ref, computed } from 'vue'
 import { ElMessage, type FormInstance, type FormRules } from 'element-plus'
 import { useRouter } from 'vue-router'
 import User from '../api/User'
 import { sysDomainCode } from '@/globalSettings'
+import utils from '@/assets/js/utils'
 let router = useRouter()
-const { appContext } = getCurrentInstance()
-const globalProxy = appContext.config.globalProperties
 
 const ruleFormRef = ref<FormInstance>()
 const ruleForm = reactive({
@@ -99,11 +98,11 @@ const submitForm = (formName: FormInstance | undefined) => {
           const { code, result, msg } = data
           if (code === 0) {
             User.saveInfo(JSON.stringify(result.user)) // 保存用户信息
-            globalProxy.$Utils.setCookie('UserLoginToken', result.token, '720') // 24小时x30天 = 720小时
+            utils.setCookie('UserLoginToken', result.token, '720') // 24小时x30天 = 720小时
             if (ruleForm.checked) {
-              globalProxy.$Utils.setCookie('UserLoginName', ruleForm.account, '720') // 记住用户名24小时x30天 = 720小时
+              utils.setCookie('UserLoginName', ruleForm.account, '720') // 记住用户名24小时x30天 = 720小时
             } else {
-              globalProxy.$Utils.deleteCookie('UserLoginName') // 删除用户名
+              utils.deleteCookie('UserLoginName') // 删除用户名
             }
             router.push({ path: '/home' })
           } else {
@@ -127,7 +126,7 @@ const submitForm = (formName: FormInstance | undefined) => {
 }
 // 页面加载后执行
 onMounted(() => {
-  const _name = globalProxy.$Utils.getCookie('UserLoginName')
+  const _name = utils.getCookie('UserLoginName')
   if (_name) {
     ruleForm.account = _name
   }

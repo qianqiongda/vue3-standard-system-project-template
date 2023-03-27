@@ -12,9 +12,10 @@
             :class="{ active: isActive(item.fullPath), 'tags-li-right': isNoClose(item.fullPath) }"
             :key="index"
           >
-            <router-link :to="item.fullPath" class="tags-li-title">{{ item.title }}</router-link>
+            <router-link :to="item.fullPath" class="tags-li-title" :title="item.title">{{ item.title }}</router-link>
             <span class="abs tags-li-icon" @click="closeTags(index)" v-if="item.path !== '/home'"
-              ><i><Close/></i></span>
+              ><i><Close /></i
+            ></span>
           </li>
         </ul>
       </div>
@@ -43,7 +44,7 @@ import { useRouter, onBeforeRouteUpdate, onBeforeRouteLeave } from 'vue-router'
 import { ElMessage } from 'element-plus'
 const router = useRouter()
 // 状态管理
-const reloadRouter:any = inject('reloadRouter')
+const reloadRouter: any = inject('reloadRouter')
 const state = reactive({
   scroll: '' as any,
   showTags: true // 显示标签菜单栏
@@ -197,14 +198,15 @@ const handleTags = (command: string) => {
       curItem = []
     }
     TagsStoreId.closeTagsOther(curItem)
-    const _route:any = router.currentRoute.value
+    const _route: any = router.currentRoute.value
     TagsStoreId.clearOtherKeepAlive(_route)
     scrollInit()
   }
 }
 
 // 监听路由变化
-watch(() => router.currentRoute.value,
+watch(
+  () => router.currentRoute.value,
   (to: any) => {
     setTags(to.path, to.fullPath)
     toKeepAlive(to)

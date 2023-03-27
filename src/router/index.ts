@@ -1,14 +1,12 @@
-import { createRouter, createWebHistory, createWebHashHistory } from 'vue-router'
+import { createRouter, createWebHashHistory } from 'vue-router'
 // 定义路由 元信息的 类型
 declare module 'vue-router' {
   interface RouteMeta {
-    title: string,
+    title: string
     keepAlive: boolean
   }
 }
-
-import layout from '@/pages/layout.vue'
-
+const layout = () => import('@/pages/Layout.vue')
 const router = createRouter({
   history: createWebHashHistory(import.meta.env.BASE_URL),
   routes: [
