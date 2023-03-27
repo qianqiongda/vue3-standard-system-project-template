@@ -5,7 +5,7 @@
 import { onMounted } from 'vue'
 import { RouterView } from 'vue-router'
 onMounted(() => {
-  console.log(import.meta.env)
+  console.info('系统环境变量：', import.meta.env)
 })
 </script>
 <style scoped lang="scss"></style>

@@ -39,12 +39,11 @@ import { reactive, onMounted, provide, inject, ref, computed, nextTick, watch } 
 import { Menu, Refresh, SwitchButton, Delete, FolderDelete, Close } from '@element-plus/icons-vue'
 import BScroll from '@better-scroll/core'
 import { tagsStore } from '@/stores/tags'
-import { useRouter, onBeforeRouteUpdate } from 'vue-router'
+import { useRouter, onBeforeRouteUpdate, onBeforeRouteLeave } from 'vue-router'
 import { ElMessage } from 'element-plus'
 const router = useRouter()
-
 // 状态管理
-const reloadRouter = inject('reloadRouter')
+const reloadRouter:any = inject('reloadRouter')
 const state = reactive({
   scroll: '' as any,
   showTags: true // 显示标签菜单栏
@@ -98,8 +97,8 @@ const setTags = (path: string, fullPath: string) => {
     TagsStoreId.setTagsItem({
       path: path,
       fullPath: fullPath,
-      title: router.currentRoute.value.meta.title,
-      name: router.currentRoute.value.name
+      title: router.currentRoute.value.meta.title as string,
+      name: router.currentRoute.value.name as string
     })
     scrollInit()
   } else {
@@ -111,11 +110,20 @@ const setTags = (path: string, fullPath: string) => {
 const toKeepAlive = (to: object) => {
   TagsStoreId.setKeepAlive({ to })
 }
-// 路由钩子监听路由变化
-onBeforeRouteUpdate((to) => {
-  setTags(to.path, to.fullPath)
-  toKeepAlive(to)
-})
+// // 路由钩子监听路由变化
+// onBeforeRouteUpdate((to) => {
+//   console.log('onBeforeRouteUpdate')
+//   setTags(to.path, to.fullPath)
+//   toKeepAlive(to)
+// })
+// onBeforeRouteLeave((to: any, from: any, next: any) => {
+//   console.log('onBeforeRouteLeave')
+//   // console.log('to:', to)
+//   // console.log('from', from)
+//   setTags(to.path, to.fullPath)
+//   toKeepAlive(to)
+//   next()
+// })
 
 // 判断是否是首页
 const isNoClose = (fullPath: string) => {
@@ -189,14 +197,25 @@ const handleTags = (command: string) => {
       curItem = []
     }
     TagsStoreId.closeTagsOther(curItem)
-    const _route = router.currentRoute.value
+    const _route:any = router.currentRoute.value
     TagsStoreId.clearOtherKeepAlive(_route)
     scrollInit()
   }
 }
 
+// 监听路由变化
+watch(() => router.currentRoute.value,
+  (to: any) => {
+    setTags(to.path, to.fullPath)
+    toKeepAlive(to)
+  },
+  { immediate: true }
+)
+
 // vue组件初始化之后-执行
 onMounted(() => {
+  console.log('onMounted')
+  // console.log(router.currentRoute.value)
   setTags(router.currentRoute.value.path, router.currentRoute.value.fullPath)
   toKeepAlive(router.currentRoute.value)
 })

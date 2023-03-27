@@ -58,12 +58,13 @@ const MenuStoreId = menuStore()
 //标签状态管理
 const TagsStoreId = tagsStore()
 // 刷新二级路由页面
-const reloadRouter = async () => {
+const reloadRouter = async ():Promise<void>  => {
   state.isRouterViewAlive = false
   await nextTick()
   state.isRouterViewAlive = true
 }
 provide('reloadRouter', reloadRouter)
+
 // URL携带UserLoginToken-直接登录
 const initLogin = async () => {
   const token = router.params.UserLoginToken as string
