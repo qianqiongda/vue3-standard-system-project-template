@@ -63,8 +63,8 @@
 // import SystemSetApi from '@/api/SystemSet'
 // import * as menuListJson from '../../../static/data/menuList.json'
 import { menuStore } from '@/stores/menuStore'
-import { reactive, onMounted, ref, computed, nextTick } from 'vue'
-import { useRouter, onBeforeRouteUpdate } from 'vue-router'
+import { reactive, onMounted, ref, computed, watch, nextTick } from 'vue'
+import { useRouter } from 'vue-router'
 import utils from '@/assets/js/utils'
 const router = useRouter()
 // 菜单状态管理
@@ -117,7 +117,7 @@ const state = reactive({
 const linkHome = () => {
   router.push('/home')
 }
-
+// 匹配路由图标
 const getMenuIcon = (routePath: string) => {
   if (!routePath) {
     return ''
@@ -129,7 +129,7 @@ const getMenuIcon = (routePath: string) => {
     return 'el-icon-question'
   }
 }
-
+// 获取菜单配置
 const MenuPathInit = (_data: any) => {
   const _menu = _data
   let menuPath = []
@@ -159,22 +159,25 @@ const MenuPathInit = (_data: any) => {
   menuPath = BFS(_menu)
   return String(menuPath)
 }
-
+// 菜单初始化
 const getMenuData = () => {
   state.menuList = utils.getLocalStorage('UserPowerTreeData')
   state.menuPaths = MenuPathInit(state.menuList)
   utils.setLocalStorage('UserPermissions', state.menuPaths) // 登记用户权限
   state.currentPath = router.currentRoute.value.path
 }
-
+// 监听路由变化
+watch(
+  () => router.currentRoute.value,
+  (to: any) => {
+    state.currentPath = to.path
+  },
+  { immediate: true }
+)
+// 加载后运行
 onMounted(() => {
   MenuStoreId.initNavMenu()
   getMenuData()
-})
-
-// 路由钩子监听路由变化
-onBeforeRouteUpdate((to) => {
-  state.currentPath = to.path
 })
 </script>
 
