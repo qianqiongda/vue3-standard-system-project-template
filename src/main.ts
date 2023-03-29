@@ -11,8 +11,10 @@ import './assets/css/base.scss'
 import './assets/css/transition.scss'
 import './assets/font/iconfont.css'
 
-const app = createApp(App)
+import { setupI18n } from '@/il8n/il8n'
 
+const app = createApp(App)
+app.use(setupI18n) // 使用国际化i18n
 app.use(createPinia())
 app.use(router)
 

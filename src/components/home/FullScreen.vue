@@ -2,7 +2,7 @@
   <div class="box">
     <!-- 放大满屏 -->
     <el-icon @click="toggleFullScreen">
-      <Crop  v-if="state.full"/>
+      <Crop v-if="state.full" />
       <FullScreen v-else />
     </el-icon>
   </div>
@@ -19,7 +19,7 @@ const state = reactive({
 })
 // 展开收起导航
 const toggleFullScreen = () => {
-  if (!screenfull.isEnabled) { 
+  if (!screenfull.isEnabled) {
     ElMessage({ message: '开启全屏失败', type: 'error' })
     return false
   }

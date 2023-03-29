@@ -11,7 +11,8 @@
       <user-name></user-name>
       <!-- 满屏操作 -->
       <full-screen></full-screen>
-      
+      <!-- 语言切换 -->
+      <lang-select></lang-select>
     </div>
   </div>
 </template>
@@ -19,8 +20,9 @@
 <script setup lang="ts">
 import RightBread from '@/components/home/RightBread.vue'
 import ShrinkButton from '@/components/home/ShrinkButton.vue'
-import FullScreen from '@/components/home/FullScreen.vue'
 import UserName from '@/components/home/UserName.vue'
+import FullScreen from '@/components/home/FullScreen.vue'
+import LangSelect from '@/components/home/LangSelect.vue'
 </script>
 
 <style lang="scss" scoped>
