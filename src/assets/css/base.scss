@@ -48,7 +48,11 @@ li {
 /*Flex 布局*/
 .flex_row {
   display: flex;
-  flex-direction: row;
+  flex-direction: row; // 起点在左端
+}
+.flex_row_right {
+  display: flex;
+  flex-direction: row-reverse; // 起点在右端
 }
 .flex_column {
   display: flex;
@@ -65,10 +69,10 @@ li {
   align-items: center;
 }
 .self_flex_start {
-  align-self: center;
+  align-self: flex-start;
 }
 .self_flex_end {
-  align-self: center;
+  align-self: flex-end;
 }
 /*Flex 布局*/
 /********** 自定义间距 ********************/

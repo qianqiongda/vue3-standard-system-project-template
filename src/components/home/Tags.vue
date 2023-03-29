@@ -12,7 +12,9 @@
             :class="{ active: isActive(item.fullPath), 'tags-li-right': isNoClose(item.fullPath) }"
             :key="index"
           >
-            <router-link :to="item.fullPath" class="tags-li-title" :title="item.title">{{ item.title }}</router-link>
+            <router-link :to="item.fullPath" class="tags-li-title" :title="item.title">{{
+              item.title
+            }}</router-link>
             <span class="abs tags-li-icon" @click="closeTags(index)" v-if="item.path !== '/home'"
               ><i><Close /></i
             ></span>

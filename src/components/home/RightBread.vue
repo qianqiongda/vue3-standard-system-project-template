@@ -13,26 +13,30 @@
 </template>
 
 <script setup lang="ts">
-import { reactive, onMounted, ref, computed, nextTick } from 'vue'
-import { useRoute, onBeforeRouteUpdate } from 'vue-router'
+import { reactive, onMounted, watch } from 'vue'
+import { useRoute, useRouter } from 'vue-router'
 const route = useRoute()
+const router = useRouter()
 const state = reactive({
   currentPathName: '',
   currentPathNameParent: '',
   currentPathNameParentParent: ''
 })
-
+// 监听路由变化
+watch(
+  () => router.currentRoute.value,
+  (to: any) => {
+    state.currentPathName = to.meta.title as string
+    state.currentPathNameParentParent = route.matched[0].meta.title as string
+  },
+  { immediate: true }
+)
+// 加载后运行
 onMounted(() => {
   state.currentPathName = route.meta.title as string
   state.currentPathNameParentParent = route.matched[0].meta.title as string
 })
-
-onBeforeRouteUpdate((to: any) => {
-  state.currentPathName = to.meta.title as string
-  state.currentPathNameParentParent = route.matched[0].meta.title as string
-})
 </script>
-
 <style lang="scss" scoped>
 .bread-crumb {
   display: inline-block;
