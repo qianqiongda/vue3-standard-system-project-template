@@ -3,7 +3,7 @@ export const sysSsoApi: string = '/sso-service' // SSO系统API请求前缀
 export const sysApi: string = '/machine-learning-admin' // 此系统API请求前缀
 // 全局参数配置
 export const globalConfig: any = {
-  setting:  {
+  setting: {
     defaultLang: 'zh' // 默认国际化语言-中文
   }
 }

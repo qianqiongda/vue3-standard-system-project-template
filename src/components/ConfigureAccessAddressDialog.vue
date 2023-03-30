@@ -21,7 +21,6 @@
       <div class="tc">
         <el-button
           type="primary"
-          size="default"
           @click="submitForm(formDataRef)"
           :disabled="state.ruleForm.userAccessUrl === ''"
         >

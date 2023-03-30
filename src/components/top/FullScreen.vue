@@ -1,7 +1,7 @@
 <template>
   <div class="box">
     <!-- 放大满屏 -->
-    <el-icon @click="toggleFullScreen">
+    <el-icon @click="toggleFullScreen" color="#333">
       <Crop v-if="state.full" />
       <FullScreen v-else />
     </el-icon>
@@ -30,7 +30,7 @@ const toggleFullScreen = () => {
 <style lang="scss" scoped>
 .box {
   display: inline-block;
-  margin-right: 15px;
+  margin-right: 20px;
   cursor: pointer;
 }
 </style>

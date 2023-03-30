@@ -22,11 +22,12 @@
         </ul>
       </div>
     </div>
-    <div class="tags-close-box">
-      <el-dropdown @command="handleTags">
-        <el-button size="default" :icon="Menu"></el-button>
+    <div class="tags-close-box flex_row flex_center">
+      <el-dropdown @command="handleTags" placement="bottom-end">
+        <el-icon size="18" color="#9a9a9a"><Menu /></el-icon>
+        <!-- <el-button :icon="Menu"></el-button> -->
         <template #dropdown>
-          <el-dropdown-menu size="default">
+          <el-dropdown-menu>
             <el-dropdown-item command="refresh" :icon="Refresh">刷新当前</el-dropdown-item>
             <el-dropdown-item command="close" :icon="SwitchButton">关闭当前</el-dropdown-item>
             <el-dropdown-item command="other" :icon="Delete">关闭其他</el-dropdown-item>
@@ -232,7 +233,7 @@ onMounted(() => {
     height: 34px;
     overflow: hidden;
     background: #fff;
-    margin-right: 50px;
+    margin-right: 40px;
     box-shadow: 0 5px 10px #ddd;
     .scroll-wrapper {
       flex-grow: 1;
@@ -303,9 +304,8 @@ onMounted(() => {
     right: 0;
     top: 0;
     box-sizing: border-box;
-    padding-top: 1px;
     text-align: center;
-    width: 50px;
+    width: 40px;
     height: 34px;
     background: #fff;
     box-shadow: -3px 0 15px 3px rgba(0, 0, 0, 0.1);

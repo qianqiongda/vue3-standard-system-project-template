@@ -1,8 +1,8 @@
 <template>
   <div class="box">
-    <div class="user_box rel">
+    <div class="flex_column flex_column_center">
       <!-- 个人信息 -->
-      <el-dropdown placement="bottom-start" size="default" split-button>
+      <el-dropdown placement="bottom-end" split-button>
         {{ state.name }}
         <template #dropdown>
           <el-dropdown-menu>
@@ -202,9 +202,12 @@ onMounted(() => {
 <style lang="scss" scoped>
 .box {
   display: inline-block;
+  padding-right: 15px;
 }
-.user_box {
-  height: 32px;
-  padding: 14px 20px 14px 0;
+:deep .el-dropdown:hover {
+  outline: none;
+}
+:deep .el-dropdown-link:hover {
+  outline: none;
 }
 </style>

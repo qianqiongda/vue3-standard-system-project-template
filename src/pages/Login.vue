@@ -7,7 +7,6 @@
         ref="ruleFormRef"
         :model="ruleForm"
         :rules="rules"
-        size="default"
         class="h-loginForm card-box loginform"
       >
         <h3 class="title">

@@ -1,6 +1,6 @@
 // import { ref, computed } from 'vue'
 import { defineStore } from 'pinia'
-import utils from '@/assets/js/utils'
+// import utils from '@/assets/js/utils'
 const home = [{ path: '/home', fullPath: '/home', title: '首页', name: 'home' }]
 export const tagsStore = defineStore('tagsId', {
   state: () => ({
@@ -67,7 +67,7 @@ export const tagsStore = defineStore('tagsId', {
         meta: object
       }
       // const { to } = data
-      const { name, meta } = data.to
+      const { name, meta } = data.to as toInter
       // private to = <any>
       if (meta.keepAlive) {
         // 判断name是否存在，不存在则新增缓存

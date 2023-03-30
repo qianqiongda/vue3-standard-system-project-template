@@ -11,6 +11,10 @@
       <user-name></user-name>
       <!-- 满屏操作 -->
       <full-screen></full-screen>
+      <!-- 主题设置 -->
+      <setup-drawer></setup-drawer>
+      <!-- 消息提示 -->
+      <message-prompt></message-prompt>
       <!-- 语言切换 -->
       <lang-select></lang-select>
     </div>
@@ -18,11 +22,13 @@
 </template>
 
 <script setup lang="ts">
-import RightBread from '@/components/home/RightBread.vue'
-import ShrinkButton from '@/components/home/ShrinkButton.vue'
-import UserName from '@/components/home/UserName.vue'
-import FullScreen from '@/components/home/FullScreen.vue'
-import LangSelect from '@/components/home/LangSelect.vue'
+import RightBread from '@/components/top/RightBread.vue'
+import ShrinkButton from '@/components/top/ShrinkButton.vue'
+import UserName from '@/components/top/UserName.vue'
+import FullScreen from '@/components/top/FullScreen.vue'
+import SetupDrawer from '@/components/top/SetupDrawer.vue'
+import MessagePrompt from '@/components/top/MessagePrompt.vue'
+import LangSelect from '@/components/top/LangSelect.vue'
 </script>
 
 <style lang="scss" scoped>
