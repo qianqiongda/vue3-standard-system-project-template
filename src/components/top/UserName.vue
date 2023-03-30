@@ -2,7 +2,7 @@
   <div class="box">
     <div class="flex_column flex_column_center">
       <!-- 个人信息 -->
-      <el-dropdown placement="bottom-end" split-button>
+      <el-dropdown placement="bottom-end" split-button size="default">
         {{ state.name }}
         <template #dropdown>
           <el-dropdown-menu>

@@ -5,5 +5,9 @@ export const sysApi: string = '/machine-learning-admin' // 此系统API请求前
 export const globalConfig: any = {
   setting: {
     defaultLang: 'zh' // 默认国际化语言-中文
+  },
+  theme: {
+    layout: '', // 布局
+    themeName: '' // 主题
   }
 }

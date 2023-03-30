@@ -1,6 +1,6 @@
 <template>
   <div class="box">
-    <el-dropdown @command="handleSetLanguage" placement="bottom-end">
+    <el-dropdown @command="handleSetLanguage" placement="bottom-end" size="default">
       <span class="el-dropdown-link" :style="{ color: props.textColor }">
         {{ state.languageName }}<el-icon class="el-icon--right"><arrow-down /></el-icon>
       </span>
