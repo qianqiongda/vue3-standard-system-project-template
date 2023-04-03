@@ -212,7 +212,7 @@ onMounted(() => {
 }
 
 .logo_box {
-  padding: 10px 0;
+  // padding: 10px 0;
   a {
     display: block;
     font-size: 24px;
