@@ -204,10 +204,10 @@ onMounted(() => {
   display: inline-block;
   // padding-right: 15px;
 }
-:deep .el-dropdown:hover {
+:deep(.el-dropdown:hover) {
   outline: none;
 }
-:deep .el-dropdown-link:hover {
+:deep(.el-dropdown-link:hover) {
   outline: none;
 }
 </style>
