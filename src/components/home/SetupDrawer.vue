@@ -69,9 +69,9 @@ const setLayout = (val:string) => {
 }
 
 // 主题切换
-const setTheme = (val:string) => {
-  themeStoreId.updateThemeName(val)
-}
+// const setTheme = (val:string) => {
+//   themeStoreId.updateThemeName(val)
+// }
 
 // 展开收起
 const toggleDrawer = () => {

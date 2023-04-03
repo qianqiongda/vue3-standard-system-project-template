@@ -65,17 +65,12 @@
 
 <script setup lang="ts">
 import { menuStore } from '@/stores/menuStore'
-import { reactive, onMounted, ref, computed, watch, nextTick } from 'vue'
+import { reactive, onMounted, computed, watch } from 'vue'
 import { useRouter } from 'vue-router'
 import utils from '@/assets/js/utils'
 const router = useRouter()
 // 参数管理
-const props = defineProps({
-  mode: {
-    type: String,
-    default: 'vertical'
-  }
-})
+const props = defineProps(['mode'])
 
 // 菜单状态管理
 const MenuStoreId = menuStore()
@@ -196,10 +191,10 @@ onMounted(() => {
   display: flex;
   flex-direction: row;
 }
-:deep .el-menu--horizontal {
+:deep(.el-menu--horizontal) {
   border-bottom: 0;
 }
-:deep .el-menu--horizontal > .el-sub-menu .el-sub-menu__title {
+:deep(.el-menu--horizontal > .el-sub-menu .el-sub-menu__title) {
   border-bottom: 0;
 }
 
@@ -217,7 +212,7 @@ onMounted(() => {
 }
 
 .logo_box {
-  // margin: 10px 0;
+  padding: 10px 0;
   a {
     display: block;
     font-size: 24px;

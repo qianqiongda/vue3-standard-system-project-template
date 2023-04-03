@@ -55,7 +55,7 @@
 </template>
 
 <script setup lang="ts" name="Login">
-import { reactive, onMounted, ref, computed } from 'vue'
+import { reactive, onMounted, ref } from 'vue'
 import { ElMessage, type FormInstance, type FormRules } from 'element-plus'
 import { useRouter } from 'vue-router'
 import User from '../api/User'

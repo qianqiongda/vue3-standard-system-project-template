@@ -18,7 +18,7 @@ const router = createRouter({
       path: '/login',
       name: 'login',
       meta: { title: '登录', keepAlive: false },
-      component: () => import('@/pages/login.vue')
+      component: () => import('@/pages/LoginPage.vue')
     },
     {
       path: '/',
@@ -28,7 +28,7 @@ const router = createRouter({
         {
           path: '/home',
           name: 'home',
-          component: () => import('@/pages/home.vue'),
+          component: () => import('@/pages/HomePage.vue'),
           meta: { title: '', keepAlive: false }
         }
       ]
