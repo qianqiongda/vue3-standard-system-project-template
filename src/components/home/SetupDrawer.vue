@@ -1,0 +1,90 @@
+<!-- 设置组件 -->
+<template>
+  <div class="box">
+    <el-icon @click="toggleDrawer"><Setting /></el-icon>
+    <el-drawer v-model="state.drawer" direction="rtl" :title="state.title" size="280px">
+      <el-scrollbar class="theme-scrollbar">
+        <div class="el-drawer-body">
+          <el-form ref="form" label-position="left" label-width="40px">
+            <el-divider content-position="center"> 常用设置 </el-divider>
+            <el-form-item>
+              <template #label>
+                <label class="el-form-item__label">布局</label>
+              </template>
+              <el-select v-model="themeStoreId.layout" @change="setLayout">
+                <el-option
+                  v-for="item in layoutArr"
+                  :key="item.value"
+                  :value="item.value"
+                  :label="item.name"
+                />
+              </el-select>
+            </el-form-item>
+            <el-form-item label="主题">
+              <el-select v-model="themeStoreId.themeName" @change="setTheme">
+                <el-option
+                  v-for="item in themeArr"
+                  :key="item.value"
+                  :value="item.value"
+                  :label="item.name"
+                />
+              </el-select>
+            </el-form-item>
+          </el-form>
+        </div>
+      </el-scrollbar>
+    </el-drawer>
+  </div>
+</template>
+
+<script setup lang="ts">
+import { reactive, ref } from 'vue'
+import { Setting } from '@element-plus/icons-vue'
+import { themeStore } from '@/stores/theme'
+// import { ElMessage } from 'element-plus'
+// 主题状态管理
+const themeStoreId = themeStore()
+// 状态管理
+const state = reactive({
+  title: '主题配置'
+})
+// 布局数据
+const layoutArr = ref([
+  { name: '纵向', value: 'vertical' },
+  { name: '横向', value: 'horizontal' },
+  { name: '分栏', value: 'column' }
+])
+// 主题数据
+const themeArr = ref([
+  { name: '默认', value: 'default' },
+  { name: '海洋之心', value: 'ocean' },
+  { name: '绿荫草场', value: 'green' },
+  { name: '碰触纯白', value: 'white' }
+])
+
+// 布局切换
+const setLayout = (val:string) => {
+  themeStoreId.updateLayout(val)
+}
+
+// 主题切换
+const setTheme = (val:string) => {
+  themeStoreId.updateThemeName(val)
+}
+
+// 展开收起
+const toggleDrawer = () => {
+  state.drawer = true
+}
+</script>
+<style lang="scss" scoped>
+.box {
+  display: inline-block;
+  margin-right: 20px;
+  cursor: pointer;
+  .el-drawer-body {
+    padding: 0;
+    margin: 0;
+  }
+}
+</style>

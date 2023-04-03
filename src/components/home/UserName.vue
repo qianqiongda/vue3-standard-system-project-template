@@ -1,7 +1,7 @@
+<!-- 顶部个人信息 -->
 <template>
   <div class="box">
     <div class="flex_column flex_column_center">
-      <!-- 个人信息 -->
       <el-dropdown placement="bottom-end" split-button size="default">
         {{ state.name }}
         <template #dropdown>
@@ -202,7 +202,7 @@ onMounted(() => {
 <style lang="scss" scoped>
 .box {
   display: inline-block;
-  padding-right: 15px;
+  // padding-right: 15px;
 }
 :deep .el-dropdown:hover {
   outline: none;

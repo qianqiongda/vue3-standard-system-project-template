@@ -7,7 +7,7 @@
 // }
 // export default _en
 export default {
-  vabI18n: {
+  langI18n: {
     欢迎登录机器人学习平台: 'Welcome to the robot learning platform'
   }
 }

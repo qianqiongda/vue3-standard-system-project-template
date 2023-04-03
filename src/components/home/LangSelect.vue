@@ -1,3 +1,4 @@
+<!-- 语言选择 -->
 <template>
   <div class="box">
     <el-dropdown @command="handleSetLanguage" placement="bottom-end" size="default">
@@ -38,7 +39,7 @@ const {
 const props = defineProps({
   textColor: {
     type: String,
-    default: '#666666'
+    default: '#fff'
   }
 })
 // 状态管理

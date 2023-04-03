@@ -12,13 +12,14 @@
 <script setup lang="ts">
 // import { useI18n } from 'vue-i18n'
 // const { t } = useI18n()
-import { translateLang } from '@/assets/js/i18n';
-
+import { translateLang } from '@/assets/js/i18n'
 </script>
 
 <style lang="scss" scoped>
 .box {
-  min-height: 777px;
+  min-height: calc(100vh - 190px);
+  background-color: #fff;
+  padding: 10px;
   .title {
     font-size: 16px;
   }

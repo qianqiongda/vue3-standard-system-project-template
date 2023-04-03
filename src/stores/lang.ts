@@ -15,7 +15,7 @@ export const langStore = defineStore('langId', {
   // Getter 完全等同于 Store 状态的 计算值
   getters: {
     // element-plus 语言库配置值
-    elementLang (state) {
+    elementLang(state) {
       if (state.lang === 'zh') {
         return zhCn
       } else if (state.lang === 'en') {

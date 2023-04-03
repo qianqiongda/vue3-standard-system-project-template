@@ -1,9 +1,10 @@
+<!-- 消息提示 -->
 <template>
   <div class="box">
     <el-popover :width="300" placement="bottom" trigger="hover">
       <template #reference>
         <el-badge :value="state.messageNum" :max="99" class="item">
-          <el-icon color="#333"><Bell /></el-icon>
+          <el-icon><Bell /></el-icon>
         </el-badge>
       </template>
       <template #default>
@@ -125,28 +126,28 @@ onMounted(() => {
   cursor: pointer;
 }
 .notice-list {
-    height: 29vh;
-    ul {
-      padding: 0 15px 0 0;
-      margin: 0;
-      li {
-        display: flex;
-        align-items: center;
-        padding: 10px 0 10px 0;
-        :deep {
-          .el-avatar {
-            flex-shrink: 0;
-            width: 50px;
-            height: 50px;
-            border-radius: 50%;
-          }
+  height: 29vh;
+  ul {
+    padding: 0 15px 0 0;
+    margin: 0;
+    li {
+      display: flex;
+      align-items: center;
+      padding: 10px 0 10px 0;
+      :deep {
+        .el-avatar {
+          flex-shrink: 0;
+          width: 50px;
+          height: 50px;
+          border-radius: 50%;
         }
-        span {
-          margin-left: 10px;
-        }
+      }
+      span {
+        margin-left: 10px;
       }
     }
   }
+}
 .notice-clear {
   display: flex;
   align-items: center;

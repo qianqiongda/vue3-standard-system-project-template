@@ -6,7 +6,7 @@ declare module 'vue-router' {
     keepAlive: boolean
   }
 }
-const layout = () => import('@/pages/Layout.vue')
+const layoutBox = () => import('@/pages/layoutBox/index.vue')
 const router = createRouter({
   history: createWebHashHistory(import.meta.env.BASE_URL),
   routes: [
@@ -22,7 +22,7 @@ const router = createRouter({
     },
     {
       path: '/',
-      component: layout,
+      component: layoutBox,
       meta: { title: '首页', keepAlive: false },
       children: [
         {
@@ -35,7 +35,7 @@ const router = createRouter({
     },
     {
       path: '/',
-      component: layout,
+      component: layoutBox,
       meta: { title: '数据集中心', keepAlive: false },
       children: [
         {
@@ -66,7 +66,7 @@ const router = createRouter({
     },
     {
       path: '/',
-      component: layout,
+      component: layoutBox,
       meta: { title: '特征筛选中心', keepAlive: false },
       children: [
         {
@@ -92,7 +92,7 @@ const router = createRouter({
     },
     {
       path: '/',
-      component: layout,
+      component: layoutBox,
       meta: { title: '建模中心', keepAlive: false },
       children: [
         {

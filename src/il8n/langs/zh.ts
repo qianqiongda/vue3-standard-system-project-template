@@ -7,7 +7,7 @@
 // }
 // export default _zh
 export default {
-  vabI18n: {
+  langI18n: {
     欢迎登录机器人学习平台: '欢迎登录机器人学习平台'
   }
 }

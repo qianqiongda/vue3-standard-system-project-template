@@ -1,3 +1,4 @@
+<!-- 面包屑组件 -->
 <template>
   <el-breadcrumb class="bread-crumb" separator="/">
     <el-breadcrumb-item>首页</el-breadcrumb-item>

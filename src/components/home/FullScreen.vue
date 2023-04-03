@@ -1,7 +1,7 @@
+<!-- 放大满屏 -->
 <template>
   <div class="box">
-    <!-- 放大满屏 -->
-    <el-icon @click="toggleFullScreen" color="#333">
+    <el-icon @click="toggleFullScreen">
       <Crop v-if="state.full" />
       <FullScreen v-else />
     </el-icon>
@@ -15,7 +15,8 @@ import { ElMessage } from 'element-plus'
 import screenfull from 'screenfull'
 // 状态管理
 const state = reactive({
-  full: false
+  full: false,
+  color: '`${$color-white}`'
 })
 // 展开收起导航
 const toggleFullScreen = () => {

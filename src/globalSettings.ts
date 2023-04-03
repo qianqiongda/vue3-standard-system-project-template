@@ -7,7 +7,7 @@ export const globalConfig: any = {
     defaultLang: 'zh' // 默认国际化语言-中文
   },
   theme: {
-    layout: '', // 布局
-    themeName: '' // 主题
+    layout: localStorage.layout || 'vertical', // 布局
+    themeName: localStorage.themeName || 'default' // 主题
   }
 }

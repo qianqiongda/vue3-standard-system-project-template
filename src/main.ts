@@ -18,6 +18,6 @@ app.use(setupI18n) // 使用国际化i18n
 app.use(createPinia())
 app.use(router)
 
-app.use(ElementPlus, { size: 'default', zIndex: 3000})
+app.use(ElementPlus, { size: 'default', zIndex: 3000 })
 
 app.mount('#app')

@@ -1,3 +1,4 @@
+<!-- 菜单标签组件 -->
 <template>
   <div class="box rel" v-if="state.showTags">
     <!--    <div>{{TagsStoreId.keepAliveInclude}}</div>-->
@@ -234,7 +235,7 @@ onMounted(() => {
     overflow: hidden;
     background: #fff;
     margin-right: 40px;
-    box-shadow: 0 5px 10px #ddd;
+    // box-shadow: 0 5px 10px #ddd;
     .scroll-wrapper {
       flex-grow: 1;
       height: 34px;
@@ -245,7 +246,7 @@ onMounted(() => {
       }
       .tags-li {
         display: inline-block;
-        margin: 5px 0 2px 8px;
+        margin: 5px 8px 2px 0;
         border-radius: 3px;
         font-size: 12px;
         overflow: hidden;

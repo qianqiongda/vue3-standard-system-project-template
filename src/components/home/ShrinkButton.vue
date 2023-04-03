@@ -1,5 +1,5 @@
+<!-- 菜单展开收起按钮 -->
 <template>
-  <!-- 菜单展开收起按钮 -->
   <el-button
     class="btn-menu-visible"
     :icon="MenuStoreId.isHideFullNavMenu ? Expand : Fold"

@@ -1,0 +1,114 @@
+<!-- 横向布局 -->
+<template>
+  <div>
+    <el-container>
+      <el-header class="header-box">
+        <section class="panel-top">
+          <el-row>
+            <el-col :span="18">
+              <NavMenu mode="horizontal"></NavMenu>
+            </el-col>
+            <el-col :span="6">
+              <div class="top-right flex_row_right flex_column_center">
+                <!-- 用户名称 -->
+                <user-name></user-name>
+                <!-- 满屏操作 -->
+                <full-screen></full-screen>
+                <!-- 主题设置 -->
+                <setup-drawer></setup-drawer>
+                <!-- 消息提示 -->
+                <message-prompt></message-prompt>
+                <!-- 语言切换 -->
+                <lang-select textColor="#fff"></lang-select>
+              </div>
+            </el-col>
+          </el-row>
+        </section>
+      </el-header>
+      <el-main class="main-box">
+        <section class="panel-tags">
+          <TagSelect></TagSelect>
+        </section>
+        <section class="panel-content">
+          <el-col :span="24">
+            <router-view v-slot="{ Component }" v-if="state.isRouterViewAlive">
+              <!-- <transition name="fade-transform" mode="out-in"> -->
+              <keep-alive :include="TagsStoreId.keepAliveInclude">
+                <component :is="Component" />
+              </keep-alive>
+              <!-- </transition> -->
+            </router-view>
+          </el-col>
+        </section>
+      </el-main>
+    </el-container>
+  </div>
+</template>
+
+<script setup lang="ts">
+import { reactive, provide, computed, nextTick } from 'vue'
+import UserName from '@/components/home/UserName.vue'
+import FullScreen from '@/components/home/FullScreen.vue'
+import SetupDrawer from '@/components/home/SetupDrawer.vue'
+import MessagePrompt from '@/components/home/MessagePrompt.vue'
+import LangSelect from '@/components/home/LangSelect.vue'
+import NavMenu from '@/components/home/NavMenu.vue'
+import TagSelect from '@/components/home/TagSelect.vue'
+import { menuStore } from '@/stores/menuStore'
+import { tagsStore } from '@/stores/tags'
+
+// 菜单状态管理
+const MenuStoreId = menuStore()
+//标签状态管理
+const TagsStoreId = tagsStore()
+// 状态管理
+const state = reactive({
+  isRouterViewAlive: true,
+  isCollapse: computed(() => {
+    return MenuStoreId.isHideFullNavMenu
+  })
+})
+
+// 刷新二级路由页面
+const reloadRouter = async (): Promise<void> => {
+  state.isRouterViewAlive = false
+  await nextTick()
+  state.isRouterViewAlive = true
+}
+provide('reloadRouter', reloadRouter)
+</script>
+
+<style lang="scss" scoped>
+.header-box {
+  padding: 0;
+  background-color: $background-color-grey;
+  text-align: center;
+  height: 60px;
+  .panel-top {
+    padding: 2px 0;
+    height: 56px;
+    color: #c0ccda;
+    width: 90%;
+    margin: 0 auto;
+  }
+  .top-right {
+    height: 60px;
+    color: #fff;
+  }
+}
+
+.main-box {
+  padding: 0;
+  .panel-tags {
+    background: #fff;
+    box-shadow: 0 3px 10px #ddd;
+    padding: 0 5%;
+  }
+}
+.panel-content {
+  width: 90%;
+  padding: 20px;
+  margin: auto;
+  min-height: 100%;
+}
+</style>
