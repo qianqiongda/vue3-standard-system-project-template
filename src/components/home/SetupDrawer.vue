@@ -20,7 +20,7 @@
                 />
               </el-select>
             </el-form-item>
-            <el-form-item label="主题">
+            <!-- <el-form-item label="主题">
               <el-select v-model="themeStoreId.themeName" @change="setTheme">
                 <el-option
                   v-for="item in themeArr"
@@ -29,7 +29,7 @@
                   :label="item.name"
                 />
               </el-select>
-            </el-form-item>
+            </el-form-item> -->
           </el-form>
         </div>
       </el-scrollbar>
@@ -46,21 +46,22 @@ import { themeStore } from '@/stores/theme'
 const themeStoreId = themeStore()
 // 状态管理
 const state = reactive({
+  drawer: false,
   title: '主题配置'
 })
 // 布局数据
 const layoutArr = ref([
   { name: '纵向', value: 'vertical' },
   { name: '横向', value: 'horizontal' },
-  { name: '分栏', value: 'column' }
+  // { name: '分栏', value: 'column' }
 ])
 // 主题数据
-const themeArr = ref([
-  { name: '默认', value: 'default' },
-  { name: '海洋之心', value: 'ocean' },
-  { name: '绿荫草场', value: 'green' },
-  { name: '碰触纯白', value: 'white' }
-])
+// const themeArr = ref([
+//   { name: '默认', value: 'default' },
+//   { name: '海洋之心', value: 'ocean' },
+//   { name: '绿荫草场', value: 'green' },
+//   { name: '碰触纯白', value: 'white' }
+// ])
 
 // 布局切换
 const setLayout = (val:string) => {

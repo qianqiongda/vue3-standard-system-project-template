@@ -4,7 +4,11 @@ export const sysApi: string = '/machine-learning-admin' // 此系统API请求前
 // 全局参数配置
 export const globalConfig: any = {
   setting: {
-    defaultLang: 'zh' // 默认国际化语言-中文
+    defaultLang: 'zh', // 默认国际化语言-中文
+    showLang: true, // 显示国际化
+    showFullScreen: true, // 显示满屏
+    showMessages: false, // 显示消息
+    showSetUp: true // 显示设置
   },
   theme: {
     layout: localStorage.layout || 'vertical', // 布局

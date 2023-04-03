@@ -13,13 +13,13 @@
                 <!-- 用户名称 -->
                 <user-name></user-name>
                 <!-- 满屏操作 -->
-                <full-screen></full-screen>
+                <full-screen v-if="showFullScreen"></full-screen>
                 <!-- 主题设置 -->
-                <setup-drawer></setup-drawer>
+                <setup-drawer v-if="showSetUp"></setup-drawer>
                 <!-- 消息提示 -->
-                <message-prompt></message-prompt>
+                <message-prompt v-if="showMessages"></message-prompt>
                 <!-- 语言切换 -->
-                <lang-select textColor="#fff"></lang-select>
+                <lang-select textColor="#fff" v-if="showLang"></lang-select>
               </div>
             </el-col>
           </el-row>
@@ -56,11 +56,14 @@ import NavMenu from '@/components/home/NavMenu.vue'
 import TagSelect from '@/components/home/TagSelect.vue'
 import { menuStore } from '@/stores/menuStore'
 import { tagsStore } from '@/stores/tags'
+import { globalConfig } from '@/globalSettings'
 
 // 菜单状态管理
 const MenuStoreId = menuStore()
 //标签状态管理
 const TagsStoreId = tagsStore()
+// 全局配置管理
+const { setting: {showLang, showMessages, showSetUp, showFullScreen}} = globalConfig
 // 状态管理
 const state = reactive({
   isRouterViewAlive: true,
@@ -101,7 +104,7 @@ provide('reloadRouter', reloadRouter)
   padding: 0;
   .panel-tags {
     background: #fff;
-    box-shadow: 0 3px 10px #ddd;
+    box-shadow: 0 3px 5px #ddd;
     padding: 0 5%;
   }
 }

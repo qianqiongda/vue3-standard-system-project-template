@@ -19,13 +19,13 @@
             <!-- 用户名称 -->
             <user-name></user-name>
             <!-- 满屏操作 -->
-            <full-screen></full-screen>
+            <full-screen v-if="showFullScreen"></full-screen>
             <!-- 主题设置 -->
-            <setup-drawer></setup-drawer>
+            <setup-drawer v-if="showSetUp"></setup-drawer>
             <!-- 消息提示 -->
-            <message-prompt></message-prompt>
+            <message-prompt v-if="showMessages"></message-prompt>
             <!-- 语言切换 -->
-            <lang-select textColor="#303133"></lang-select>
+            <lang-select textColor="#303133" v-if="showLang"></lang-select>
           </div>
         </div>
         <div class="panel-tags">
@@ -61,10 +61,13 @@ import MessagePrompt from '@/components/home/MessagePrompt.vue'
 import LangSelect from '@/components/home/LangSelect.vue'
 import { menuStore } from '@/stores/menuStore'
 import { tagsStore } from '@/stores/tags'
+import { globalConfig } from '@/globalSettings'
 // 菜单状态管理
 const MenuStoreId = menuStore()
 //标签状态管理
 const TagsStoreId = tagsStore()
+// 全局配置管理
+const { setting: {showLang, showMessages, showSetUp, showFullScreen}} = globalConfig
 // 状态管理
 const state = reactive({
   isRouterViewAlive: true
@@ -107,16 +110,17 @@ provide('reloadRouter', reloadRouter)
       // border-bottom: 1px solid #f9f9f9;
       z-index: 1;
       height: 60px;
-      .top-left {
-        margin-left: 15px;
-      }
+      padding: 0 15px;
+      // .top-left {
+      //   margin-left: 15px;
+      // }
       .top-right {
         flex-grow: 1;
       }
   }
   .panel-tags {
     background: #fff;
-    box-shadow: 0 3px 10px #ddd;
+    box-shadow: 0 3px 5px #ddd;
     padding: 0 15px;
   }
 }

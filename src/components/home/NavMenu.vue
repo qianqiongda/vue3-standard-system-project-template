@@ -64,9 +64,6 @@
 </template>
 
 <script setup lang="ts">
-// import User from '@/api/User'
-// import SystemSetApi from '@/api/SystemSet'
-// import * as menuListJson from '../../../static/data/menuList.json'
 import { menuStore } from '@/stores/menuStore'
 import { reactive, onMounted, ref, computed, watch, nextTick } from 'vue'
 import { useRouter } from 'vue-router'
@@ -89,7 +86,7 @@ interface Menu {
   rightType: number
   rightUrl: string
   rightName: string
-  treeData?: Menu[]
+  treeData: Menu[]
 }
 
 interface iconRightNameMap {
@@ -195,18 +192,6 @@ onMounted(() => {
 </script>
 
 <style lang="scss" scoped>
-// .nav-left-scroll {
-  // .logo_box {
-  //   display: inline-block;
-  // }
-  // .logo_box_block {
-  //   display: block;
-  // }
-// }
-// :deep .el-scrollbar__view {
-//   display: flex;
-//   flex-direction: row;
-// }
 .nav-menu-box-horizontal {
   display: flex;
   flex-direction: row;
@@ -221,65 +206,6 @@ onMounted(() => {
 .flex-grow {
   flex-grow: 1;
 }
-// .nav-menu {
-//   & .is-active > .el-submenu__title {
-//     color: #f4f4f5 !important;
-//   }
-
-//   &.el-menu--collapse > .el-submenu.is-active .iconFontMenu {
-//     color: #409eff !important;
-//   }
-
-//   & .el-submenu .el-menu-item-group,
-//   & .el-submenu .el-menu-item {
-//     background-color: #043352 !important;
-//   }
-
-//   & .el-submenu .el-menu-item {
-//     &:hover {
-//       background-color: #001a2c !important;
-//     }
-//   }
-
-//   & .el-menu-item-group__title {
-//     font-size: 14px;
-//   }
-
-//   & .el-menu-item-group .el-menu-item {
-//     padding-left: 50px !important;
-//   }
-
-//   &:not(.el-menu--collapse) {
-//     width: 200px;
-//   }
-// }
-// 菜单icon是用iconfont生成的
-// .nav-left {
-//   width: 200px;
-//   height: 100%;
-//   transition: width 300ms;
-//   &.hide-nav-left {
-//     width: 64px;
-//   }
-//   :deep(.el-menu) {
-//     border-right: none;
-//   }
-//   :deep(.el-scrollbar) {
-//     height: 100%;
-//   }
-//   :deep(.el-scrollbar__wrap) {
-//     height: 100%;
-//     overflow-x: hidden;
-//   }
-//   :deep(.el-icon-question) {
-//     font-style: normal;
-//     vertical-align: middle;
-//     margin-right: 0;
-//     width: 16px;
-//     text-align: center;
-//     font-size: 16px;
-//   }
-// }
 .nav-left.hide-nav-left {
   :deep(.el-icon-question:before) {
     margin-right: 6px !important;
