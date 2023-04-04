@@ -19,15 +19,13 @@
   </div>
 </template>
 <script setup lang="ts">
-import { reactive, onMounted, ref, watch, inject } from 'vue'
+import { reactive, onMounted, ref } from 'vue'
 import { ArrowDown } from '@element-plus/icons-vue'
 import { useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import { globalConfig } from '@/globalSettings'
 import { langStore } from '@/stores/lang'
 const router = useRouter()
-// const route = useRoute()
-// const reload: any = inject('reload')
 
 // 国际化状态管理
 const langStoreId = langStore()

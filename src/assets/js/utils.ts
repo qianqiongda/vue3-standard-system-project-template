@@ -4,49 +4,6 @@
 // import store from '@/store'
 export default {
   /*
-   * 说明：数组乱序
-   * a：数组对象
-   * */
-  shuffle(a: []) {
-    for (let i = a.length; i; i--) {
-      const j = Math.floor(Math.random() * i)
-      ;[a[i - 1], a[j]] = [a[j], a[i - 1]]
-    }
-    return a
-  },
-  // formatDate(time: any, fmt: string) {
-  //   var date = new Date(Number(time))
-  //   const padLeftZero = (str: string | any[]) => {
-  //     return ('00' + str).substr(str.length)
-  //   }
-  //   if (/(y+)/.test(fmt)) {
-  //     fmt = fmt.replace(RegExp.$1, (date.getFullYear() + '').substr(4 - RegExp.$1.length))
-  //   }
-  //   const o = {
-  //     'M+': date.getMonth() + 1,
-  //     'd+': date.getDate(),
-  //     'h+': date.getHours(),
-  //     'm+': date.getMinutes(),
-  //     's+': date.getSeconds()
-  //   }
-  //   for (const k in o) {
-  //     if (new RegExp(`(${k})`).test(fmt)) {
-  //       const str = o[k] + ''
-  //       fmt = fmt.replace(RegExp.$1, RegExp.$1.length === 1 ? str : padLeftZero(str))
-  //     }
-  //   }
-  //   return fmt
-  //   // 使用方式
-  //   // export default {
-  //   //   filters: {
-  //   //     formatDate(time) {
-  //   //       var date = new Date(time);
-  //   //       return formatDate(date, 'yyyy-MM-dd hh:mm:ss');
-  //   //     }
-  //   //   }
-  //   // }
-  // },
-  /*
    *说明：localStorage存储对象
    * key：对象  obj：对象的值
    * */
@@ -58,7 +15,7 @@ export default {
    *key：对象
    * */
   getLocalStorage(key: string) {
-    return JSON.parse(localStorage.getItem(key))
+    return JSON.parse(localStorage.getItem(key) as string)
   },
   /*
    *说明：localStorage删除对象
@@ -168,32 +125,17 @@ export default {
       return decodeURIComponent(r[2])
     }
   },
-  /** 获取url对象
-   * **/
-  // getUrlParams() {
-  //   let searchString = ''
-  //   if (location.hash.indexOf('?') > 0) {
-  //     searchString = location.hash.slice(location.hash.indexOf('?') + 1)
-  //   } else {
-  //     searchString = window.location.search.substring(1)
-  //   }
-  //   const params = searchString.split('&')
-  //   const hash = {}
-  //   if (searchString === '') {
-  //     return {}
-  //   }
-  //   for (let i = 0; i < params.length; i++) {
-  //     const val = params[i].split('=')
-  //     /* if(navigator.userAgent.indexOf("Safari") > -1){ //谷歌出现兼容问题
-  //                hash[val[0]] = unescape(val[1]);
-  //                }else{
-  //                hash[unescape(val[0])] = decodeURIComponent(val[1]);
-  //                } */
-  //     hash[unescape(val[0])] = decodeURIComponent(val[1])
-  //   }
-
-  //   return hash
-  // },
+    /*
+   * 说明：数组乱序
+   * a：数组对象
+   * */
+    shuffle(a: []) {
+      for (let i = a.length; i; i--) {
+        const j = Math.floor(Math.random() * i)
+        ;[a[i - 1], a[j]] = [a[j], a[i - 1]]
+      }
+      return a
+    },
   // 数组去重
   removeRepeatItem(arr: string | any[]) {
     const newArr = []
@@ -214,12 +156,12 @@ export default {
     return obj
   },
   // 获取权限的某个节点的children集合
-  getChildrenPower(url: string, obj: undefined) {
-    var myObj = obj || this.getLocalStorage('UserPowerTreeData') || []
+  getChildrenPower(url: string, obj: any) {
+    const myObj = obj || this.getLocalStorage('UserPowerTreeData') || []
     let tempArr: never[] = []
-    var havefind = false
+    let havefind = false
     function getName(myObj: string | any[]) {
-      for (var i = 0; i < myObj.length; i++) {
+      for (let i = 0; i < myObj.length; i++) {
         if (myObj[i].rightUrl === url) {
           havefind = true
           tempArr = myObj[i].treeData
@@ -231,8 +173,8 @@ export default {
       }
     }
     getName(myObj)
-    var arr = []
-    for (var k in tempArr) {
+    const arr = []
+    for (const k in tempArr) {
       arr.push({
         id: tempArr[k]['id'],
         rightName: tempArr[k]['rightName'],
@@ -243,7 +185,7 @@ export default {
     }
     return arr
   },
-  // 判断按钮或者页面是否有权限
+  // 判断按钮或者页面是否有权限(不再使用，请用指令 v-has-permission="['edit', 'delete']"  写入)
   // IsHavePower(url: any, val: any) {
   //   const arr = this.getChildrenPower(url)
   //   let myFlag = false
@@ -298,7 +240,7 @@ export default {
     }
   },
   deleteEmptyObject(test: { [x: string]: { treeData: any } }, recurse: any) {
-    for (var i in test) {
+    for (const i in test) {
       if (this.isEmpty(test[i].treeData)) {
         delete test[i].treeData
       } else if (recurse && typeof test[i].treeData === 'object') {
@@ -306,46 +248,6 @@ export default {
       }
     }
   },
-  // splitData(arr: string | any[]) {
-  //   const splitDataArr = []
-  //   if (arr.length > 0) {
-  //     const num = parseInt(arr.length) / 10
-  //     for (let i = 0; i < num; i++) {
-  //       const newArr = arr.slice(i * 10, (i + 1) * 10)
-  //       const newObj = {}
-  //       newObj.newArr = newArr
-  //       splitDataArr.push(newObj)
-  //     }
-  //   }
-  //   return splitDataArr
-  // },
-  // 风控模块-审核状态字体颜色
-  // getAuditStatusColor(val: number) {
-  //   // 0-待审, 1-通过, 2-复核, 3-不通过, 4-撤销
-  //   const colorArr = ['#909399', '#333333', '#E6A23C', '#F56C6C', '#409EFF']
-  //   return colorArr[val]
-  // },
-  // splitBase64(file: Blob, method: any) {
-  //   // 某些场景用不到elementUI的upload,采用普通input框的
-  //   return new Promise((resolve, reject) => {
-  //     const fr = new FileReader()
-  //     let splitResult = ''
-  //     method ? fr.readAsDataURL(file) : fr.readAsDataURL(file.raw)
-  //     fr.onload = (e) => {
-  //       // base64URL切割，按后台格式传参
-  //       const base64Arr = e.target?.result?.split(',')
-  //       // 获取base64编码的文件格式，有个问题，部分jpg会识别成jpeg
-  //       // const imageType = (/data:image\/(.+);base64/).exec(base64Arr[0])[1]
-  //       let imageType = ''
-  //       let f = ''
-  //       // 某些场景用不到elementUI的upload,采用普通input框的(无row节点)
-  //       method ? (f = file.name) : (f = file.raw.name)
-  //       imageType = f.substr(f.lastIndexOf('.') + 1)
-  //       splitResult = imageType + ';' + base64Arr[1]
-  //       resolve(splitResult)
-  //     }
-  //   })
-  // },
   /*
    *比较时间大小
    * @desc d1 >= d2

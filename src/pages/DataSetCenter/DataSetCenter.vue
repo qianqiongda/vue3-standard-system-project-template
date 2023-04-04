@@ -2,6 +2,10 @@
 <template>
   <div>
     <p>数据集中心</p>
+    <div>
+      <button v-has-permission="['查看']">查看</button>
+      <button v-has-permission="['删除']">删除</button>
+    </div>
   </div>
 </template>
 

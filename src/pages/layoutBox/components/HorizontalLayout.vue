@@ -95,6 +95,7 @@ provide('reloadRouter', reloadRouter)
     margin: 0 auto;
   }
   .top-right {
+    min-width: 320px;
     height: 60px;
     color: #fff;
   }

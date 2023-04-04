@@ -40,11 +40,11 @@
   </div>
 </template>
 <script setup lang="ts">
-import { reactive, onMounted, provide, inject, ref, computed, nextTick, watch } from 'vue'
+import { reactive, onMounted, inject, ref, nextTick, watch } from 'vue'
 import { Menu, Refresh, SwitchButton, Delete, FolderDelete, Close } from '@element-plus/icons-vue'
 import BScroll from '@better-scroll/core'
 import { tagsStore } from '@/stores/tags'
-import { useRouter, onBeforeRouteUpdate, onBeforeRouteLeave } from 'vue-router'
+import { useRouter } from 'vue-router'
 import { ElMessage } from 'element-plus'
 const router = useRouter()
 // 状态管理
