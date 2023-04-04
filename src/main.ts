@@ -8,7 +8,8 @@ import ElementPlus from 'element-plus'
 import 'element-plus/dist/index.css'
 
 import './assets/css/base.scss'
-import './assets/css/transition.scss'
+// import './assets/css/theme/handleThemes.scss'
+// import './assets/css/transition.scss'
 import './assets/font/iconfont.css'
 
 import { setupI18n } from '@/il8n/il8n'

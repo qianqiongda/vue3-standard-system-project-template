@@ -21,8 +21,11 @@ export const themeStore = defineStore('themeStoreId', {
       this.layout = data
     },
     updateThemeName(data: string) {
-        localStorage.setItem('themeName', data)
-        this.themeName = data
+      localStorage.setItem('themeName', data)
+      this.themeName = data
+      //修改html的主题
+      window.document.documentElement.setAttribute('data-theme',`${data}`)
+      // document.getElementsByTagName('body')[0].className = `system-theme-${data}`
     }
   }
 })

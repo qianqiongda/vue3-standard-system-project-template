@@ -84,7 +84,8 @@ provide('reloadRouter', reloadRouter)
 <style lang="scss" scoped>
 .header-box {
   padding: 0;
-  background-color: $background-color-grey;
+  // background-color: $base-menu-background;
+  @include background_color("background-color");
   text-align: center;
   height: 60px;
   .panel-top {

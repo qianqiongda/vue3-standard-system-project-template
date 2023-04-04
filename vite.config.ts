@@ -14,7 +14,7 @@ export default defineConfig({
   css: {
     preprocessorOptions: {
       scss: {
-        additionalData: `@import "@/assets/css/variables.scss";`, // 整个应用程序中共享scss变量
+        additionalData: `@import "@/assets/css/theme/handleThemes.scss";`, // 整个应用程序中共享scss变量
       }
     }
   },

@@ -15,8 +15,7 @@ import { ElMessage } from 'element-plus'
 import screenfull from 'screenfull'
 // 状态管理
 const state = reactive({
-  full: false,
-  color: '`${$color-white}`'
+  full: false
 })
 // 展开收起导航
 const toggleFullScreen = () => {

@@ -20,7 +20,7 @@
                 />
               </el-select>
             </el-form-item>
-            <!-- <el-form-item label="主题">
+            <el-form-item label="主题">
               <el-select v-model="themeStoreId.themeName" @change="setTheme">
                 <el-option
                   v-for="item in themeArr"
@@ -29,7 +29,7 @@
                   :label="item.name"
                 />
               </el-select>
-            </el-form-item> -->
+            </el-form-item>
           </el-form>
         </div>
       </el-scrollbar>
@@ -38,9 +38,12 @@
 </template>
 
 <script setup lang="ts">
-import { reactive, ref } from 'vue'
+import { reactive, ref, onMounted } from 'vue'
 import { Setting } from '@element-plus/icons-vue'
 import { themeStore } from '@/stores/theme'
+import { globalConfig } from '@/globalSettings'
+// 全局配置
+const {theme: { themeName }} = globalConfig
 // import { ElMessage } from 'element-plus'
 // 主题状态管理
 const themeStoreId = themeStore()
@@ -56,12 +59,12 @@ const layoutArr = ref([
   // { name: '分栏', value: 'column' }
 ])
 // 主题数据
-// const themeArr = ref([
-//   { name: '默认', value: 'default' },
-//   { name: '海洋之心', value: 'ocean' },
-//   { name: '绿荫草场', value: 'green' },
-//   { name: '碰触纯白', value: 'white' }
-// ])
+const themeArr = ref([
+  { name: '默认', value: 'default' },
+  { name: '海洋之心', value: 'ocean' },
+  { name: '绿荫草场', value: 'green' },
+  { name: '碰触纯白', value: 'white' }
+])
 
 // 布局切换
 const setLayout = (val:string) => {
@@ -69,14 +72,19 @@ const setLayout = (val:string) => {
 }
 
 // 主题切换
-// const setTheme = (val:string) => {
-//   themeStoreId.updateThemeName(val)
-// }
+const setTheme = (val:string) => {
+  themeStoreId.updateThemeName(val)
+}
 
 // 展开收起
 const toggleDrawer = () => {
   state.drawer = true
 }
+
+// 挂载之后执行
+onMounted(() => {
+  setTheme(themeName)
+})
 </script>
 <style lang="scss" scoped>
 .box {

@@ -197,6 +197,9 @@ onMounted(() => {
 :deep(.el-menu--horizontal > .el-sub-menu .el-sub-menu__title) {
   border-bottom: 0;
 }
+.nav-menu {
+  @include background_color("background-color");
+}
 
 .flex-grow {
   flex-grow: 1;
