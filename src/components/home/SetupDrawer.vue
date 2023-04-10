@@ -60,10 +60,8 @@ const layoutArr = ref([
 ])
 // 主题数据
 const themeArr = ref([
-  { name: '默认', value: 'default' },
-  { name: '海洋之心', value: 'ocean' },
-  { name: '绿荫草场', value: 'green' },
-  { name: '碰触纯白', value: 'white' }
+  { name: '蓝黑', value: 'default' },
+  { name: '蓝白', value: 'white' }
 ])
 
 // 布局切换
@@ -73,7 +71,11 @@ const setLayout = (val:string) => {
 
 // 主题切换
 const setTheme = (val:string) => {
+  //修改html的主题
+  localStorage.setItem('themeName', val)
+  window.document.documentElement.setAttribute('data-theme',val)
   themeStoreId.updateThemeName(val)
+  // import(`@/assets/css/theme/element-plus/theme-chalk-${val}.css`);
 }
 
 // 展开收起

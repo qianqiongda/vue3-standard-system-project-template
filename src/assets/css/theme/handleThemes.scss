@@ -1,4 +1,6 @@
 @import "./themes.scss";
+@import "./element-plus/theme-chalk-default.scss";
+@import "./element-plus/theme-chalk-white.scss";
 //遍历主题map
 @mixin themeify {
   @each $theme-name, $theme-map in $themes {

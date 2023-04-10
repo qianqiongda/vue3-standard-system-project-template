@@ -1,0 +1,43 @@
+// 样式主题配置
+[data-theme=default] {
+    --el-menu-active-color: #409EFF;
+    --el-menu-text-color: #ffffff;
+    --el-menu-hover-text-color: #ffffff;
+    --el-menu-bg-color: #282c34;
+    --el-menu-hover-bg-color: #409EFF;
+    --el-bg-color-overlay: #282c34;
+    --el-menu-item-hover-fill: #409EFF;
+    --el-menu-border-color: #282c34;
+    // --el-menu-item-height: 56px;
+    // --el-menu-sub-item-height: calc(var(--el-menu-item-height) - 6px);
+    // --el-menu-horizontal-sub-item-height: 36px;
+    // --el-menu-item-font-size: var(--el-font-size-base);
+    // --el-menu-base-level-padding: 20px;
+    // --el-menu-level-padding: 20px;
+    // --el-menu-icon-width: 24px;
+}
+
+    
+// --el-color-primary: #ff0000;
+// --el-text-color-primary: #ffffff;
+// --el-color-black: #006FFF;
+// --el-text-color-primary: #303133;
+// --color-primary: #007aff;
+// --color-success: #4cd964;
+// --color-warning: #ffcc00;
+// --color-danger: #ff3b30;
+// --color-info: #5ac8fa;
+
+  // :root {
+  //   --el-menu-text-color: #fff;
+  //   --el-menu-hover-text-color: #fff;
+  //   --el-menu-bg-color: #006FFF;
+  //   --el-menu-hover-bg-color: rgb(32, 35, 42);
+  //   --el-menu-active-color: #409EFF;
+  // };
+  // @forward "element-plus/theme-chakl/src/mixins/config.scss" with (
+  //   $namepace: 'ep'
+  // );
+  // @forward "element-plus/theme-chakl/src/common/var.scss" with (
+  //   $namepace: 'ep'
+  // );

@@ -7,7 +7,7 @@ export const globalConfig: any = {
     defaultLang: 'zh', // 默认国际化语言-中文
     showLang: true, // 显示国际化
     showFullScreen: true, // 显示满屏
-    showMessages: false, // 显示消息
+    showMessages: true, // 显示消息
     showSetUp: true // 显示设置
   },
   theme: {

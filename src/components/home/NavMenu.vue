@@ -14,9 +14,6 @@
           <el-menu
             class="nav-menu"
             :default-active="state.currentPath"
-            background-color="#282c34"
-            text-color="#fff"
-            active-text-color="#409EFF"
             :collapse="state.isCollapse"
             router
             unique-opened
