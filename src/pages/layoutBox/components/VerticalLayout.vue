@@ -28,21 +28,22 @@
             <lang-select textColor="#303133" v-if="showLang"></lang-select>
           </div>
         </div>
-        <div class="panel-tags">
+        <div class="panel-tags rel">
           <TagSelect></TagSelect>
         </div>
-        
-        <section class="router-content-box">
-          <el-col :span="24">
-            <router-view v-slot="{ Component }" v-if="state.isRouterViewAlive">
-              <!-- <transition name="fade-transform" mode="out-in"> -->
-              <keep-alive :include="TagsStoreId.keepAliveInclude">
-                <component :is="Component" />
-              </keep-alive>
-              <!-- </transition> -->
-            </router-view>
-          </el-col>
-        </section>
+        <!-- <el-scrollbar> -->
+          <section class="router-content-box">
+              <el-col :span="24">
+                <router-view v-slot="{ Component }" v-if="state.isRouterViewAlive">
+                  <!-- <transition name="fade-transform" mode="out-in"> -->
+                  <keep-alive :include="TagsStoreId.keepAliveInclude">
+                    <component :is="Component" />
+                  </keep-alive>
+                  <!-- </transition> -->
+                </router-view>
+              </el-col>
+          </section>
+        <!-- </el-scrollbar> -->
       </el-main>
     </el-container>
   </div>
@@ -87,9 +88,11 @@ provide('reloadRouter', reloadRouter)
   width: 200px;
   height: 100vh;
   transition: width 300ms;
-  background-color: #282c34;
+  @include menu_background_color("menuBackgroundColor");
+  @include menu_border_color("menuBorderColor");
+  border-right: 1px solid;
   &.hide-nav-left {
-    width: 64px;
+    width: 65px;
   }
   :deep(.el-menu) {
     border-right: none;
@@ -104,6 +107,7 @@ provide('reloadRouter', reloadRouter)
 }
 .main-box {
   padding: 0;
+  height: 100vh;
   .nav-top {
       background-color: #ffffff;
       box-shadow: 0 1px 4px rgba(0, 21, 41, 0.08);
@@ -120,8 +124,9 @@ provide('reloadRouter', reloadRouter)
   }
   .panel-tags {
     background: #fff;
-    box-shadow: 0 3px 5px #ddd;
+    box-shadow: 0 2px 2px #ddd;
     padding: 0 15px;
+    z-index: 3000;
   }
 }
 .router-content-box {
@@ -129,7 +134,7 @@ provide('reloadRouter', reloadRouter)
   padding: 20px;
   margin: 15px;
   background-color: #ffffff;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.12), 0 0 6px rgba(0, 0, 0, 0.04);
-  min-height: calc(100vh - 165px);
+
+  // max-height: calc(100vh - 300px);
 }
 </style>

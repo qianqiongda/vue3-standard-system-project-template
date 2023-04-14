@@ -42,11 +42,13 @@ import { reactive, ref, onMounted } from 'vue'
 import { Setting } from '@element-plus/icons-vue'
 import { themeStore } from '@/stores/theme'
 import { globalConfig } from '@/globalSettings'
+import { menuStore } from '@/stores/menuStore'
 // 全局配置
 const {theme: { themeName }} = globalConfig
 // import { ElMessage } from 'element-plus'
 // 主题状态管理
 const themeStoreId = themeStore()
+const MenuStoreId = menuStore()
 // 状态管理
 const state = reactive({
   drawer: false,
@@ -60,13 +62,23 @@ const layoutArr = ref([
 ])
 // 主题数据
 const themeArr = ref([
-  { name: '蓝黑', value: 'default' },
-  { name: '蓝白', value: 'white' }
+  { name: '蓝黑', value: 'blueblack' },
+  { name: '蓝白', value: 'bluewhite' },
+  { name: '绿黑', value: 'greenblack' },
+  { name: '绿白', value: 'greenwhite' },
+  { name: '紫黑', value: 'purpleblack' },
+  { name: '紫白', value: 'purplewhite' },
+  { name: '红黑', value: 'redblack' },
+  { name: '红白', value: 'redwhite' }
 ])
 
 // 布局切换
 const setLayout = (val:string) => {
   themeStoreId.updateLayout(val)
+  // 横向  菜单不收缩
+  if (val === 'horizontal') {
+    MenuStoreId.updateIsShowFullNavMenu(false)
+  }
 }
 
 // 主题切换

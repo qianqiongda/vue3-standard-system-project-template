@@ -9,8 +9,9 @@
         :rules="rules"
         class="h-loginForm card-box loginform"
       >
-        <h3 class="title">
-          <img class="login_logo" src="../assets/imgs/logo_login.png" alt="logo" />
+        <h3 class="title flex_row flex_center">
+          <img class="login_logo" src="../assets/imgs/logo.png" alt="logo" />
+          <p class="project_name">机器人学习平台</p>
         </h3>
         <el-form-item prop="account">
           <el-input
@@ -156,11 +157,21 @@ onMounted(() => {
   height: 73px;
   margin: 0px auto 30px;
   text-align: center;
-  color: #fff;
   .login_logo {
     display: block;
-    width: 336px;
-    height: 73px;
+    width: 58px;
+    height: auto;
+  }
+  .project_name {
+    font-size: 28px;
+    color: #fff;
+    margin-left: 8px;
+    min-width: 120px;
+    font-family: Arial, sans-serif; /* 使用 Arial 字体 */
+    font-weight: bold; /* 字体加粗 */
+    text-transform: uppercase; /* 转换为大写字母 */
+    letter-spacing: 2px; /* 字间距 */
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3); /* 文字阴影 */
   }
 }
 #h-loginBox .h-loginForm {

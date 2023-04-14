@@ -204,6 +204,9 @@ onMounted(() => {
   display: inline-block;
   // padding-right: 15px;
 }
+:deep(.el-dropdown) {
+  background-color: #fff;
+}
 :deep(.el-dropdown:hover) {
   outline: none;
 }

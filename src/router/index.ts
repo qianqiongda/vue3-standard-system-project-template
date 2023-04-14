@@ -41,8 +41,8 @@ const router = createRouter({
         {
           path: '/DataSetCenter',
           name: 'DataSetCenter',
-          component: () => import('@/pages/dataSetCenter/dataSetCenter.vue'),
-          meta: { title: '数据集中心', keepAlive: true }
+          component: () => import('@/pages/dataSetCenter/DataSetCenter.vue'),
+          meta: { title: '数据集中心', keepAlive: false }
         },
         {
           path: '/DataSourceConfigure',

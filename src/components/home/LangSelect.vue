@@ -2,7 +2,7 @@
 <template>
   <div class="box">
     <el-dropdown @command="handleSetLanguage" placement="bottom-end" size="default">
-      <span class="el-dropdown-link" :style="{ color: props.textColor }">
+      <span class="el-dropdown-link">
         {{ state.languageName }}<el-icon class="el-icon--right"><arrow-down /></el-icon>
       </span>
       <template #dropdown>
@@ -101,7 +101,9 @@ onMounted(() => {
   cursor: pointer;
   outline: none;
   font-size: 14px;
-  // color: var(--el-color-primary);
-  // align-items: center;
+}
+:deep(.el-dropdown) {
+  --color: inherit;
+  color: var(--color);
 }
 </style>

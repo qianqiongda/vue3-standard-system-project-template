@@ -6,10 +6,11 @@ const {
     theme: { layout, themeName }
 } = globalConfig
 
+
 export const themeStore = defineStore('themeStoreId', {
   state: () => ({
-    layout: layout, // 布局
-    themeName: themeName, // 主题
+    layout: layout as string, // 布局
+    themeName: themeName as string, // 主题
   }),
   // Getter 完全等同于 Store 状态的 计算值
   getters: {

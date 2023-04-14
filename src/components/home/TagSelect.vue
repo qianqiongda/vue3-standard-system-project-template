@@ -106,9 +106,10 @@ const setTags = (path: string, fullPath: string) => {
       name: router.currentRoute.value.name as string
     })
     scrollInit()
-  } else {
-    reloadRouter()
   }
+  // else {
+    // reloadRouter()
+  // }
 }
 
 // 设置加入缓存
@@ -220,8 +221,6 @@ watch(
 
 // vue组件初始化之后-执行
 onMounted(() => {
-  console.log('onMounted')
-  // console.log(router.currentRoute.value)
   setTags(router.currentRoute.value.path, router.currentRoute.value.fullPath)
   toKeepAlive(router.currentRoute.value)
 })
@@ -231,14 +230,16 @@ onMounted(() => {
   background: #fff;
   .tags-box {
     position: relative;
-    height: 34px;
+    height: 40px;
     overflow: hidden;
     background: #fff;
     margin-right: 40px;
+    padding-left: 5px;
+    margin-left: -5px;
     // box-shadow: 0 5px 10px #ddd;
     .scroll-wrapper {
       flex-grow: 1;
-      height: 34px;
+      height: 40px;
       white-space: nowrap;
       .scroll-content {
         display: inline-block;
@@ -246,13 +247,13 @@ onMounted(() => {
       }
       .tags-li {
         display: inline-block;
-        margin: 5px 8px 2px 0;
+        margin: 5px 8px 0 0;
         border-radius: 3px;
         font-size: 12px;
         overflow: hidden;
         cursor: pointer;
-        height: 23px;
-        line-height: 23px;
+        height: 30px;
+        line-height: 30px;
         border: 1px solid #e9eaec;
         background: #fff;
         padding: 0 10px;
@@ -268,8 +269,8 @@ onMounted(() => {
           width: 10px;
           height: 20px;
           right: 8px;
-          top: 4px;
-          font-size: 12px;
+          top: 8px;
+          font-size: 14px;
         }
       }
       .tags-li-right {
@@ -281,9 +282,9 @@ onMounted(() => {
       }
 
       .tags-li.active {
-        color: #409eff;
-        background: #ecf5ff;
-        border-color: #b3d8ff;
+        color: var(--el-color-primary);
+        background: var(--el-color-primary-light-9);
+        border-color: var(--el-color-primary);
         animation: bounce-in 0.25s;
       }
       .tags-li-title {
@@ -296,7 +297,7 @@ onMounted(() => {
         color: #666;
       }
       .tags-li.active .tags-li-title {
-        color: #409eff;
+        color: var(--el-color-primary);
       }
     }
   }
@@ -307,9 +308,9 @@ onMounted(() => {
     box-sizing: border-box;
     text-align: center;
     width: 40px;
-    height: 34px;
+    height: 40px;
     background: #fff;
-    box-shadow: -3px 0 15px 3px rgba(0, 0, 0, 0.1);
+    // box-shadow: -3px 0 15px 3px rgba(0, 0, 0, 0.1);
     z-index: 10;
   }
   @keyframes bounce-in {

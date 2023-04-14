@@ -12,6 +12,6 @@ export const globalConfig: any = {
   },
   theme: {
     layout: localStorage.layout || 'vertical', // 布局
-    themeName: localStorage.themeName || 'default' // 主题
+    themeName: localStorage.themeName || 'blueblack' // 主题
   }
 }

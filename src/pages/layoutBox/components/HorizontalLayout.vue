@@ -6,7 +6,7 @@
         <section class="panel-top">
           <el-row>
             <el-col :span="18">
-              <NavMenu mode="horizontal"></NavMenu>
+              <NavMenu mode="horizontal" class="nav_menu_box"></NavMenu>
             </el-col>
             <el-col :span="6">
               <div class="top-right flex_row_right flex_column_center">
@@ -19,17 +19,17 @@
                 <!-- 消息提示 -->
                 <message-prompt v-if="showMessages"></message-prompt>
                 <!-- 语言切换 -->
-                <lang-select textColor="#fff" v-if="showLang"></lang-select>
+                <lang-select v-if="showLang"></lang-select>
               </div>
             </el-col>
           </el-row>
         </section>
-      </el-header>
-      <el-main class="main-box">
         <section class="panel-tags">
           <TagSelect></TagSelect>
         </section>
-        <section class="panel-content">
+      </el-header>
+      <el-main class="main-box">
+        <section class="router-content-box">
           <el-col :span="24">
             <router-view v-slot="{ Component }" v-if="state.isRouterViewAlive">
               <!-- <transition name="fade-transform" mode="out-in"> -->
@@ -84,10 +84,16 @@ provide('reloadRouter', reloadRouter)
 <style lang="scss" scoped>
 .header-box {
   padding: 0;
-  // background-color: $base-menu-background;
-  @include background_color("background-color");
+  @include menu_background_color("menuBackgroundColor");
+  @include menu_border_color("menuBorderColor");
+  border-bottom: 1px solid;
   text-align: center;
-  height: 60px;
+  // height: 101px;
+  position: fixed;
+  z-index: 3000;
+  left: 0;
+  top: 0;
+  width: 100%;
   .panel-top {
     padding: 2px 0;
     height: 56px;
@@ -98,22 +104,28 @@ provide('reloadRouter', reloadRouter)
   .top-right {
     min-width: 320px;
     height: 60px;
-    color: #fff;
+    @include font_color("fontColor");
+  }
+  .nav_menu_box {
+    margin-top: -1px;
+  }
+  .panel-tags {
+    background: #fff;
+    box-shadow: 0 2px 2px #ddd;
+    padding: 0 5%;
+    text-align: left;
   }
 }
 
 .main-box {
-  padding: 0;
-  .panel-tags {
-    background: #fff;
-    box-shadow: 0 3px 5px #ddd;
-    padding: 0 5%;
-  }
-}
-.panel-content {
+  padding: 100px 0 0 0;
   width: 90%;
+  margin: 15px auto;
+}
+.router-content-box {
+  position: relative;
   padding: 20px;
-  margin: auto;
-  min-height: 100%;
+  background-color: #ffffff;
+  box-shadow: 0 2px 2px #ddd;
 }
 </style>

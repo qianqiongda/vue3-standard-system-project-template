@@ -3,10 +3,9 @@
   <div v-loading="state.menuLoading">
     <el-scrollbar wrap-class="nav-left-scroll">
       <div class="nav-menu-box" :class="{ 'nav-menu-box-horizontal': props.mode === 'horizontal' }">
-          <div class="logo_box" v-if="!state.isCollapse">
-            <a v-on:click="linkHome()" class="logo">
-              <img src="../../assets/imgs/logo.png" alt="logo" />
-            </a>
+          <div class="logo_box flex_row flex_center" v-on:click="linkHome()">
+            <img class="logo" src="../../assets/imgs/logo.png" alt="logo" />
+            <p class="project_name" v-if="!state.isCollapse">机器人学习平台</p>
           </div>
           <!-- S横向配置 占位符-->
           <div :class="{ 'flex-grow': props.mode === 'horizontal' }" />
@@ -20,6 +19,9 @@
             :mode="props.mode"
             :ellipsis="false"
             :collapse-transition="false"
+            :background-color="state.menuBackgroundColor"
+            :text-color="state.menuTextColor"
+            :active-text-color="state.menuActiveTextColor"
           >
             <template v-for="(item, index) in state.menuList">
               <!-- 一级带url可跳转 -->
@@ -62,15 +64,18 @@
 
 <script setup lang="ts">
 import { menuStore } from '@/stores/menuStore'
+import { themeStore } from '@/stores/theme'
 import { reactive, onMounted, computed, watch } from 'vue'
 import { useRouter } from 'vue-router'
 import utils from '@/assets/js/utils'
+import themes from '@/assets/css/theme/themes'
 const router = useRouter()
 // 参数管理
 const props = defineProps(['mode'])
 
 // 菜单状态管理
 const MenuStoreId = menuStore()
+const themeStoreId = themeStore()
 
 // 声明初始对象类型
 interface Menu {
@@ -99,6 +104,15 @@ const state = reactive({
   } as iconRightNameMap,
   isCollapse: computed(() => {
     return MenuStoreId.isHideFullNavMenu
+  }),
+  menuBackgroundColor: computed(() => {
+    return themes[themeStoreId.themeName]['menuBackgroundColor']
+  }),
+  menuTextColor: computed(() => {
+    return themes[themeStoreId.themeName]['menuTextColor']
+  }),
+  menuActiveTextColor: computed(() => {
+    return themes[themeStoreId.themeName]['menuActiveTextColor']
   })
 })
 
@@ -194,9 +208,9 @@ onMounted(() => {
 :deep(.el-menu--horizontal > .el-sub-menu .el-sub-menu__title) {
   border-bottom: 0;
 }
-.nav-menu {
-  @include background_color("background-color");
-}
+// .nav-menu {
+//   @include background_color("background-color");
+// }
 
 .flex-grow {
   flex-grow: 1;
@@ -212,20 +226,21 @@ onMounted(() => {
 }
 
 .logo_box {
-  // padding: 10px 0;
-  a {
-    display: block;
-    font-size: 24px;
-    color: #fff;
-    text-align: center;
-    font-weight: bold;
-    padding: 10px 5px;
+  height: 58px;
+  cursor: pointer;
+  .logo {
+    width: 38px;
   }
-
-  img {
-    display: block;
-    margin: 0 auto;
-    width: 160px;
+  .project_name {
+    font-size: 15px;
+    @include font_color("fontColor");
+    margin-left: 8px;
+    min-width: 120px;
+    font-family: Arial, sans-serif; /* 使用 Arial 字体 */
+    font-weight: bold; /* 字体加粗 */
+    text-transform: uppercase; /* 转换为大写字母 */
+    letter-spacing: 2px; /* 字间距 */
+    text-shadow: 0px 1px 2px rgba(0, 0, 0, 0.3); /* 文字阴影 */
   }
 }
 
