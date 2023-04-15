@@ -40,7 +40,9 @@
         </div>
 
         <!-- <el-scrollbar> -->
-        <section class="router-content-box">
+        <section class="router-content-box" :class="[
+            MenuStoreId.isHideFullNavMenu ? 'router-content-box-width-hide' : 'router-content-box-width-show'
+          ]">
           <el-col :span="24">
             <router-view v-slot="{ Component }" v-if="state.isRouterViewAlive">
               <!-- <transition name="fade-transform" mode="out-in"> -->
@@ -101,6 +103,10 @@ provide('reloadRouter', reloadRouter)
   @include menu_background_color('menuBackgroundColor');
   @include menu_border_color('menuBorderColor');
   border-right: 1px solid;
+  position: fixed;
+  left: 0;
+  top: 0;
+  bottom: 0;
   &.hide-nav-left {
     width: 65px;
   }
@@ -117,7 +123,7 @@ provide('reloadRouter', reloadRouter)
 }
 .main-box {
   padding: 0;
-  height: 100vh;
+  // height: 100vh;
   .fixed-header {
     position: fixed;
     top: 0;
@@ -138,7 +144,7 @@ provide('reloadRouter', reloadRouter)
     // border-bottom: 1px solid #f9f9f9;
     z-index: 1;
     height: 60px;
-    padding: 0 15px;
+    padding: 0 30px 0 15px;
     // .top-left {
     //   margin-left: 15px;
     // }
@@ -149,7 +155,7 @@ provide('reloadRouter', reloadRouter)
   .panel-tags {
     background: #fff;
     box-shadow: 0 2px 2px #ddd;
-    padding: 0 15px;
+    padding: 0 30px 0 15px;
     z-index: 3000;
   }
 }
@@ -158,7 +164,12 @@ provide('reloadRouter', reloadRouter)
   padding: 20px;
   margin: 115px 15px 15px 15px;
   background-color: #ffffff;
-
-  // max-height: calc(100vh - 300px);
+  transition: width 300ms;
+}
+.router-content-box-width-hide {
+  margin: 115px 15px 15px calc(65px + 15px);
+}
+.router-content-box-width-show {
+  margin: 115px 15px 15px calc(200px + 15px);
 }
 </style>

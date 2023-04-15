@@ -97,10 +97,9 @@ provide('reloadRouter', reloadRouter)
   top: 0;
   width: 100%;
   .panel-top {
-    padding: 2px 0;
+    padding: 2px 5%;
     height: 56px;
     color: #c0ccda;
-    width: 90%;
     margin: 0 auto;
   }
   .top-right {
@@ -120,9 +119,9 @@ provide('reloadRouter', reloadRouter)
 }
 
 .main-box {
-  padding: 100px 0 0 0;
-  width: 90%;
-  margin: 15px auto;
+  padding: 115px 5% 0 5%;
+  margin-bottom: 15px;
+  display: inline-block;
 }
 .router-content-box {
   position: relative;

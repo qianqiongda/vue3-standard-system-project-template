@@ -72,7 +72,7 @@ const themeArr = ref([
   { name: '紫白', value: 'purplewhite' },
   { name: '红黑', value: 'redblack' },
   { name: '红白', value: 'redwhite' },
-  { name: '海洋', value: 'ocean' }
+  { name: '纯蓝', value: 'ocean' }
 ])
 
 // 布局切换

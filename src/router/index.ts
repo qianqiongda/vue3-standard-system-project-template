@@ -6,7 +6,7 @@ declare module 'vue-router' {
     keepAlive: boolean
   }
 }
-const layoutBox = () => import('@/pages/layoutBox/index.vue')
+const layoutBox = () => import('@/components/layoutBox/index.vue')
 const router = createRouter({
   history: createWebHashHistory(import.meta.env.BASE_URL),
   routes: [

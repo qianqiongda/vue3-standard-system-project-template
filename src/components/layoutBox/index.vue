@@ -1,5 +1,5 @@
 <template>
-  <div>
+  <div class="layout-box">
     <div v-if="state.showRouterPages">
       <!-- 纵向布局 -->
       <VerticalLayout v-if="themeStoreId.layout === 'vertical'"></VerticalLayout>
@@ -7,11 +7,9 @@
       <HorizontalLayout v-if="themeStoreId.layout === 'horizontal'"></HorizontalLayout>
       <!-- 分栏布局 -->
       <ColumnLayout v-if="themeStoreId.layout === 'column'"></ColumnLayout>
-      <!-- 内容块增加回到顶部按钮 -->
-      <!-- <el-backtop target=".panel-r">
-          <i class="el-icon-top"></i>
-        </el-backtop> -->
     </div>
+    <!-- 内容块增加回到顶部按钮 -->
+    <el-backtop :right="40" :bottom="30" target=".layout-box"/>
   </div>
 </template>
 
@@ -86,4 +84,9 @@ onMounted(async () => {
 })
 </script>
 
-<style lang="scss" scoped></style>
+<style lang="scss" scoped>
+.layout-box {
+  height: 100vh;
+  overflow-y: auto;
+}
+</style>

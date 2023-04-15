@@ -322,7 +322,7 @@ onMounted(() => {
     top: 0;
     box-sizing: border-box;
     text-align: center;
-    width: 40px;
+    width: 18px;
     height: 40px;
     background: #fff;
     // box-shadow: -3px 0 15px 3px rgba(0, 0, 0, 0.1);
