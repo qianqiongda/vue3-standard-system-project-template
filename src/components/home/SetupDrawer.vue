@@ -100,7 +100,7 @@ const toggleDrawer = () => {
 
 // 挂载之后执行
 onMounted(() => {
-  setTheme(themeName)
+  setTheme(localStorage.themeName || themeName)
 })
 </script>
 <style lang="scss" scoped>
