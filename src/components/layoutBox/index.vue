@@ -9,7 +9,7 @@
       <ColumnLayout v-if="themeStoreId.layout === 'column'"></ColumnLayout>
     </div>
     <!-- 内容块增加回到顶部按钮 -->
-    <el-backtop :right="40" :bottom="30" target=".layout-box"/>
+    <el-backtop :right="40" :bottom="30" target=".layout-box" />
   </div>
 </template>
 

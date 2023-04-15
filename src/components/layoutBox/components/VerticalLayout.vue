@@ -40,9 +40,14 @@
         </div>
 
         <!-- <el-scrollbar> -->
-        <section class="router-content-box" :class="[
-            MenuStoreId.isHideFullNavMenu ? 'router-content-box-width-hide' : 'router-content-box-width-show'
-          ]">
+        <section
+          class="router-content-box"
+          :class="[
+            MenuStoreId.isHideFullNavMenu
+              ? 'router-content-box-width-hide'
+              : 'router-content-box-width-show'
+          ]"
+        >
           <el-col :span="24">
             <router-view v-slot="{ Component }" v-if="state.isRouterViewAlive">
               <!-- <transition name="fade-transform" mode="out-in"> -->
