@@ -2,14 +2,14 @@ $themes: (
   'blueblack': (
     menuBackgroundColor: #303133,
     menuTextColor: #fff,
-    menuActiveTextColor: #409EFF,
+    menuActiveTextColor: #409eff,
     menuBorderColor: #303133,
     fontColor: #ffffff
   ),
   'bluewhite': (
     menuBackgroundColor: #ffffff,
     menuTextColor: #303133,
-    menuActiveTextColor: #409EFF,
+    menuActiveTextColor: #409eff,
     menuBorderColor: #f0f0f0,
     fontColor: #303133
   ),
@@ -54,6 +54,12 @@ $themes: (
     menuActiveTextColor: #f34d37,
     menuBorderColor: #f0f0f0,
     fontColor: #303133
+  ),
+  'ocean': (
+    menuBackgroundColor: #1890ff,
+    menuTextColor: #ffffff,
+    menuActiveTextColor: #ffd04b,
+    menuBorderColor: #1890ff,
+    fontColor: #ffffff
   )
 );
-

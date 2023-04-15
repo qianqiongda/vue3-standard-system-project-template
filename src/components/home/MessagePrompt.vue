@@ -135,11 +135,11 @@ onMounted(() => {
       align-items: center;
       padding: 10px 0 10px 0;
       :deep(.el-avatar) {
-          flex-shrink: 0;
-          width: 50px;
-          height: 50px;
-          border-radius: 50%;
-        }
+        flex-shrink: 0;
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+      }
       span {
         margin-left: 10px;
       }

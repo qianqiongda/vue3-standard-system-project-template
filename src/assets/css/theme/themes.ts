@@ -1,4 +1,3 @@
-
 export default {
   blueblack: {
     menuBackgroundColor: '#303133',
@@ -53,6 +52,12 @@ export default {
     menuActiveTextColor: '#f34d37',
     menuBorderColor: '#f0f0f0',
     fontColor: '#303133'
+  },
+  ocean: {
+    menuBackgroundColor: '#1890ff',
+    menuTextColor: '#ffffff',
+    menuActiveTextColor: '#ffd04b',
+    menuBorderColor: '#1890ff',
+    fontColor: '#ffffff'
   }
-};
-
+}

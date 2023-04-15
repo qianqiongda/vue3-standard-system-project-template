@@ -3,61 +3,60 @@
   <div v-loading="state.menuLoading">
     <el-scrollbar wrap-class="nav-left-scroll">
       <div class="nav-menu-box" :class="{ 'nav-menu-box-horizontal': props.mode === 'horizontal' }">
-          <div class="logo_box flex_row flex_center" v-on:click="linkHome()">
-            <img class="logo" src="../../assets/imgs/logo.png" alt="logo" />
-            <p class="project_name" v-if="!state.isCollapse">机器人学习平台</p>
-          </div>
-          <!-- S横向配置 占位符-->
-          <div :class="{ 'flex-grow': props.mode === 'horizontal' }" />
-          <!-- E横向配置 占位符-->
-          <el-menu
-            class="nav-menu"
-            :default-active="state.currentPath"
-            :collapse="state.isCollapse"
-            router
-            unique-opened
-            :mode="props.mode"
-            :ellipsis="false"
-            :collapse-transition="false"
-            :background-color="state.menuBackgroundColor"
-            :text-color="state.menuTextColor"
-            :active-text-color="state.menuActiveTextColor"
-          >
-            <template v-for="(item, index) in state.menuList">
-              <!-- 一级带url可跳转 -->
-              <template v-if="item.rightType === 2 && item?.rightUrl">
-                <el-menu-item :key="item.id" :index="item.rightUrl">
-                  <i :class="`${getMenuIcon(item.rightUrl)}`"></i>
-                  <template #title>{{ item.rightName }}</template>
-                </el-menu-item>
-              </template>
+        <div class="logo_box flex_row flex_center" v-on:click="linkHome()">
+          <img class="logo" src="../../assets/imgs/logo.png" alt="logo" />
+          <p class="project_name" v-if="!state.isCollapse">机器人学习平台</p>
+        </div>
+        <!-- S横向配置 占位符-->
+        <div :class="{ 'flex-grow': props.mode === 'horizontal' }" />
+        <!-- E横向配置 占位符-->
+        <el-menu
+          class="nav-menu"
+          :default-active="state.currentPath"
+          :collapse="state.isCollapse"
+          router
+          unique-opened
+          :mode="props.mode"
+          :ellipsis="false"
+          :collapse-transition="false"
+          :background-color="state.menuBackgroundColor"
+          :text-color="state.menuTextColor"
+          :active-text-color="state.menuActiveTextColor"
+        >
+          <template v-for="(item, index) in state.menuList">
+            <!-- 一级带url可跳转 -->
+            <template v-if="item.rightType === 2 && item?.rightUrl">
+              <el-menu-item :key="item.id" :index="item.rightUrl">
+                <i :class="`${getMenuIcon(item.rightUrl)}`"></i>
+                <template #title>{{ item.rightName }}</template>
+              </el-menu-item>
+            </template>
 
-              <template v-else>
-                <el-sub-menu :index="index + ''" :key="index + ''" popper-class="nav-menu_popper">
-                  <template #title>
-                    <i :class="`${getMenuIcon(item.rightUrl)}`"></i>
-                    <span class="ml10 menu-name-1" :title="item.rightName">{{ item.rightName }}</span>
-                  </template>
-                  <!-- <el-menu-item-group> -->
-                  <el-menu-item
-                    v-for="itemChild in item.treeData"
-                    :key="itemChild.id"
-                    :index="itemChild.rightUrl"
-                  >
-                    <span class="menu-name-1-1" :title="itemChild.rightName">{{
-                      itemChild.rightName
-                    }}</span>
-                  </el-menu-item>
-                  <!-- <template #title><span>Group One</span></template>
+            <template v-else>
+              <el-sub-menu :index="index + ''" :key="index + ''" popper-class="nav-menu_popper">
+                <template #title>
+                  <i :class="`${getMenuIcon(item.rightUrl)}`"></i>
+                  <span class="ml10 menu-name-1" :title="item.rightName">{{ item.rightName }}</span>
+                </template>
+                <!-- <el-menu-item-group> -->
+                <el-menu-item
+                  v-for="itemChild in item.treeData"
+                  :key="itemChild.id"
+                  :index="itemChild.rightUrl"
+                >
+                  <span class="menu-name-1-1" :title="itemChild.rightName">{{
+                    itemChild.rightName
+                  }}</span>
+                </el-menu-item>
+                <!-- <template #title><span>Group One</span></template>
                         <el-menu-item index="1-1">item one</el-menu-item>
                         <el-menu-item index="1-2">item two</el-menu-item> -->
-                  <!-- </el-menu-item-group> -->
-                </el-sub-menu>
-              </template>
+                <!-- </el-menu-item-group> -->
+              </el-sub-menu>
             </template>
-          </el-menu>
+          </template>
+        </el-menu>
       </div>
-      
     </el-scrollbar>
   </div>
 </template>
@@ -229,11 +228,11 @@ onMounted(() => {
   height: 58px;
   cursor: pointer;
   .logo {
-    width: 38px;
+    width: 32px;
   }
   .project_name {
     font-size: 15px;
-    @include font_color("fontColor");
+    @include font_color('fontColor');
     margin-left: 8px;
     min-width: 120px;
     font-family: Arial, sans-serif; /* 使用 Arial 字体 */

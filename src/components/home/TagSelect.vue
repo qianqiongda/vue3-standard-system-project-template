@@ -24,8 +24,18 @@
       </div>
     </div>
     <div class="tags-close-box flex_row flex_center">
-      <el-dropdown @command="handleTags" placement="bottom-end">
-        <el-icon size="18" color="#9a9a9a"><Menu /></el-icon>
+      <el-dropdown
+        @command="handleTags"
+        placement="bottom-end"
+        @visible-change="handleVisibleChange"
+      >
+        <span :class="{ 'tabs-more-active': active }" class="tabs-more el-dropdown-link">
+          <span class="tabs-more-icon">
+            <i class="box box-t"></i>
+            <i class="box box-b"></i>
+          </span>
+        </span>
+        <!-- <el-icon size="18" color="#9a9a9a"><Menu /></el-icon> -->
         <!-- <el-button :icon="Menu"></el-button> -->
         <template #dropdown>
           <el-dropdown-menu>
@@ -55,6 +65,11 @@ const state = reactive({
 })
 //标签状态管理
 const TagsStoreId = tagsStore()
+//标签菜单图标
+let active = ref(false)
+const handleVisibleChange = (val: boolean) => {
+  active.value = val
+}
 
 // 初始化滚动
 const personWrap = ref('personWrap')
@@ -108,7 +123,7 @@ const setTags = (path: string, fullPath: string) => {
     scrollInit()
   }
   // else {
-    // reloadRouter()
+  // reloadRouter()
   // }
 }
 
@@ -324,5 +339,72 @@ onMounted(() => {
       transform: scale(1);
     }
   }
+}
+
+.tabs-more {
+  position: relative;
+  display: inline-block;
+  padding: 3px 5px;
+  &-active,
+  &:hover {
+    &:after {
+      position: absolute;
+      bottom: -1px;
+      left: 0;
+      height: 0;
+      content: '';
+    }
+    .tabs-more-icon {
+      transform: rotate(90deg);
+      .box-t {
+        &:before {
+          transform: rotate(45deg);
+        }
+      }
+      .box:before,
+      .box:after {
+        background: var(--el-color-primary);
+      }
+    }
+  }
+  &-icon {
+    display: inline-block;
+    color: #9a9a9a;
+    cursor: pointer;
+    transition: transform 0.3s ease-out;
+    .box {
+      position: relative;
+      display: block;
+      width: 14px;
+      height: 8px;
+      background-color: transparent;
+      &:before {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 6px;
+        height: 6px;
+        content: '';
+        background: #9a9a9a;
+      }
+      &:after {
+        position: absolute;
+        top: 0;
+        left: 8px;
+        width: 6px;
+        height: 6px;
+        content: '';
+        background: #9a9a9a;
+      }
+    }
+    .box-t {
+      &:before {
+        transition: transform 0.3s ease-out 0.3s;
+      }
+    }
+  }
+}
+:deep(.el-dropdown-link) {
+  outline: none !important;
 }
 </style>

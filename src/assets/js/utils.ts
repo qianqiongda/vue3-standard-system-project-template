@@ -125,17 +125,17 @@ export default {
       return decodeURIComponent(r[2])
     }
   },
-    /*
+  /*
    * 说明：数组乱序
    * a：数组对象
    * */
-    shuffle(a: []) {
-      for (let i = a.length; i; i--) {
-        const j = Math.floor(Math.random() * i)
-        ;[a[i - 1], a[j]] = [a[j], a[i - 1]]
-      }
-      return a
-    },
+  shuffle(a: []) {
+    for (let i = a.length; i; i--) {
+      const j = Math.floor(Math.random() * i)
+      ;[a[i - 1], a[j]] = [a[j], a[i - 1]]
+    }
+    return a
+  },
   // 数组去重
   removeRepeatItem(arr: string | any[]) {
     const newArr = []

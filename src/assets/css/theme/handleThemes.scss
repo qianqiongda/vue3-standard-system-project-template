@@ -1,12 +1,12 @@
-@import "./themes.scss";
-@import "./element-plus/theme-chalk-blueblack.scss";
-@import "./element-plus/theme-chalk-bluewhite.scss";
-@import "./element-plus/theme-chalk-greenblack.scss";
-@import "./element-plus/theme-chalk-greenwhite.scss";
-@import "./element-plus/theme-chalk-purpleblack.scss";
-@import "./element-plus/theme-chalk-purplewhite.scss";
-@import "./element-plus/theme-chalk-redblack.scss";
-@import "./element-plus/theme-chalk-redwhite.scss";
+@import './themes.scss';
+@import './element-plus/theme-chalk-blueblack.scss';
+@import './element-plus/theme-chalk-bluewhite.scss';
+@import './element-plus/theme-chalk-greenblack.scss';
+@import './element-plus/theme-chalk-greenwhite.scss';
+@import './element-plus/theme-chalk-purpleblack.scss';
+@import './element-plus/theme-chalk-purplewhite.scss';
+@import './element-plus/theme-chalk-redblack.scss';
+@import './element-plus/theme-chalk-redwhite.scss';
 //遍历主题map
 @mixin themeify {
   @each $theme-name, $theme-map in $themes {
@@ -14,7 +14,7 @@
     $theme-map: $theme-map !global;
     //这步是判断html的data-theme的属性值  #{}是sass的插值表达式
     //& sass嵌套里的父容器标识   @content是混合器插槽，像vue的slot
-    [data-theme="#{$theme-name}"] & {
+    [data-theme='#{$theme-name}'] & {
       @content;
     }
   }

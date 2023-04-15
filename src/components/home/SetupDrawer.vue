@@ -44,7 +44,9 @@ import { themeStore } from '@/stores/theme'
 import { globalConfig } from '@/globalSettings'
 import { menuStore } from '@/stores/menuStore'
 // 全局配置
-const {theme: { themeName }} = globalConfig
+const {
+  theme: { themeName }
+} = globalConfig
 // import { ElMessage } from 'element-plus'
 // 主题状态管理
 const themeStoreId = themeStore()
@@ -57,7 +59,7 @@ const state = reactive({
 // 布局数据
 const layoutArr = ref([
   { name: '纵向', value: 'vertical' },
-  { name: '横向', value: 'horizontal' },
+  { name: '横向', value: 'horizontal' }
   // { name: '分栏', value: 'column' }
 ])
 // 主题数据
@@ -69,11 +71,12 @@ const themeArr = ref([
   { name: '紫黑', value: 'purpleblack' },
   { name: '紫白', value: 'purplewhite' },
   { name: '红黑', value: 'redblack' },
-  { name: '红白', value: 'redwhite' }
+  { name: '红白', value: 'redwhite' },
+  { name: '海洋', value: 'ocean' }
 ])
 
 // 布局切换
-const setLayout = (val:string) => {
+const setLayout = (val: string) => {
   themeStoreId.updateLayout(val)
   // 横向  菜单不收缩
   if (val === 'horizontal') {
@@ -82,10 +85,10 @@ const setLayout = (val:string) => {
 }
 
 // 主题切换
-const setTheme = (val:string) => {
+const setTheme = (val: string) => {
   //修改html的主题
   localStorage.setItem('themeName', val)
-  window.document.documentElement.setAttribute('data-theme',val)
+  window.document.documentElement.setAttribute('data-theme', val)
   themeStoreId.updateThemeName(val)
   // import(`@/assets/css/theme/element-plus/theme-chalk-${val}.css`);
 }

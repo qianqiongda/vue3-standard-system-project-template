@@ -63,7 +63,9 @@ const MenuStoreId = menuStore()
 //标签状态管理
 const TagsStoreId = tagsStore()
 // 全局配置管理
-const { setting: {showLang, showMessages, showSetUp, showFullScreen}} = globalConfig
+const {
+  setting: { showLang, showMessages, showSetUp, showFullScreen }
+} = globalConfig
 // 状态管理
 const state = reactive({
   isRouterViewAlive: true,
@@ -84,8 +86,8 @@ provide('reloadRouter', reloadRouter)
 <style lang="scss" scoped>
 .header-box {
   padding: 0;
-  @include menu_background_color("menuBackgroundColor");
-  @include menu_border_color("menuBorderColor");
+  @include menu_background_color('menuBackgroundColor');
+  @include menu_border_color('menuBorderColor');
   border-bottom: 1px solid;
   text-align: center;
   // height: 101px;
@@ -104,7 +106,7 @@ provide('reloadRouter', reloadRouter)
   .top-right {
     min-width: 320px;
     height: 60px;
-    @include font_color("fontColor");
+    @include font_color('fontColor');
   }
   .nav_menu_box {
     margin-top: -1px;

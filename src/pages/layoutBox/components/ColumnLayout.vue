@@ -31,7 +31,7 @@
         <div class="panel-tags">
           <TagSelect></TagSelect>
         </div>
-        
+
         <section class="router-content-box">
           <el-col :span="24">
             <router-view v-slot="{ Component }" v-if="state.isRouterViewAlive">
@@ -67,7 +67,9 @@ const MenuStoreId = menuStore()
 //标签状态管理
 const TagsStoreId = tagsStore()
 // 全局配置管理
-const { setting: {showLang, showMessages, showSetUp, showFullScreen}} = globalConfig
+const {
+  setting: { showLang, showMessages, showSetUp, showFullScreen }
+} = globalConfig
 // 状态管理
 const state = reactive({
   isRouterViewAlive: true
@@ -104,17 +106,17 @@ provide('reloadRouter', reloadRouter)
 .main-box {
   padding: 0;
   .nav-top {
-      background-color: #ffffff;
-      box-shadow: 0 1px 4px rgba(0, 21, 41, 0.08);
-      // border-bottom: 1px solid #f9f9f9;
-      z-index: 1;
-      height: 60px;
-      .top-left {
-        margin-left: 15px;
-      }
-      .top-right {
-        flex-grow: 1;
-      }
+    background-color: #ffffff;
+    box-shadow: 0 1px 4px rgba(0, 21, 41, 0.08);
+    // border-bottom: 1px solid #f9f9f9;
+    z-index: 1;
+    height: 60px;
+    .top-left {
+      margin-left: 15px;
+    }
+    .top-right {
+      flex-grow: 1;
+    }
   }
   .panel-tags {
     background: #fff;
