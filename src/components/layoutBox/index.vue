@@ -14,7 +14,7 @@
 </template>
 
 <script setup lang="ts">
-import { reactive, onMounted, computed } from 'vue'
+import { reactive, onMounted } from 'vue'
 import { ElMessage } from 'element-plus'
 import { sysDomainCode } from '@/globalSettings'
 import { useRoute, useRouter } from 'vue-router'

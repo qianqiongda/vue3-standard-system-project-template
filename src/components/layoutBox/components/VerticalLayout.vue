@@ -164,7 +164,7 @@ provide('reloadRouter', reloadRouter)
   padding: 20px;
   margin: 115px 15px 15px 15px;
   background-color: #ffffff;
-  transition: width 300ms;
+  transition: all 300ms;
 }
 .router-content-box-width-hide {
   margin: 115px 15px 15px calc(65px + 15px);
