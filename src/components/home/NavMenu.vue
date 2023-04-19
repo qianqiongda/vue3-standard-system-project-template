@@ -1,7 +1,7 @@
 <!-- 菜单组件 -->
 <template>
   <div v-loading="state.menuLoading">
-    <el-scrollbar wrap-class="nav-left-scroll">
+    <el-scrollbar height="100vh" wrap-class="nav-left-scroll">
       <div class="nav-menu-box" :class="{ 'nav-menu-box-horizontal': props.mode === 'horizontal' }">
         <div class="logo_box flex_row flex_center" v-on:click="linkHome()">
           <img class="logo" src="../../assets/imgs/logo.png" alt="logo" />
