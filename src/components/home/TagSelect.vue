@@ -51,7 +51,7 @@
 </template>
 <script setup lang="ts">
 import { reactive, onMounted, inject, ref, nextTick, watch } from 'vue'
-import { Menu, Refresh, SwitchButton, Delete, FolderDelete, Close } from '@element-plus/icons-vue'
+import { Refresh, SwitchButton, Delete, FolderDelete, Close } from '@element-plus/icons-vue'
 import BScroll from '@better-scroll/core'
 import { tagsStore } from '@/stores/tags'
 import { useRouter } from 'vue-router'
@@ -107,6 +107,9 @@ const setTags = (path: string, fullPath: string) => {
   // some() 方法会依次执行数组的每个元素
   // 如果有一个元素满足条件，则表达式返回true , 剩余的元素不会再执行检测
   // 如果没有满足条件的元素，则返回false
+  if (path === '/home') {
+    return
+  }
   const isExist = TagsStoreId.tagsList.some((item) => {
     return item.fullPath === fullPath
   })
