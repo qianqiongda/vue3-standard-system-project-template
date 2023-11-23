@@ -8,6 +8,6 @@
 // export default _zh
 export default {
   langI18n: {
-    欢迎登录机器人学习平台: '欢迎登录机器人学习平台'
+    '欢迎登录机器人学习平台': '欢迎登录机器人学习平台'
   }
 }
