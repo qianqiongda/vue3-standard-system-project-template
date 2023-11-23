@@ -34,12 +34,12 @@ const {
   setting: { defaultLang }
 } = globalConfig
 // 参数管理
-const props = defineProps({
-  textColor: {
-    type: String,
-    default: '#fff'
-  }
-})
+// const props = defineProps({
+//   textColor: {
+//     type: String,
+//     default: '#fff'
+//   }
+// })
 // 状态管理
 const state = reactive({
   language: '',
