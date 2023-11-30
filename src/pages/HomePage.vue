@@ -1,7 +1,17 @@
 <template>
   <div class="box">
     <!-- <p class="title">{{ t('home.welcome') }}</p> -->
-    <p class="title">{{ translateLang('欢迎登录机器人学习平台') }}</p>
+    <p class="title">国际化获取文本:{{ translateLang('欢迎登录机器人学习平台') }}</p>
+    <p class="title">国际化获取对象:{{ translateConfigObjLang('aaa.b') }}</p>
+    <el-select v-model="state.selectValue">
+        <el-option
+          v-for="item in translateConfigObjLang('aaa.b')"
+          :key="item.value"
+          :value="item.value"
+          :label="item.name"
+        />
+    </el-select>
+    <p>{{state.selectValue}}</p>
     <el-config-provider>
       <el-table mb-1 :data="[]" />
       <el-pagination :total="100" />
@@ -39,7 +49,12 @@
 <script setup lang="ts">
 // import { useI18n } from 'vue-i18n'
 // const { t } = useI18n()
-import { translateLang } from '@/assets/js/i18n'
+import { reactive} from 'vue'
+import { translateLang, translateConfigObjLang } from '@/assets/js/i18n'
+// 状态管理
+const state = reactive({
+  selectValue: ''
+})
 </script>
 
 <style lang="scss" scoped>

@@ -53,11 +53,32 @@ export default {
     menuBorderColor: '#f0f0f0',
     fontColor: '#303133'
   },
-  ocean: {
+  blue: {
     menuBackgroundColor: '#1890ff',
     menuTextColor: '#ffffff',
     menuActiveTextColor: '#ffd04b',
     menuBorderColor: '#1890ff',
+    fontColor: '#ffffff'
+  },
+  green: {
+    menuBackgroundColor: '#41b584',
+    menuTextColor: '#ffffff',
+    menuActiveTextColor: '#ffd04b',
+    menuBorderColor: '#41b584',
+    fontColor: '#ffffff'
+  },
+  purple: {
+    menuBackgroundColor: '#6954f0',
+    menuTextColor: '#ffffff',
+    menuActiveTextColor: '#ffd04b',
+    menuBorderColor: '#6954f0',
+    fontColor: '#ffffff'
+  },
+  red: {
+    menuBackgroundColor: '#f34d37',
+    menuTextColor: '#ffffff',
+    menuActiveTextColor: '#ffd04b',
+    menuBorderColor: '#f34d37',
     fontColor: '#ffffff'
   }
 }

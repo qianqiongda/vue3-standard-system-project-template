@@ -64,15 +64,19 @@ const layoutArr = ref([
 ])
 // 主题数据
 const themeArr = ref([
-  { name: '蓝黑', value: 'blueblack' },
-  { name: '蓝白', value: 'bluewhite' },
-  { name: '绿黑', value: 'greenblack' },
-  { name: '绿白', value: 'greenwhite' },
-  { name: '紫黑', value: 'purpleblack' },
-  { name: '紫白', value: 'purplewhite' },
-  { name: '红黑', value: 'redblack' },
-  { name: '红白', value: 'redwhite' },
-  { name: '纯蓝', value: 'ocean' }
+  { name: '黑蓝', value: 'blueblack' },
+  // { name: '蓝白', value: 'bluewhite' },
+  { name: '黑绿', value: 'greenblack' },
+  // { name: '绿白', value: 'greenwhite' },
+  { name: '黑紫', value: 'purpleblack' },
+  // { name: '紫白', value: 'purplewhite' },
+  { name: '黑红', value: 'redblack' },
+  // { name: '红白', value: 'redwhite' },
+  { name: '蓝色', value: 'blue' },
+  // { name: '纯黑', value: 'black' },
+  { name: '绿色', value: 'green' },
+  { name: '紫色', value: 'purple' },
+  { name: '红色', value: 'red' },
 ])
 
 // 布局切换

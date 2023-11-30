@@ -7,6 +7,18 @@
 // }
 // export default _en
 export default {
+  configObject:{
+    option:[
+      {name: 'aa', value: '0'},
+      {name: 'bb', value: '1'},
+    ],
+    aaa: {
+      b: [
+        {name: 'a', value: '0'},
+        {name: 'b', value: '1'},
+      ]
+    }
+  },
   langI18n: {
     '欢迎登录机器人学习平台': 'Welcome to the robot learning platform'
   }
