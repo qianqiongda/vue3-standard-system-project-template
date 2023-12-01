@@ -11,9 +11,9 @@ import { useI18n } from 'vue-i18n'
 /***
  * 根据文本返回langI18n对应的“t对象文本”
  * ****/
-export function translateLang(text: string) {
+export function translateLang(text: string, variables: Record<string, any> = {}) {
   const { t, te } = useI18n()
-  if (te(`langI18n.${text}`)) return t(`langI18n.${text}`)
+  if (te(`langI18n.${text}`)) return t(`langI18n.${text}`, variables)
   return text
 }
 /***

@@ -2,6 +2,7 @@
   <div class="box">
     <!-- <p class="title">{{ t('home.welcome') }}</p> -->
     <p class="title">国际化获取文本:{{ translateLang('欢迎登录机器人学习平台') }}</p>
+    <p class="title">国际化变量传输:{{ translateLang('本次共成功撤销{successCount}条订单，{failCount}条订单撤销失败', {successCount: 1000,failCount: 20}) }}</p>
     <p class="title">国际化获取对象:{{ translateConfigObjLang('aaa.b') }}</p>
     <el-select v-model="state.selectValue">
         <el-option

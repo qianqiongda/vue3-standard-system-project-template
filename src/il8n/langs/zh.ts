@@ -21,5 +21,6 @@ export default {
   },
   langI18n: {
     '欢迎登录机器人学习平台': '欢迎登录机器人学习平台',
+    '本次共成功撤销{successCount}条订单，{failCount}条订单撤销失败': '本次共成功撤销{successCount}条订单，{failCount}条订单撤销失败',
   }
 }

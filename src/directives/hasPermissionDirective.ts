@@ -6,7 +6,10 @@ import router from '@/router'
 const hasPermissionDirective: Directive<HTMLElement> = {
   mounted(el: HTMLElement, binding: DirectiveBinding<string[]>) {
     const { value } = binding
-    const getChildrenArr = Utils.getChildrenPower(router.currentRoute.value.path)
+    const { path } = router.currentRoute.value
+    const pathUrl = value[1] ? value[1] : path 
+    const getChildrenArr = Utils.getChildrenPower(pathUrl) as any
+    console.log(getChildrenArr);
     if (getChildrenArr) {
       let hasPermissions = false
       try {
