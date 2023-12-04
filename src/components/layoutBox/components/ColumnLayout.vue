@@ -31,13 +31,12 @@
         <div class="panel-tags">
           <TagSelect></TagSelect>
         </div>
-
         <section class="router-content-box">
           <el-col :span="24">
             <router-view v-slot="{ Component }" v-if="state.isRouterViewAlive">
               <!-- <transition name="fade-transform" mode="out-in"> -->
               <keep-alive :include="TagsStoreId.keepAliveInclude">
-                <component :is="Component" />
+                <component :is="Component" :key="router.currentRoute.value.fullPath"/>
               </keep-alive>
               <!-- </transition> -->
             </router-view>
@@ -62,6 +61,8 @@ import LangSelect from '@/components/home/LangSelect.vue'
 import { menuStore } from '@/stores/menuStore'
 import { tagsStore } from '@/stores/tags'
 import { globalConfig } from '@/globalSettings'
+import { useRouter } from 'vue-router'
+const router = useRouter()
 // 菜单状态管理
 const MenuStoreId = menuStore()
 //标签状态管理

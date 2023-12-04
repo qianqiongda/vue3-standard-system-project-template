@@ -61,7 +61,8 @@ const router = useRouter()
 const reloadRouter: any = inject('reloadRouter')
 const state = reactive({
   scroll: '' as any,
-  showTags: true // 显示标签菜单栏
+  showTags: true, // 显示标签菜单栏
+  previousRoute: router.currentRoute.value // 存储当前路由
 })
 //标签状态管理
 const TagsStoreId = tagsStore()
@@ -103,7 +104,7 @@ const scrollInit = () => {
 }
 
 // 设置标签
-const setTags = (path: string, fullPath: string) => {
+const setTags = (path: string, fullPath: string, to: any) => {
   // some() 方法会依次执行数组的每个元素
   // 如果有一个元素满足条件，则表达式返回true , 剩余的元素不会再执行检测
   // 如果没有满足条件的元素，则返回false
@@ -111,21 +112,37 @@ const setTags = (path: string, fullPath: string) => {
     return item.fullPath === fullPath
   })
   if (!isExist) {
-    if (TagsStoreId.tagsList.length >= 50) {
-      TagsStoreId.delTagsItem({ index: 0 })
+    // 判断当前路由切换是否不需要新建标签 比较上一个路由path是否和当前路由相同 并且 keepTags=true
+    if (to && state.previousRoute && to.meta.keepTags && path === state.previousRoute.path) {
+        // 找到当前标签的索引
+        let index = TagsStoreId.tagsList.findIndex((item) => item.fullPath === state.previousRoute.fullPath);
+        if (index !== -1) {
+          TagsStoreId.tagsList[index] = ({
+            path: path,
+            fullPath: fullPath,
+            title: router.currentRoute.value.meta.title as string,
+            name: router.currentRoute.value.name as string
+          })
+        }
+    } else {
+      // 新建标签tabs
+      if (TagsStoreId.tagsList.length >= 50) {
+        TagsStoreId.delTagsItem({ index: 0 })
+      }
+      TagsStoreId.setTagsItem({
+        path: path,
+        fullPath: fullPath,
+        title: router.currentRoute.value.meta.title as string,
+        name: router.currentRoute.value.name as string
+      })
+      scrollInit()
     }
-    TagsStoreId.setTagsItem({
-      path: path,
-      fullPath: fullPath,
-      title: router.currentRoute.value.meta.title as string,
-      name: router.currentRoute.value.name as string
-    })
-    scrollInit()
   }
   // else {
   // reloadRouter()
   // }
 }
+
 
 // 设置加入缓存
 const toKeepAlive = (to: object) => {
@@ -228,14 +245,24 @@ const handleTags = (command: string) => {
 watch(
   () => router.currentRoute.value,
   (to: any) => {
-    setTags(to.path, to.fullPath)
+    // debugger
+    // true：保持路由在当前标签，否则新建标签
+    // if (to.meta.keepTags) {
+    //   currentTags(to.path, to.fullPath)
+    // } else {
+    //   setTags(to.path, to.fullPath)
+    //   toKeepAlive(to)
+    // }
+    setTags(to.path, to.fullPath, to)
     toKeepAlive(to)
+    state.previousRoute = to // Update the previous route
   },
   { immediate: true }
 )
 
 // vue组件初始化之后-执行
 onMounted(() => {
+  // debugger
   setTags(router.currentRoute.value.path, router.currentRoute.value.fullPath)
   toKeepAlive(router.currentRoute.value)
 })
