@@ -36,7 +36,7 @@
             <router-view v-slot="{ Component }" v-if="state.isRouterViewAlive">
               <!-- <transition name="fade-transform" mode="out-in"> -->
               <keep-alive :include="TagsStoreId.keepAliveInclude">
-                <component :is="Component" :key="router.currentRoute.value.fullPath"/>
+                <component :is="Component" :key="router.currentRoute.value.fullPath" />
               </keep-alive>
               <!-- </transition> -->
             </router-view>

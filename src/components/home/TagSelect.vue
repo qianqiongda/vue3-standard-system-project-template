@@ -114,16 +114,18 @@ const setTags = (path: string, fullPath: string, to: any) => {
   if (!isExist) {
     // 判断当前路由切换是否不需要新建标签 比较上一个路由path是否和当前路由相同 并且 keepTags=true
     if (to && state.previousRoute && to.meta.keepTags && path === state.previousRoute.path) {
-        // 找到当前标签的索引
-        let index = TagsStoreId.tagsList.findIndex((item) => item.fullPath === state.previousRoute.fullPath);
-        if (index !== -1) {
-          TagsStoreId.tagsList[index] = ({
-            path: path,
-            fullPath: fullPath,
-            title: router.currentRoute.value.meta.title as string,
-            name: router.currentRoute.value.name as string
-          })
+      // 找到当前标签的索引
+      let index = TagsStoreId.tagsList.findIndex(
+        (item) => item.fullPath === state.previousRoute.fullPath
+      )
+      if (index !== -1) {
+        TagsStoreId.tagsList[index] = {
+          path: path,
+          fullPath: fullPath,
+          title: router.currentRoute.value.meta.title as string,
+          name: router.currentRoute.value.name as string
         }
+      }
     } else {
       // 新建标签tabs
       if (TagsStoreId.tagsList.length >= 50) {
@@ -142,7 +144,6 @@ const setTags = (path: string, fullPath: string, to: any) => {
   // reloadRouter()
   // }
 }
-
 
 // 设置加入缓存
 const toKeepAlive = (to: object) => {

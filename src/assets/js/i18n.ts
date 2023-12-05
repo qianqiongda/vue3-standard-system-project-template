@@ -21,6 +21,6 @@ export function translateLang(text: string, variables: Record<string, any> = {})
  * ****/
 export function translateConfigObjLang(path: string) {
   const { te, tm } = useI18n()
-  if (te(`configObject.${path}`)) return tm(`configObject.${path}`) as object;
+  if (te(`configObject.${path}`)) return tm(`configObject.${path}`) as object
   return path
 }

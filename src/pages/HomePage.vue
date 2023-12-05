@@ -2,17 +2,24 @@
   <div class="box">
     <!-- <p class="title">{{ t('home.welcome') }}</p> -->
     <p class="title">国际化获取文本:{{ translateLang('欢迎登录机器人学习平台') }}</p>
-    <p class="title">国际化变量传输:{{ translateLang('本次共成功撤销{successCount}条订单，{failCount}条订单撤销失败', {successCount: 1000,failCount: 20}) }}</p>
+    <p class="title">
+      国际化变量传输:{{
+        translateLang('本次共成功撤销{successCount}条订单，{failCount}条订单撤销失败', {
+          successCount: 1000,
+          failCount: 20
+        })
+      }}
+    </p>
     <p class="title">国际化获取对象:{{ translateConfigObjLang('aaa.b') }}</p>
     <el-select v-model="state.selectValue">
-        <el-option
-          v-for="item in translateConfigObjLang('aaa.b')"
-          :key="item.value"
-          :value="item.value"
-          :label="item.name"
-        />
+      <el-option
+        v-for="item in translateConfigObjLang('aaa.b')"
+        :key="item.value"
+        :value="item.value"
+        :label="item.name"
+      />
     </el-select>
-    <p>{{state.selectValue}}</p>
+    <p>{{ state.selectValue }}</p>
     <el-config-provider>
       <el-table mb-1 :data="[]" />
       <el-pagination :total="100" />
@@ -50,7 +57,7 @@
 <script setup lang="ts">
 // import { useI18n } from 'vue-i18n'
 // const { t } = useI18n()
-import { reactive} from 'vue'
+import { reactive } from 'vue'
 import { translateLang, translateConfigObjLang } from '@/assets/js/i18n'
 // 状态管理
 const state = reactive({

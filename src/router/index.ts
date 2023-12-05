@@ -49,7 +49,7 @@ const router = createRouter({
     {
       path: '/',
       component: layoutBox,
-      meta: { ...defaultMeta, title: '数据集中心'},
+      meta: { ...defaultMeta, title: '数据集中心' },
       children: [
         {
           path: '/DataSetCenter',
@@ -61,13 +61,13 @@ const router = createRouter({
           path: '/DataSourceConfigure',
           name: 'DataSourceConfigure',
           component: () => import('@/pages/DataSetCenter/DataSourceConfigure.vue'),
-          meta: { ...defaultMeta, title: '数据源配置'}
+          meta: { ...defaultMeta, title: '数据源配置' }
         },
         {
           path: '/AddDataSet',
           name: 'AddDataSet',
           component: () => import('@/pages/DataSetCenter/AddDataSet.vue'),
-          meta: { ...defaultMeta, title: '添加数据集'}
+          meta: { ...defaultMeta, title: '添加数据集' }
         },
         {
           path: '/ViewDataSet',

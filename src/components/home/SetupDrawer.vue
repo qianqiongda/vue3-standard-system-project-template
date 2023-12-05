@@ -76,7 +76,7 @@ const themeArr = ref([
   // { name: '纯黑', value: 'black' },
   { name: '绿色', value: 'green' },
   { name: '紫色', value: 'purple' },
-  { name: '红色', value: 'red' },
+  { name: '红色', value: 'red' }
 ])
 
 // 布局切换

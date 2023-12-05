@@ -43,16 +43,16 @@ import type { TabsPaneContext } from 'element-plus'
 const router = useRouter()
 const routers = useRoute()
 
-const activeName = ref('first')
+const activeName = ref('')
 
 const handleClick = (tab: TabsPaneContext, event: Event) => {
   console.log(tab.props.name, event)
-  router.push({ path: '/DataSetCenter', query: {id: routers.query.id, tab: tab.props.name}})
+  router.push({ path: '/DataSetCenter', query: { id: routers.query.id, tab: tab.props.name } })
 }
 
 onMounted(() => {
   console.log('数据集中心')
-  activeName.value = routers.query.tab
+  activeName.value = routers.query.tab || 'first'
 })
 </script>
 
