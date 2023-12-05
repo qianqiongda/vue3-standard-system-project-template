@@ -28,7 +28,7 @@ import { themeStore } from '@/stores/theme'
 // 主题状态管理
 const themeStoreId = themeStore()
 // 路由
-const router = useRoute()
+const route = useRoute()
 
 // 状态管理
 const state = reactive({
@@ -37,7 +37,7 @@ const state = reactive({
 
 // URL携带UserLoginToken-直接登录
 const initLogin = async () => {
-  const token = router.query.UserLoginToken as string
+  const token = route.query.UserLoginToken as string
   if (token) {
     utils.setCookie('UserLoginToken', token, '720') // 设置登录token过期时间一个月，相当于交给后端去判断token是否过期
     const params = {

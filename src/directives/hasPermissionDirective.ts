@@ -9,7 +9,6 @@ const hasPermissionDirective: Directive<HTMLElement> = {
     const { path } = router.currentRoute.value
     const pathUrl = value[1] ? value[1] : path
     const getChildrenArr = Utils.getChildrenPower(pathUrl) as any
-    console.log(getChildrenArr)
     if (getChildrenArr) {
       let hasPermissions = false
       try {

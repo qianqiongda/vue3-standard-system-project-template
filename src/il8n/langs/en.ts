@@ -20,6 +20,7 @@ export default {
     }
   },
   langI18n: {
-    欢迎登录机器人学习平台: 'Welcome to the robot learning platform'
+    '欢迎登录机器人学习平台': 'Welcome to the robot learning platform',
+    '本次共成功撤销{successCount}条订单，{failCount}条订单撤销失败': '本次共成功撤销{successCount}条订单，{failCount}条订单撤销失败'
   }
 }
