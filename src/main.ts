@@ -12,7 +12,7 @@ import './assets/css/base.scss'
 // import './assets/css/transition.scss'
 import './assets/font/iconfont.css'
 
-import { setupI18n } from '@/il8n/il8n'
+import { setupI18n } from '@/i18n/i18n'
 import directives from './directives'
 
 const app = createApp(App)

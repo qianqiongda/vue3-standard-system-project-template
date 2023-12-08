@@ -25,7 +25,9 @@
       <el-pagination :total="100" />
     </el-config-provider>
 
-    <el-row class="mb-4">
+    <el-button type="primary" @click="open">显示</el-button>
+
+    <!-- <el-row class="mb-4">
       <el-button>Default</el-button>
       <el-button type="primary">Primary</el-button>
       <el-button type="success">Success</el-button>
@@ -50,7 +52,7 @@
       <el-button type="info" round>Info</el-button>
       <el-button type="warning" round>Warning</el-button>
       <el-button type="danger" round>Danger</el-button>
-    </el-row>
+    </el-row> -->
   </div>
 </template>
 
@@ -58,11 +60,29 @@
 // import { useI18n } from 'vue-i18n'
 // const { t } = useI18n()
 import { reactive } from 'vue'
-import { translateLang, translateConfigObjLang } from '@/assets/js/i18n'
+import { translateLang, translateConfigObjLang } from '@/i18n'
 // 状态管理
 const state = reactive({
   selectValue: ''
 })
+
+// 方法
+const open = () => {
+  console.log('open')
+  const text = translateLang('欢迎登录机器人学习平台')
+  console.log(text)
+  // ElMessageBox.alert('This is a message', 'Title', {
+  //   // if you want to disable its autofocus
+  //   // autofocus: false,
+  //   confirmButtonText: 'OK',
+  //   callback: (action: Action) => {
+  //     ElMessage({
+  //       type: 'info',
+  //       message: `action: ${action}`,
+  //     })
+  //   },
+  // })
+}
 </script>
 
 <style lang="scss" scoped>
@@ -75,3 +95,4 @@ const state = reactive({
   }
 }
 </style>
+@/i18n

@@ -13,6 +13,7 @@ const localeData = {
   messages, // 一个语言包对象，简单
   globalInjection: true
 }
+export const i18n = createI18n(localeData)
 // setup i18n instance with glob
 export const setupI18n = {
   install(app: App) {
