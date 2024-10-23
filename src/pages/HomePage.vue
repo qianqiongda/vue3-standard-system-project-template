@@ -95,4 +95,3 @@ const open = () => {
   }
 }
 </style>
-@/i18n

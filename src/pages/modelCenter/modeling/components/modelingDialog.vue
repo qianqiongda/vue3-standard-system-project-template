@@ -44,7 +44,7 @@ export default {
     }
   },
   watch: {
-    dialogVisible(val, oldVal) {
+    dialogVisible(val) {
       this.visible = val
     }
   },
