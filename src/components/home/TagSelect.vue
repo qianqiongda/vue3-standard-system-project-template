@@ -155,8 +155,8 @@ const scrollTagToCenter = (fullPath: string) => {
     // 父级元素宽度
     const scrollContent = document.querySelector('#scroll-content') as HTMLElement
     const scrollContentWidth = scrollContent.offsetWidth
-    // 当前标签距离左边距离
-    const currentTag = document.querySelector(`[href="#${fullPath}"]`) as any
+    // 父级元素里面找当前路由标签距离左边距离
+    const currentTag = scrollContent.querySelector(`[href="#${fullPath}"]`) as any
     const offsetLeft = currentTag.parentElement.offsetLeft
     if (state.scroll) {
       if (scrollContentWidth - offsetLeft < scrollContentWidth / 2) { // 全部标签总长度 - 要跳转标签位置 < 滚动框一半时，滚动至最右边
