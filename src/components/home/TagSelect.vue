@@ -5,7 +5,7 @@
     <div class="tags-box">
       <div class="scroll-wrapper" ref="personWrap">
         <!-- BScroll构造函数传入的盒子元素 -->
-        <ul class="scroll-content">
+        <ul class="scroll-content" id="scroll-content">
           <!-- 内层盒子元素，必须为inline-block -->
           <li
             class="tags-li rel"
@@ -73,8 +73,8 @@ const handleVisibleChange = (val: boolean) => {
 }
 
 // 初始化滚动
-const personWrap = ref('personWrap')
-const scrollInit = () => {
+const personWrap = ref('personWrap') // 获取滚动父级DOM元素
+const scrollInit = (toRight: boolean) => {
   nextTick(() => {
     if (!state.scroll) {
       state.scroll = new BScroll(personWrap.value, {
@@ -98,7 +98,9 @@ const scrollInit = () => {
       // 当DOM结构发生改变时应重新计算 BetterScroll 以确保滚动正常工作。
       state.scroll.refresh()
       // 滚动到最右端
-      // this.scroll.scrollTo(this.scroll.maxScrollX, 0)
+      if (toRight) {
+        state.scroll.scrollTo(state.scroll.maxScrollX, 0)
+      }
     }
   })
 }
@@ -140,12 +142,32 @@ const setTags = (path: string, fullPath: string, to: any) => {
         title: router.currentRoute.value.meta.title as string,
         name: router.currentRoute.value.name as string
       })
-      scrollInit()
+      scrollInit(true)
     }
+  } else {
+    scrollTagToCenter(fullPath)
   }
-  // else {
-  // reloadRouter()
-  // }
+}
+
+// 将标签滚动到中间
+const scrollTagToCenter = (fullPath: string) => {
+  nextTick(() => {
+    // 父级元素宽度
+    const scrollContent = document.querySelector('#scroll-content') as HTMLElement
+    const scrollContentWidth = scrollContent.offsetWidth
+    // 当前标签距离左边距离
+    const currentTag = document.querySelector(`[href="#${fullPath}"]`) as any
+    const offsetLeft = currentTag.parentElement.offsetLeft
+    if (state.scroll) {
+      if (scrollContentWidth - offsetLeft < scrollContentWidth / 2) { // 全部标签总长度 - 要跳转标签位置 < 滚动框一半时，滚动至最右边
+        state.scroll.scrollTo(state.scroll.maxScrollX, 0)
+      } else if (offsetLeft < scrollContentWidth / 2) { // 要跳转标签位置 < 滚动框一半时，滚动至最左边
+        state.scroll.scrollTo(0, 0, 0)
+      } else { // 将标签滚动到中间
+        state.scroll.scrollTo(scrollContentWidth / 2 - offsetLeft, 0)
+      }
+    }
+  })
 }
 
 // 设置加入缓存
@@ -192,7 +214,7 @@ const closeTags = (index: number) => {
   } else {
     router.push('/home')
   }
-  scrollInit()
+  scrollInit(false)
 }
 
 // 操作菜单关闭
@@ -228,7 +250,7 @@ const handleTags = (command: string) => {
     if (router.currentRoute.value.path !== '/home') {
       router.push('/home')
     }
-    scrollInit()
+    scrollInit(false)
   }
   // 关闭其他-保留首页
   if (command === 'other') {
@@ -241,7 +263,7 @@ const handleTags = (command: string) => {
     TagsStoreId.closeTagsOther(curItem)
     const _route: any = router.currentRoute.value
     TagsStoreId.clearOtherKeepAlive(_route)
-    scrollInit()
+    scrollInit(false)
   }
 }
 
