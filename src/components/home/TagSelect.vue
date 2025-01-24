@@ -333,12 +333,17 @@ onMounted(() => {
         .tags-li-icon {
           display: inline-block;
           text-align: center;
-          line-height: 14px;
+          line-height: 10px;
           width: 10px;
-          height: 20px;
-          right: 8px;
-          top: 8px;
-          font-size: 14px;
+          height: 10px;
+          right: 4px;
+          top: 9px;
+          font-size: 13px;
+          border-radius: 10px;
+          padding: 2px;
+        }
+        .tags-li-icon:hover {
+          background-color: #e0e0e0;
         }
       }
       .tags-li-right {
