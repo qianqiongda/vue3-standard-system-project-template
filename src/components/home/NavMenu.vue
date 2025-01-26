@@ -5,13 +5,14 @@
       <div class="nav-menu-box" :class="{ 'nav-menu-box-horizontal': props.mode === 'horizontal' }">
         <div class="logo_box flex_row flex_center" v-on:click="linkHome()">
           <img class="logo" src="../../assets/imgs/logo.png" alt="logo" />
-          <p class="project_name" v-if="!state.isCollapse">机器人学习平台</p>
+          <p class="project_name" v-if="!state.isCollapse">{{sysName}}</p>
         </div>
         <!-- S横向配置 占位符-->
-        <div :class="{ 'flex-grow': props.mode === 'horizontal' }" />
+        <!-- <div :class="{ 'flex-grow': props.mode === 'horizontal' }" /> -->
         <!-- E横向配置 占位符-->
         <el-menu
           class="nav-menu"
+          :class="{ 'ml50': props.mode === 'horizontal' }"
           :default-active="state.currentPath"
           :collapse="state.isCollapse"
           router
@@ -24,34 +25,46 @@
           :active-text-color="state.menuActiveTextColor"
         >
           <template v-for="(item, index) in state.menuList">
-            <!-- 一级带url可跳转 -->
-            <template v-if="item.rightType === 2 && item?.rightUrl">
+            <!-- 一级 菜单权限并且携带url可跳转 -->
+            <template v-if="item.rightType === 1 && item.rightUrl && item.treeData.length === 0">
               <el-menu-item :key="item.id" :index="item.rightUrl">
                 <i :class="`${getMenuIcon(item.rightUrl)}`"></i>
-                <template #title>{{ item.rightName }}</template>
+                <span class="ml5 menu-name-1" :title="item.rightName">{{ item.rightName }}</span>
               </el-menu-item>
             </template>
-
+            <!-- 二级菜单 -->
             <template v-else>
               <el-sub-menu :index="index + ''" :key="index + ''" popper-class="nav-menu_popper">
+                <!-- 二级菜单标题 -->
                 <template #title>
                   <i :class="`${getMenuIcon(item.rightUrl)}`"></i>
-                  <span class="ml10 menu-name-1" :title="item.rightName">{{ item.rightName }}</span>
+                  <span class="ml5 menu-name-1" :title="item.rightName">{{ item.rightName }}</span>
                 </template>
-                <!-- <el-menu-item-group> -->
-                <el-menu-item
-                  v-for="itemChild in item.treeData"
-                  :key="itemChild.id"
-                  :index="itemChild.rightUrl"
-                >
-                  <span class="menu-name-1-1" :title="itemChild.rightName">{{
-                    itemChild.rightName
-                  }}</span>
-                </el-menu-item>
-                <!-- <template #title><span>Group One</span></template>
-                        <el-menu-item index="1-1">item one</el-menu-item>
-                        <el-menu-item index="1-2">item two</el-menu-item> -->
-                <!-- </el-menu-item-group> -->
+                <!-- 处理二级菜单的子项 -->
+                <template v-for="itemChild in item.treeData">
+                  <!-- 如果存在三级菜单：判断如果类似是按钮 并且 treeData长度 > 0 -->
+                  <template v-if="itemChild.rightType === 2 && itemChild.treeData && itemChild.treeData.length > 0">
+                    <el-sub-menu :index="itemChild.id + ''" :key="itemChild.id + ''">
+                      <template #title>
+                        <span class="menu-name-1-1" :title="itemChild.rightName">{{itemChild.rightName}}</span>
+                      </template>
+                      <!-- 三级菜单的子项 -->
+                      <el-menu-item v-for="itemGrandChild in itemChild.treeData" :key="itemGrandChild.id" :index="itemGrandChild.rightUrl">
+                        <template v-if="itemGrandChild.rightType === 1">
+                          <span class="menu-name-1-1-1" :title="itemGrandChild.rightName">{{itemGrandChild.rightName}}</span>
+                        </template>
+                      </el-menu-item>
+                    </el-sub-menu>
+                  </template>
+                  <!-- 如果没有三级菜单，正常显示二级菜单的子项 -->
+                  <template v-else>
+                    <el-menu-item :key="itemChild.id" :index="itemChild.rightUrl">
+                    <template v-if="itemChild.rightType === 1">
+                      <span class="menu-name-1-1" :title="itemChild.rightName">{{itemChild.rightName}}</span>
+                    </template>
+                    </el-menu-item>
+                  </template>
+                </template>
               </el-sub-menu>
             </template>
           </template>
@@ -62,6 +75,7 @@
 </template>
 
 <script setup lang="ts">
+import { sysName } from '@/globalSettings'
 import { menuStore } from '@/stores/menuStore'
 import { themeStore } from '@/stores/theme'
 import { reactive, onMounted, computed, watch } from 'vue'
@@ -97,9 +111,9 @@ const state = reactive({
   // 数组转字符串的权限树
   menuPaths: '',
   iconRightNameMap: {
-    '/DataCenter': 'caidan',
-    '/FeatureFilterCenter': 'shuju',
-    '/ModelingCenter': 'yewujianmogongcheng'
+    '/home': 'home',
+    'OperationManagement': 'OperationManagement',
+    'ServiceConfiguration': 'ServiceConfiguration'
   } as iconRightNameMap,
   isCollapse: computed(() => {
     return MenuStoreId.isHideFullNavMenu
@@ -200,12 +214,15 @@ onMounted(() => {
 .nav-menu-box-horizontal {
   display: flex;
   flex-direction: row;
-}
-:deep(.el-menu--horizontal) {
-  border-bottom: 0;
-}
-:deep(.el-menu--horizontal > .el-sub-menu .el-sub-menu__title) {
-  border-bottom: 0;
+  :deep(.el-menu--horizontal) {
+    border-bottom: 0;
+  }
+  :deep(.el-menu--horizontal>.el-menu-item.is-active) {
+    border-bottom: 0;
+  }
+  :deep(.el-menu--horizontal > .el-sub-menu .el-sub-menu__title) {
+    border-bottom: 0;
+  }
 }
 // .nav-menu {
 //   @include background_color("background-color");
