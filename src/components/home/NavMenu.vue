@@ -26,7 +26,7 @@
         >
           <template v-for="(item, index) in state.menuList">
             <!-- 一级 菜单权限并且携带url可跳转 -->
-            <template v-if="item.rightType === 1 && item.rightUrl && item.treeData.length === 0">
+            <template v-if="item.rightType === 1 && item.rightUrl && item.treeData.length === 0 && MenuController(item)">
               <el-menu-item :key="item.id" :index="item.rightUrl">
                 <i :class="`${getMenuIcon(item.rightUrl)}`"></i>
                 <span class="ml5 menu-name-1" :title="item.rightName">{{ item.rightName }}</span>
@@ -44,20 +44,22 @@
                 <template v-for="itemChild in item.treeData">
                   <!-- 如果存在三级菜单：判断如果类似是按钮 并且 treeData长度 > 0 -->
                   <template v-if="itemChild.rightType === 2 && itemChild.treeData && itemChild.treeData.length > 0">
-                    <el-sub-menu :index="itemChild.id + ''" :key="itemChild.id + ''">
+                    <el-sub-menu :index="itemChild.id + ''" :key="itemChild.id + ''" v-if="MenuController(itemChild)">
                       <template #title>
                         <span class="menu-name-1-1" :title="itemChild.rightName">{{itemChild.rightName}}</span>
                       </template>
                       <!-- 三级菜单的子项 -->
-                      <el-menu-item v-for="itemGrandChild in itemChild.treeData" :key="itemGrandChild.id" :index="itemGrandChild.rightUrl">
-                        <template v-if="itemGrandChild.rightType === 1">
-                          <span class="menu-name-1-1-1" :title="itemGrandChild.rightName">{{itemGrandChild.rightName}}</span>
-                        </template>
-                      </el-menu-item>
+                      <template v-for="itemGrandChild in itemChild.treeData" :key="itemGrandChild.id">
+                        <el-menu-item :index="itemGrandChild.rightUrl" v-if="MenuController(itemGrandChild)">
+                          <template v-if="itemGrandChild.rightType === 1">
+                            <span class="menu-name-1-1-1" :title="itemGrandChild.rightName">{{itemGrandChild.rightName}}</span>
+                          </template>
+                        </el-menu-item>
+                      </template>
                     </el-sub-menu>
                   </template>
                   <!-- 如果没有三级菜单，正常显示二级菜单的子项 -->
-                  <template v-else>
+                  <template v-else-if="MenuController(itemChild)">
                     <el-menu-item :key="itemChild.id" :index="itemChild.rightUrl">
                     <template v-if="itemChild.rightType === 1">
                       <span class="menu-name-1-1" :title="itemChild.rightName">{{itemChild.rightName}}</span>
@@ -107,7 +109,7 @@ const state = reactive({
   menuLoading: false,
   currentPath: '',
   menuList: [] as Menu[],
-  routesList: [],
+  routesList: router.getRoutes(),
   // 数组转字符串的权限树
   menuPaths: '',
   iconRightNameMap: {
@@ -129,18 +131,18 @@ const state = reactive({
   })
 })
 
-// 隐藏不需要显示的左端菜单
-// const getHideLeftNav = (path: string) => {
-//   if (!path) {
-//     return true
-//   }
-//   const _routes = state.routesList
-//   for (let i = 0; i < _routes.length; i++) {
-//     if (path === _routes[i].path) {
-//       return !_routes[i].meta.hideLeftNav
-//     }
-//   }
-// }
+// 菜单显示/隐藏控制器
+const MenuController = (item: any) => {
+  if (!item.rightUrl) {
+    return true
+  }
+  const _routes = state.routesList
+  for (let i = 0; i < _routes.length; i++) {
+    if (item.rightUrl === _routes[i].path) {
+      return _routes[i].meta.isShow
+    }
+  }
+}
 
 // 跳转到首页
 const linkHome = () => {

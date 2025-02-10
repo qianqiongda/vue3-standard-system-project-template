@@ -3,6 +3,7 @@
  * title： 字符串   desc：页面标题配置
  * keepAlive: 布尔值  desc：当前页面是否加入缓存  vue3的页面的文件名name就是文件名（例如：AddOrViewDataSet.vue文件  name默认是 AddOrViewDataSet）
  * keepTags: 布尔值   desc：配置成true之后，路由从当前路由跳转至当前路由 不新建tab
+ * isShow: 布尔值     desc：是否显示在菜单栏
  * ***/
 import { createRouter, createWebHashHistory, type RouteMeta } from 'vue-router'
 // 定义路由 元信息的 类型
@@ -17,7 +18,8 @@ declare module 'vue-router' {
 const defaultMeta: RouteMeta = {
   title: '',
   keepAlive: false,
-  keepTags: false
+  keepTags: false,
+  isShow: true
 }
 const layoutBox = () => import('@/components/layoutBox/index.vue')
 const router = createRouter({
