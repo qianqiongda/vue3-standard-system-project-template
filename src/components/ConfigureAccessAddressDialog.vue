@@ -34,7 +34,7 @@
 <script setup lang="ts">
 import { reactive, watch, ref, onMounted } from 'vue'
 import { ElMessage, type FormInstance } from 'element-plus'
-import Api from '@/api/UserCenter'
+// import Api from '@/api/UserCenter'
 // 参数管理
 const props = defineProps({
   addressDialogVisible: {
@@ -67,16 +67,16 @@ const submitForm = (formName: FormInstance | undefined) => {
   formName.validate((valid) => {
     if (valid) {
       $emit('update:addressDialogVisible', false)
-      const params = {
-        userAccessUrl: state.ruleForm.userAccessUrl
-      }
-      Api.saveUserAccessConf(params).then((res: any) => {
-        if (res.code === 0) {
-          ElMessage.success({ message: res.msg })
-        } else {
-          ElMessage({ message: res.msg, type: 'error' })
-        }
-      })
+      // const params = {
+      //   userAccessUrl: state.ruleForm.userAccessUrl
+      // }
+      // Api.saveUserAccessConf(params).then((res: any) => {
+      //   if (res.code === 0) {
+      //     ElMessage.success({ message: res.msg })
+      //   } else {
+      //     ElMessage({ message: res.msg, type: 'error' })
+      //   }
+      // })
     } else {
       console.log('error submit!')
       return false
