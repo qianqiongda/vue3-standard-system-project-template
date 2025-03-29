@@ -9,9 +9,9 @@
         :rules="rules"
         class="h-loginForm card-box loginform"
       >
-        <h3 class="title flex_row flex_center">
+        <h3 class="title flex_column flex_center">
           <img class="login_logo" src="../assets/imgs/logo.png" alt="logo" />
-          <p class="project_name">机器人学习平台</p>
+          <p class="project_name">欢迎登录{{sysName}}</p>
         </h3>
         <el-form-item prop="account">
           <el-input
@@ -20,6 +20,7 @@
             auto-complete="off"
             placeholder="请输入账号"
             @keyup.enter="submitForm(ruleFormRef)"
+            class="login_input"
           ></el-input>
         </el-form-item>
         <el-form-item prop="password">
@@ -30,19 +31,20 @@
             auto-complete="off"
             placeholder="请输入密码"
             @keyup.enter="submitForm(ruleFormRef)"
+            class="login_input"
           ></el-input>
         </el-form-item>
         <el-checkbox
+          class="login_check"
           v-model="ruleForm.checked"
           checked
-          style="margin: 0px 0px 35px 0px; float: left; color: #fff"
         >
           记住账号
         </el-checkbox>
         <el-form-item class="mt10" style="width: 100%">
           <el-button
             type="primary"
-            style="width: 100%"
+            class="loginBtn"
             @click="submitForm(ruleFormRef)"
             :disabled="ruleForm.loading"
             :loading="ruleForm.loading"
@@ -60,7 +62,7 @@ import { reactive, onMounted, ref } from 'vue'
 import { ElMessage, type FormInstance, type FormRules } from 'element-plus'
 import { useRouter } from 'vue-router'
 import User from '../api/User'
-import { sysDomainCode } from '@/globalSettings'
+import { sysDomainCode, sysName } from '@/globalSettings'
 import utils from '@/assets/js/utils'
 let router = useRouter()
 
@@ -138,14 +140,16 @@ onMounted(() => {
   z-index: 99;
   /*padding: 10px 25px;*/
   border-radius: 5px;
-  width: 440px;
-  height: 440px;
+  width: 420px;
+  height: 420px;
   position: absolute;
   top: 50%;
-  right: 15%;
-  margin-top: -220px;
+  left: 50%;
+  margin-top: -210px;
+  margin-left: -210px;
   border-radius: 15px;
-  background-color: rgba(42, 48, 78, 0.5);
+  background-image: linear-gradient(120deg, #fefeff, #f7fbfe, #e9f1f8);
+  box-shadow: 0px 40px 40px rgba(0, 0, 0, 0.3);
 }
 .card-box {
   width: 336px;
@@ -159,34 +163,59 @@ onMounted(() => {
   text-align: center;
   .login_logo {
     display: block;
-    width: 58px;
+    width: 68px;
     height: auto;
+    margin-top: 8px;
   }
   .project_name {
-    font-size: 28px;
-    color: #fff;
-    margin-left: 8px;
-    min-width: 120px;
-    font-family: Arial, sans-serif; /* 使用 Arial 字体 */
-    font-weight: bold; /* 字体加粗 */
+    font-size: 20px;
+    color: #545a64;
+    margin: 10px 0 50px;
     text-transform: uppercase; /* 转换为大写字母 */
     letter-spacing: 2px; /* 字间距 */
-    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3); /* 文字阴影 */
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3); /* 文字阴影 */
   }
 }
 #h-loginBox .h-loginForm {
   position: relative;
   z-index: 999;
+  .login_input {
+    height: 44px;
+    border: 1px solid #c7cccf;
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  .login_check {
+    margin: 0px 0px 35px 0px; 
+    float: left; 
+    color: #545a64;
+    :deep(.el-checkbox__label){
+      color: #545a64;
+    }
+    :deep(.el-checkbox__input.is-checked .el-checkbox__inner) {
+      border-color: #2e90b5;
+      background-image: linear-gradient(180deg, #2e90b5, #194f6d);
+    }
+  }
+  .loginBtn {
+    width: 100%;
+    height: 44px;
+    border-radius: 8px;
+    background-image: linear-gradient(180deg, #2e90b5, #194f6d);
+    border-color:#194f6d
+  }
 }
 
 #login_bg {
   width: 100%;
   height: 100%;
   position: fixed;
-  background: #000000 url('../assets/imgs/login_bg.jpg') center center no-repeat;
-  background-size: cover;
+  // background: #000000 url('../assets/imgs/login_bg.jpg') center center no-repeat;
+  // background-size: cover;
+  background-image: linear-gradient(40deg, #84929d, #e0e7ec, #f5f9fd);
   z-index: 0;
   left: 0;
   top: 0;
 }
+
 </style>
