@@ -6,7 +6,6 @@
         {{ state.name }}
         <template #dropdown>
           <el-dropdown-menu>
-            <el-dropdown-item @click="configureAccessAddress">配置访问地址</el-dropdown-item>
             <el-dropdown-item @click="resetPwd">修改密码</el-dropdown-item>
             <el-dropdown-item @click="logout">退出登录</el-dropdown-item>
           </el-dropdown-menu>
@@ -75,10 +74,6 @@
       </template>
     </el-dialog>
     <!-- 修改密码 -->
-    <!--配置访问地址-->
-    <configure-access-address-dialog
-      v-model:addressDialogVisible="state.addressDialogVisible"
-    ></configure-access-address-dialog>
   </div>
 </template>
 
@@ -87,7 +82,6 @@ import { reactive, onMounted, ref } from 'vue'
 import { ElMessage, ElMessageBox, type FormInstance, type FormRules } from 'element-plus'
 import { useRouter } from 'vue-router'
 import User from '@/api/User'
-import ConfigureAccessAddressDialog from '@/components/ConfigureAccessAddressDialog.vue'
 const router = useRouter()
 const validatePassword = (rule: any, value: any, callback: any) => {
   if (value === '') {
@@ -112,7 +106,6 @@ const state = reactive({
   userInfo: '', // 用户基本信息
   name: '', // 用户名称
   dialogVisible: false, // 修改密码弹窗
-  addressDialogVisible: false, // 配置访问地址弹窗
   btnDisabled: false, // 修改密码按钮
   formData: {
     oldPassword: '', // 旧密码
@@ -181,10 +174,6 @@ const submitForm = (formName: FormInstance | undefined) => {
       return false
     }
   })
-}
-// 配置访问地址
-const configureAccessAddress = () => {
-  state.addressDialogVisible = true
 }
 
 // 初始化
