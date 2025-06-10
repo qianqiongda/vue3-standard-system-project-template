@@ -127,7 +127,7 @@ const setTags = (path: string, fullPath: string, to: any) => {
         TagsStoreId.tagsList[index] = {
           path: path,
           fullPath: fullPath,
-          title: router.currentRoute.value.meta.title as string,
+          title: (router.currentRoute.value.query.tabTitle ? router.currentRoute.value.query.tabTitle : router.currentRoute.value.meta.title) as string,
           name: router.currentRoute.value.name as string
         }
       }
@@ -139,7 +139,7 @@ const setTags = (path: string, fullPath: string, to: any) => {
       TagsStoreId.setTagsItem({
         path: path,
         fullPath: fullPath,
-        title: router.currentRoute.value.meta.title as string,
+        title: (router.currentRoute.value.query.tabTitle ? router.currentRoute.value.query.tabTitle : router.currentRoute.value.meta.title) as string,
         name: router.currentRoute.value.name as string
       })
       scrollInit(true)

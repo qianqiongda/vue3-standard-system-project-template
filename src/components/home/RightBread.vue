@@ -7,7 +7,7 @@
       v-for="(record, index) in state.routeMatched"
       :key="index"
     >
-      {{ record.meta.title || record.name }}
+      {{ record.tabTitle || record.meta.title || record.name }}
     </el-breadcrumb-item>
   </el-breadcrumb>
 </template>
@@ -27,6 +27,9 @@ const updateBreadcrumb = () => {
   state.currentPath = route.matched[route.matched.length - 1].path || '/home';
   state.routeMatched = [];
   state.routeMatched.push(...route.matched.filter(record => record.path!== '/home'));
+  if (route.query && route.query.tabTitle) {
+    state.routeMatched[state.routeMatched.length -1].tabTitle = route.query.tabTitle
+  }
 }
 // 监听路由变化
 watch(() => route.fullPath, () => {
