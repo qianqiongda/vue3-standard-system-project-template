@@ -16,9 +16,11 @@
             <router-link :to="item.fullPath" class="tags-li-title" :title="item.title">{{
               item.title
             }}</router-link>
-            <span class="abs tags-li-icon" @click="closeTags(index)" v-if="item.path !== '/home'"
-              ><i><Close /></i
-            ></span>
+            <span class="abs tags-li-icon" @click="closeTags(index)" v-if="item.path !== '/home'">
+              <el-icon :size="10">
+                <Close />
+              </el-icon>
+            </span>
           </li>
         </ul>
       </div>
