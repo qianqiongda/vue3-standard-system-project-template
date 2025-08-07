@@ -59,8 +59,8 @@ const state = reactive({
 // 布局数据
 const layoutArr = ref([
   { name: '纵向', value: 'vertical' },
-  { name: '横向', value: 'horizontal' }
-  // { name: '分栏', value: 'column' }
+  { name: '横向', value: 'horizontal' },
+  { name: '分栏', value: 'column' }
 ])
 // 主题数据
 const themeArr = ref([

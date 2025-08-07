@@ -4,7 +4,8 @@ import utils from '@/assets/js/utils'
 
 export const menuStore = defineStore('menuId', {
   state: () => ({
-    isHideFullNavMenu: false // 菜单状态栏-收-缩
+    isHideFullNavMenu: false, // 菜单状态栏-收-缩
+    columnMenuList: [] // 分栏布局-左端-菜单列表
   }),
   // Getter 完全等同于 Store 状态的 计算值
   getters: {
@@ -21,6 +22,9 @@ export const menuStore = defineStore('menuId', {
     updateIsShowFullNavMenu(data: boolean) {
       utils.setLocalStorage('isHideFullNavMenu', data)
       this.isHideFullNavMenu = data
+    },
+    updateColumnMenuList(data: any) {
+      this.columnMenuList = data
     }
   }
 })

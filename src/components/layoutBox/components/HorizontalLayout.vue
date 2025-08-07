@@ -5,7 +5,8 @@
       <el-header class="header-box">
         <section class="panel-top">
           <el-row>
-            <el-col :span="18">
+            <el-col :span="18" class="flex_row">
+              <ProjectLogo mode="horizontal"></ProjectLogo>
               <NavMenu mode="horizontal" class="nav_menu_box"></NavMenu>
             </el-col>
             <el-col :span="6">
@@ -49,6 +50,7 @@
 import { reactive, provide, computed, nextTick } from 'vue'
 import UserName from '@/components/home/UserName.vue'
 import FullScreen from '@/components/home/FullScreen.vue'
+import ProjectLogo from '@/components/home/ProjectLogo.vue'
 import SetupDrawer from '@/components/home/SetupDrawer.vue'
 import MessagePrompt from '@/components/home/MessagePrompt.vue'
 import LangSelect from '@/components/home/LangSelect.vue'
@@ -98,7 +100,7 @@ provide('reloadRouter', reloadRouter)
   top: 0;
   width: 100%;
   .panel-top {
-    padding: 2px 5%;
+    padding: 2px 1%;
     height: 56px;
     color: #c0ccda;
     margin: 0 auto;
@@ -109,18 +111,19 @@ provide('reloadRouter', reloadRouter)
     @include font_color('fontColor');
   }
   .nav_menu_box {
-    margin-top: -1px;
+    margin: -2px 0 0 30px;
   }
   .panel-tags {
     background: #fff;
-    box-shadow: 0 2px 2px #ddd;
-    padding: 0 5%;
+    // box-shadow: 0 2px 2px #ddd;
+    border-bottom: 1px solid #f0f0f0;
+    padding: 0 1% 2px 1%;
     text-align: left;
   }
 }
 
 .main-box {
-  padding: 115px 5% 0 5%;
+  padding: 115px 1% 0 1%;
   margin-bottom: 15px;
   display: inline-block;
 }

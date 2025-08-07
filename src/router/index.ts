@@ -51,19 +51,13 @@ const router = createRouter({
     {
       path: '/',
       component: layoutBox,
-      meta: { ...defaultMeta, title: '数据集中心' },
+      meta: { ...defaultMeta, title: '资金方管理' },
       children: [
         {
-          path: '/DataSetCenter',
-          name: 'DataSetCenter',
-          component: () => import('@/pages/DataSetCenter/DataSetCenter.vue'),
-          meta: { ...defaultMeta, title: '数据集中心', keepTags: true }
-        },
-        {
-          path: '/DataSourceConfigure',
-          name: 'DataSourceConfigure',
-          component: () => import('@/pages/DataSetCenter/DataSourceConfigure.vue'),
-          meta: { ...defaultMeta, title: '数据源配置' }
+          path: '/FundingPartyList',
+          name: 'FundingPartyList',
+          component: () => import('@/pages/DemoPages/DemoList.vue'),
+          meta: { ...defaultMeta, title: '资金方列表', keepTags: true }
         }
       ]
     },

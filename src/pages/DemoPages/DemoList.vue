@@ -1,7 +1,7 @@
-<!--数据集中心-->
+<!--资金方列表-->
 <template>
   <div>
-    <p>数据集中心</p>
+    <p>资金方列表</p>
   </div>
 </template>
 
@@ -11,7 +11,6 @@
 // import type { TabsPaneContext } from 'element-plus'
 // const router = useRouter()
 // const routers = useRoute()
-
 // const activeName = ref('')
 
 // const handleClick = (tab: TabsPaneContext, event: Event) => {
@@ -20,8 +19,6 @@
 // }
 
 // onMounted(() => {
-//   console.log('数据集中心')
-//   activeName.value = routers.query.tab || 'first'
 // })
 </script>
 <style lang="scss" scoped>

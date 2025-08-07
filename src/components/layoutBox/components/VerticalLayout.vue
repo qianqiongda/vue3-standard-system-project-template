@@ -4,6 +4,7 @@
     <el-container>
       <el-aside class="nav-left" :class="{ 'hide-nav-left': MenuStoreId.isHideFullNavMenu }">
         <section>
+          <ProjectLogo mode="vertical"></ProjectLogo>
           <NavMenu mode="vertical"></NavMenu>
         </section>
       </el-aside>
@@ -72,6 +73,7 @@ import RightBread from '@/components/home/RightBread.vue'
 import ShrinkButton from '@/components/home/ShrinkButton.vue'
 import UserName from '@/components/home/UserName.vue'
 import FullScreen from '@/components/home/FullScreen.vue'
+import ProjectLogo from '@/components/home/ProjectLogo.vue'
 import SetupDrawer from '@/components/home/SetupDrawer.vue'
 import MessagePrompt from '@/components/home/MessagePrompt.vue'
 import LangSelect from '@/components/home/LangSelect.vue'
@@ -161,8 +163,9 @@ provide('reloadRouter', reloadRouter)
   }
   .panel-tags {
     background: #fff;
-    box-shadow: 0 2px 2px #ddd;
-    padding: 0 30px 0 15px;
+    // box-shadow: 0 2px 2px #ddd;
+    border-bottom: 1px solid #f0f0f0;
+    padding: 0 30px 2px 15px;
     z-index: 3000;
   }
 }

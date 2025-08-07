@@ -7,12 +7,13 @@
         ref="ruleFormRef"
         :model="ruleForm"
         :rules="rules"
-        class="h-loginForm card-box loginform"
+        class="h-loginForm loginform"
       >
-        <h3 class="title flex_column flex_center">
-          <img class="login_logo" src="../assets/imgs/logo.png" alt="logo" />
-          <p class="project_name">欢迎登录{{sysName}}</p>
-        </h3>
+        <div class="login-header flex_column flex_center">
+          <img class="login-logo" src="../assets/imgs/logo.png" alt="logo" />
+          <p class="project-name">{{sysName}}</p>
+          <p class="welcome-text">安全 · 高效 · 智能</p>
+        </div>
         <el-form-item prop="account">
           <el-input
             name="account"
@@ -44,13 +45,14 @@
         <el-form-item class="mt10" style="width: 100%">
           <el-button
             type="primary"
-            class="loginBtn"
+            class="login-btn"
             @click="submitForm(ruleFormRef)"
             :disabled="ruleForm.loading"
             :loading="ruleForm.loading"
             >登录</el-button
           >
         </el-form-item>
+        <div class="hint-text">推荐使用Chrome浏览器访问本系统</div>
       </el-form>
     </div>
     <div id="login_bg"></div>
@@ -138,42 +140,49 @@ onMounted(() => {
 <style lang="scss" scoped>
 .loginBox {
   z-index: 99;
-  /*padding: 10px 25px;*/
-  border-radius: 5px;
-  width: 420px;
-  height: 420px;
   position: absolute;
   top: 50%;
   left: 50%;
-  margin-top: -210px;
+  margin-top: -250px;
   margin-left: -210px;
   border-radius: 15px;
-  background-image: linear-gradient(120deg, #fefeff, #f7fbfe, #e9f1f8);
-  box-shadow: 0px 40px 40px rgba(0, 0, 0, 0.3);
-}
-.card-box {
-  width: 336px;
-  margin: 0 auto;
-  padding-top: 50px;
+  background-color: rgba(255, 255, 255, 0.05);
+  width: 100%;
+  max-width: 380px;
+  padding: 20px 40px 30px;
+  border-radius: 20px;
+  background: rgba(16, 33, 54, 0.7);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(64, 158, 255, 0.2);
+  box-shadow: 0 8px 32px rgba(0, 60, 136, 0.3),
+              0 0 40px rgba(0, 140, 255, 0.1) inset;
 }
 
-.title {
-  height: 73px;
+.login-header {
   margin: 0px auto 30px;
   text-align: center;
-  .login_logo {
+  .login-logo {
     display: block;
-    width: 68px;
+    width: 80px;
     height: auto;
-    margin-top: 8px;
+    margin: 20px 0 0 0;
   }
-  .project_name {
-    font-size: 20px;
-    color: #545a64;
-    margin: 10px 0 50px;
-    text-transform: uppercase; /* 转换为大写字母 */
-    letter-spacing: 2px; /* 字间距 */
-    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3); /* 文字阴影 */
+  .project-name {
+    margin-top: 20px;
+    font-size: 24px;
+    font-weight: 600;
+    background: linear-gradient(90deg, #e0f0ff, #4facfe);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+  }
+  .welcome-text {
+    font-size: 16px;
+    color: #a0c8ff;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 300;
   }
 }
 #h-loginBox .h-loginForm {
@@ -181,28 +190,73 @@ onMounted(() => {
   z-index: 999;
   .login_input {
     height: 44px;
-    border: 1px solid #c7cccf;
-    border-radius: 8px;
+    // border: 1px solid #c7cccf;
+    border-radius: 4px;
     overflow: hidden;
+    :deep(.el-input__wrapper) {
+      border-radius: 4px;
+      background-color: rgba(12, 26, 44, 0.7);
+      border: 1px solid rgba(64, 158, 255, 0.2);
+      box-shadow: 0 8px 32px rgba(0, 60, 136, 0.3), 0 0 40px rgba(0, 140, 255, 0.1) inset;
+      input {
+        color:#e0f0ff;
+      }
+      
+    }
   }
   .login_check {
-    margin: 0px 0px 35px 0px; 
+    margin: 0px 0px 20px 0px; 
     float: left; 
     color: #545a64;
     :deep(.el-checkbox__label){
-      color: #545a64;
-    }
-    :deep(.el-checkbox__input.is-checked .el-checkbox__inner) {
-      border-color: #2e90b5;
-      background-image: linear-gradient(180deg, #2e90b5, #194f6d);
+      color: #fff;
     }
   }
-  .loginBtn {
+  .login-btn {
     width: 100%;
-    height: 44px;
-    border-radius: 8px;
-    background-image: linear-gradient(180deg, #2e90b5, #194f6d);
-    border-color:#194f6d
+    height: 50px;
+    border-radius: 10px !important;
+    background: linear-gradient(90deg, #1a5cff, #00c6ff) !important;
+    border: none !important;
+    font-size: 16px !important;
+    font-weight: 500 !important;
+    letter-spacing: 1px;
+    transition: all 0.3s ease !important;
+    box-shadow: 0 4px 15px rgba(26, 92, 255, 0.4) !important;
+    position: relative;
+    overflow: hidden;
+  }
+  .login-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 7px 20px rgba(26, 92, 255, 0.6) !important;
+  }
+  .login-btn:active {
+    transform: translateY(1px);
+  }
+  .login-btn::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(255, 255, 255, 0.3),
+      transparent
+    );
+    transition: all 0.6s ease;
+  }
+  .login-btn:hover::after {
+    left: 100%;
+  }
+  .hint-text {
+    text-align: center;
+    font-size: 12px;
+    color: #5a8cbc;
+    margin-top: 20px;
+    letter-spacing: 0.5px;
   }
 }
 
@@ -210,12 +264,11 @@ onMounted(() => {
   width: 100%;
   height: 100%;
   position: fixed;
-  // background: #000000 url('../assets/imgs/login_bg.jpg') center center no-repeat;
-  // background-size: cover;
-  background-image: linear-gradient(40deg, #84929d, #e0e7ec, #f5f9fd);
+  background: linear-gradient(135deg, #0a1929 0%, #0c223a 100%);
   z-index: 0;
   left: 0;
   top: 0;
 }
+
 
 </style>
