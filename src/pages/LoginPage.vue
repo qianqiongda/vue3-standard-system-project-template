@@ -144,7 +144,7 @@ onMounted(() => {
   top: 50%;
   left: 50%;
   margin-top: -250px;
-  margin-left: -210px;
+  margin-left: -230px;
   border-radius: 15px;
   background-color: rgba(255, 255, 255, 0.05);
   width: 100%;
