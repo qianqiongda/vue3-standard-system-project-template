@@ -144,19 +144,29 @@ onMounted(() => {
   top: 50%;
   left: 50%;
   margin-top: -250px;
-  margin-left: -230px;
+  margin-left: -210px;
   border-radius: 15px;
   background-color: rgba(255, 255, 255, 0.05);
   width: 100%;
-  max-width: 380px;
+  max-width: 340px;
   padding: 20px 40px 30px;
   border-radius: 20px;
   background: rgba(16, 33, 54, 0.7);
   backdrop-filter: blur(12px);
   border: 1px solid rgba(64, 158, 255, 0.2);
-  box-shadow: 0 8px 32px rgba(0, 60, 136, 0.3),
-              0 0 40px rgba(0, 140, 255, 0.1) inset;
+  box-shadow: 0 8px 32px rgba(0, 60, 136, 0.3), 0 0 40px rgba(0, 140, 255, 0.1) inset;
+  // transform: translateY(0);
+  // transition: all 0.5s ease;
+  // animation: float 6s ease-in-out infinite;
 }
+// @keyframes float {
+//   0%, 100% {
+//     transform: translateY(0);
+//   }
+//   50% {
+//     transform: translateY(-10px);
+//   }
+// }
 
 .login-header {
   margin: 0px auto 30px;

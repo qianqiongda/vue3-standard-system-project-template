@@ -3,27 +3,15 @@
   <div v-loading="state.menuLoading">
     <el-scrollbar wrap-class="nav-left-scroll">
       <div class="nav-menu-box" :class="{ 'nav-menu-box-column': props.mode === 'column' }">
-        <el-menu
-          class="nav-menu"
-          :default-active="state.currentPath"
-          unique-opened
-          mode="horizontal"
-          :ellipsis="false"
-          :collapse-transition="false"
-          :background-color="state.menuBackgroundColor"
-          :text-color="state.menuTextColor"
-          :active-text-color="state.menuActiveTextColor"
-        >
-          <template v-for="(item, index) in state.menuList" :key="index">
-            <!-- 一级 菜单权限并且携带url可跳转 -->
-            <template v-if="MenuController(item.rightUrl)">
-              <el-menu-item :key="item.id" :index="item.rightUrl" @click="getMeunChildrenData(item, index)">
-                <i :class="`${getMenuIcon(item.rightUrl)}`"></i>
-                <span class="ml5">{{ item.rightName }}</span>
-              </el-menu-item>
-            </template>
+        <div class="level-one-menu-item" v-for="(item, index) in state.menuList" :key="index">
+          <!-- 一级 菜单权限并且携带url可跳转 -->
+          <template v-if="MenuController(item.rightUrl)">
+            <p class="menu-item" :class="{ active: state.activeIndex === index }" :key="item.id" :index="item.rightUrl" @click="getMeunChildrenData(item, index)">
+              <i :class="`${getMenuIcon(item.rightUrl)}`"></i>
+              <span class="ml5">{{ item.rightName }}</span>
+            </p>
           </template>
-        </el-menu>
+        </div>
       </div>
     </el-scrollbar>
   </div>
@@ -57,7 +45,7 @@ interface Menu {
 const state = reactive({
   menuLoading: false,
   currentPath: '',
-  activeIndex: utils.getLocalStorage('ColumnMenuListIndex') || 0, // 当前选中菜单索引
+  activeIndex: 0, // 当前选中菜单索引
   menuList: [] as Menu[],
   routesList: router.getRoutes(),
   // 数组转字符串的权限树
@@ -115,7 +103,7 @@ const MenuController = (rightUrl: string) => {
 const getMeunChildrenData = (item: any, index: number) => {
  if (item.treeData.length > 0) {
   state.activeIndex = index
-  utils.setLocalStorage('ColumnMenuListIndex', index) // 记录当前菜单索引
+  // utils.setLocalStorage('ColumnMenuListIndex', index) // 记录当前菜单索引
   MenuStoreId.updateColumnMenuList(item.treeData)
  } else {
   router.push(item.rightUrl)
@@ -167,28 +155,28 @@ onMounted(() => {
 
 <style lang="scss" scoped>
 .nav-menu-box {
+  margin-left: 30px;
   :deep(.iconFontMenu) {
-    font-size: 16px;
+    font-size: 15px;
+  }
+  .level-one-menu-item {
+    height: 60px;
+    line-height: 60px;
+    display: inline-block;
+    font-size: 15px;
+    .menu-item {
+      color: #ffffff;
+      padding: 0 20px;
+      cursor: pointer;
+    }
+    .active {
+      @include font_color('menuActiveTextColor');
+    }
   }
 }
 .nav-menu-box-column {
   display: flex;
   flex-direction: row;
   margin-left: 30px;
-  :deep(.el-menu--horizontal.el-menu) {
-    border-bottom: 1px solid transparent;
-  }
-  :deep(.el-menu--horizontal>.el-menu-item.is-active) {
-    border-bottom: 1px solid transparent;
-  }
-  // :deep(.el-menu--horizontal>.el-menu-item) {
-  //   border-bottom: none;
-  // }
-  // :deep(.el-menu--horizontal>.el-sub-menu .el-sub-menu__title) {
-  //   border-bottom: none;
-  // }
-  // :deep(.el-menu--horizontal>.el-sub-menu.is-active .el-sub-menu__title) {
-  //   border-bottom: none;
-  // }
 }
 </style>

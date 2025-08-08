@@ -32,7 +32,7 @@ const linkHome = () => {
 .logo_box {
   min-width: 60px;
   max-width: 200px;
-  padding: 2px;
+  padding: 2px 2px 2px 5px;
   height: 50px;
   cursor: pointer;
   .logo {
