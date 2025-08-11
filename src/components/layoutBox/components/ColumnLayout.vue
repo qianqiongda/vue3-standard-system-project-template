@@ -148,7 +148,7 @@ provide('reloadRouter', reloadRouter)
   transition: width 300ms;
   // @include menu_background_color('menuBackgroundColor');
   // @include menu_border_color('menuBorderColor');
-  background-color: #ffffff;
+  background-color: #F4F9FF;
   border-right: 1px solid #f0f0f0;
   position: fixed;
   left: 0;
@@ -158,7 +158,14 @@ provide('reloadRouter', reloadRouter)
     width: 65px;
   }
   :deep(.el-menu) {
+    background-color: #F4F9FF;
     border-right: none;
+  }
+  :deep(.el-sub-menu__title:hover) {
+    background-color: var(--el-color-primary-light-9);
+  }
+  :deep(.el-menu-item:hover) {
+    background-color: var(--el-color-primary-light-9);
   }
   :deep(.el-scrollbar) {
     height: 100%;

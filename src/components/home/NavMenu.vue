@@ -105,7 +105,7 @@ const state = reactive({
   }),
   menuBackgroundColor: computed(() => {
     // return themes[themeStoreId.themeName]['menuBackgroundColor']
-    return props.mode === 'column' ? '#ffffff' : themes[themeStoreId.themeName]['menuBackgroundColor']
+    return props.mode === 'column' ? '#f4f9ff' : themes[themeStoreId.themeName]['menuBackgroundColor']
   }),
   menuTextColor: computed(() => {
     // return themes[themeStoreId.themeName]['menuTextColor']

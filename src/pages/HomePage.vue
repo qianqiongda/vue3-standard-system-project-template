@@ -1,6 +1,6 @@
 <template>
-  <div class="box">
-    <p>首页</p>
+  <div class="box flex_row flex_center">
+    <img src="@/assets/imgs/welcome_home.png" alt="" class="welcome-img">
   </div>
 </template>
 
@@ -8,7 +8,11 @@
 </script>
 <style lang="scss" scoped>
 .box {
-  height: 800px;
-  background-color: #fff; 
+  min-height: 750px;
+  background-color: #ffffff;
+  .welcome-img{
+    width: 1024px;
+    height: auto;
+  }
 }
 </style>
