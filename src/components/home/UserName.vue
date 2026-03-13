@@ -171,7 +171,7 @@ const submitForm = (formName: FormInstance | undefined) => {
       })
     } else {
       console.log('error submit!')
-      return false
+      return
     }
   })
 }

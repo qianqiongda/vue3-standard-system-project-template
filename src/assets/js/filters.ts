@@ -26,9 +26,9 @@ export const optionStringVal = (val: any, obj: any[]) => {
  **/
 export const addThousandSign = (num: any, digits = 2) => {
   if (typeof num === 'number') {
-    num = parseFloat(num)
-    num = '' + num.toFixed(digits)
-    return num.replace(/(\d{1,3})(?=(\d{3})+(?:$|\.))/g, '$1,')
+    // 直接使用 number 类型的 num，不需要 parseFloat
+    const formattedNum = num.toFixed(digits)
+    return formattedNum.replace(/(\d{1,3})(?=(\d{3})+(?:$|\.))/g, '$1,')
   } else {
     return ''
   }
