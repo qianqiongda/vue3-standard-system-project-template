@@ -9,8 +9,6 @@ node版本：16.0.0 以上
 npm版本：7.10.0 以上
 ```
 
-#### 项目文档说明：[点击查看](https://pm.qmqb.top/doc-objectLibs-custom-0-772-1521.html)
-
 
 ##### 新建分支命名规范
 ```
